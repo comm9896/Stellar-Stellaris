@@ -1,5 +1,20 @@
 produces = {
+	trigger = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
+	}
 	alloys = 0.5
+}
+produces = {
+	trigger = {
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	alloys = 3
 }
 produces = {
 	trigger = {
@@ -28,7 +43,19 @@ produces = {
 }
 upkeep = {
 	trigger = {
-		industrial_jobs_are_catalytic_trigger = no
+		exists = owner
+		owner = {
+			is_gestalt = no
+		}
+	}
+	minerals = 6
+}
+upkeep = {
+	trigger = {
+		exists = owner
+		owner = {
+			is_gestalt = yes
+		}
 	}
 	minerals = 2
 }
