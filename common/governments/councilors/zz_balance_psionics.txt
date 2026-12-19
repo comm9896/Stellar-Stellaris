@@ -1,0 +1,14 @@
+councilor_psionic_sovereign = {
+	leader_class = { commander official scientist }
+	is_leader_possible = {
+		has_psionic_leader_trait = yes
+	}
+	civic = civic_psionic_sovereign
+	modifier = {
+		psionic_pop_bonus_workforce_mult = 0.005
+	}
+	conditional_tooltip = "councilor_psionic_sovereign_conditional_tooltip"
+	ai_hiring_weight = {
+		inline_script = councilor_leader_weights
+	}
+}

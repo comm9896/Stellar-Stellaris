@@ -1,0 +1,172 @@
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+	}
+	planet_pop_assembly_add = 2
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = {
+			exists = ruler
+			ruler = {
+				has_trait = leader_trait_legendary_great_inventor
+			}
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = 100
+	mult = value:balance_structure_assembly_amenities|SLOTS|$SLOTS$|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = {
+			exists = ruler
+			ruler = {
+				has_trait = leader_trait_legendary_great_inventor_2
+			}
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = 200
+	mult = value:balance_structure_assembly_amenities|SLOTS|$SLOTS$|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = {
+			exists = ruler
+			ruler = {
+				has_trait = leader_trait_legendary_great_inventor_3
+			}
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = 300
+	mult = value:balance_structure_assembly_amenities|SLOTS|$SLOTS$|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = { has_tradition = tr_modularity_2 }
+	}
+	planet_pop_assembly_add = 1 #If this changes, update tr_modularity_2_modifier_desc
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = {
+			has_active_tradition = tr_synthetics_prefabricated_components
+			NOT = {
+				has_valid_civic = civic_dystopian_society
+			}
+		}
+	}
+	planet_amenities_add = 200
+	mult = value:balance_structure_assembly_amenities|SLOTS|$SLOTS$|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		check_modifier_value = {
+			modifier = job_roboticist_branch_office_value_mult
+			value > 0
+		}
+	}
+	# Actual value determined in the script value below
+	branch_office_value_mult = 1
+	mult = value:balance_structure_assembly_branch|SLOTS|$SLOTS$|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = { has_policy_flag = computation_core_production }
+	}
+	foundry_jobs_bonus_workforce_mult = 0.025
+	artisan_jobs_bonus_workforce_mult = 0.025
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = { has_policy_flag = computation_core_stability }
+	}
+	bureaucrat_jobs_bonus_workforce_mult = 0.025
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = { has_policy_flag = computation_core_research }
+	}
+	physicist_jobs_bonus_workforce_mult = 0.025
+	biologist_jobs_bonus_workforce_mult = 0.025
+	engineer_jobs_bonus_workforce_mult = 0.025
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = yes }
+	}
+	planet_pop_assembly_add = 1
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = yes }
+		owner? = { has_tradition = tr_modularity_2 }
+	}
+	planet_pop_assembly_add = 0.5 #If this changes, update tr_modularity_2_modifier_desc
+	mult = $SLOTS$
+}
+
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		can_use_bonus_pop_growth = { COLONY = colony }
+		owner = {
+			is_gestalt = no
+			has_active_tradition = tr_cybernetics_metabolic_reprocessing
+		}
+	}
+	bonus_pop_growth = 0.5
+	mult = $SPECIES_SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			is_gestalt = no
+			has_active_tradition = tr_cybernetics_metabolic_reprocessing
+		}
+	}
+	fake_pop_growth_mod = 0.5
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = yes }
+	}
+	balance_replicator_assembly_workforce = 100
+	mult = $SLOTS$
+}

@@ -1,0 +1,47 @@
+triggered_planet_modifier = {
+	potential = {
+		is_cyborg_empire = yes
+	}
+	logistic_growth_mult = 0.1
+	mult = value:balance_augmentor_slots|JOB|augmentor|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_active_tradition = tr_cybernetics_metabolic_reprocessing
+		}
+	}
+	planet_pop_assembly_add = 0.5
+	mult = value:balance_augmentor_slots|JOB|augmentor|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		is_cyborg_empire = yes
+	}
+	logistic_growth_mult = 0.10
+	bonus_pop_growth_mult = 0.10
+	mult = value:balance_augmentor_slots|JOB|augmentor_drone|
+}
+
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		exists = owner
+		owner = { has_valid_civic = civic_machine_assimilator }
+		has_trait = trait_cybernetic
+		colony = { num_assigned_jobs = { job = augmentor_drone value > 0 } }
+	}
+	bonus_pop_growth = 3
+	mult = colony.value:balance_working_augmentor_drones
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_valid_civic = civic_machine_assimilator }
+		num_assigned_jobs = { job = augmentor_drone value > 0 }
+	}
+	fake_pop_growth_mod = 3
+	mult = value:balance_working_augmentor_drones
+}

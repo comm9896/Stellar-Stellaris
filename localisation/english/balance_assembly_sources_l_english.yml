@@ -1,0 +1,10 @@
+﻿l_english:
+ mod_balance_direct_spawner_assembly_workforce:0 "Direct organic assembly workforce"
+ mod_balance_host_augmentor_drone_workforce:0 "Host planet augmentor drone workforce"
+ mod_balance_host_augmentor_workforce:0 "Host planet augmentor workforce"
+ mod_balance_host_retreat_replicator_workforce:0 "Host planet retreat replicator workforce"
+ mod_balance_host_retreat_spawner_workforce:0 "Host planet retreat spawner workforce"
+ mod_balance_host_robot_assembly_workforce:0 "Host planet robotic assembly workforce"
+ mod_balance_host_spawner_workforce:0 "Host planet spawner workforce"
+ mod_balance_replication_zone_assembly_slots:0 "Replication zone assembly slots"
+ mod_balance_replicator_assembly_workforce:0 "Replicator assembly workforce"

@@ -1,0 +1,449 @@
+# Base share per 100 effective workforce. Each valid civic adds five percentage points.
+
+bt_share_private_mining_consortium = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_privatized_exploration } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_private_prospectors } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_megacity_architects_corporate } }
+}
+
+bt_share_private_mining_consortium_miners = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|miner|
+	add = colony.value:count_owned_job_workforce|JOB|mining_drone|
+	mult = value:bt_share_private_mining_consortium
+}
+
+bt_share_food_conglomerate = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_machine_anglers } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_anglers } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_permanent_employment } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_beastmasters } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_deep_sleep } }
+}
+
+bt_share_food_conglomerate_farmers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|farmer|
+	add = colony.value:count_owned_job_workforce|JOB|agri_drone|
+	mult = value:bt_share_food_conglomerate
+}
+
+bt_share_virtual_entertainment_studios = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_crafters } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_media_conglomerate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_tankbound_corporate } }
+}
+
+bt_share_virtual_entertainment_studios_artisans = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|artisan|
+	add = colony.value:count_owned_job_workforce|JOB|artisan_drone|
+	mult = value:bt_share_virtual_entertainment_studios
+}
+
+bt_share_private_shipyards = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_naval_contractors } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_catalytic_processing } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_flight_schools } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_warmongers_corporate } }
+}
+
+bt_share_private_shipyards_metallurgists = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|foundry|
+	add = colony.value:count_owned_job_workforce|JOB|fabricator|
+	mult = value:bt_share_private_shipyards
+}
+
+bt_share_military_contractors = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_private_military_companies } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_crusader_spirit_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_hired_guns } }
+}
+
+bt_share_military_contractors_soldiers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|soldier|
+	mult = value:bt_share_military_contractors
+}
+
+bt_share_military_contractors_knights = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|knight|
+	mult = value:bt_share_military_contractors
+}
+
+bt_share_industrial_subsidiary = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_scavengers } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_relentless_industrialists } }
+}
+
+bt_share_industrial_subsidiary_artisans = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|artisan|
+	add = colony.value:count_owned_job_workforce|JOB|artisan_drone|
+	mult = value:bt_share_industrial_subsidiary
+}
+
+bt_share_industrial_subsidiary_metallurgists = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|foundry|
+	add = colony.value:count_owned_job_workforce|JOB|fabricator|
+	mult = value:bt_share_industrial_subsidiary
+}
+
+bt_share_public_relations_office = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_ascensionists } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_public_relations_specialists } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_galactic_curators } }
+}
+
+bt_share_public_relations_office_bureaucrats = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|bureaucrat|
+	add = colony.value:count_owned_job_workforce|JOB|coordinator|
+	mult = value:bt_share_public_relations_office
+}
+
+bt_share_private_research_initiative = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_dark_consortium } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_crowdsourcing } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_astrometeorology_megacorp } }
+}
+
+bt_share_private_research_initiative_physicists = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|physicist|
+	mult = value:bt_share_private_research_initiative
+}
+
+bt_share_private_research_initiative_biologists = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|biologist|
+	mult = value:bt_share_private_research_initiative
+}
+
+bt_share_private_research_initiative_engineers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|engineer|
+	mult = value:bt_share_private_research_initiative
+}
+
+bt_share_amusement_megaplex = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_hedonism } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_hyperspace_specialty } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_storm_callers_megacorp } }
+}
+
+bt_share_amusement_megaplex_entertainers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|entertainer|
+	mult = value:bt_share_amusement_megaplex
+}
+
+bt_share_commercial_forum = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_trading_posts } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_franchising } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_memory_vault_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_caravan_masters_corporate } }
+}
+
+bt_share_commercial_forum_traders = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|trader|
+	mult = value:bt_share_commercial_forum
+}
+
+bt_share_corporate_embassy = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_brand_loyalty } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_guided_sapience } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_worker_coop } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_secret_societies_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_open_stars_sovereignty } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_social_concord_corporate } }
+}
+
+bt_share_corporate_embassy_politicians = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|politician|
+	mult = value:bt_share_corporate_embassy
+}
+
+bt_share_private_security = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_indentured_assets } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_genetic_identification } }
+}
+
+bt_share_private_security_enforcers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|enforcer|
+	add = colony.value:count_owned_job_workforce|JOB|dystopian_enforcer|
+	mult = value:bt_share_private_security
+}
+
+bt_share_private_security_criminals = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|criminal|
+	mult = value:bt_share_private_security
+}
+
+bt_share_wildcat_miners = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_privatized_exploration } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_private_prospectors } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_megacity_architects_corporate } }
+}
+
+bt_share_wildcat_miners_miners = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|miner|
+	add = colony.value:count_owned_job_workforce|JOB|mining_drone|
+	mult = value:bt_share_wildcat_miners
+}
+
+bt_share_bio_reprocessing_facilities = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_permanent_employment } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_deep_sleep } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_anglers } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_machine_anglers } }
+}
+
+bt_share_bio_reprocessing_facilities_farmers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|farmer|
+	add = colony.value:count_owned_job_workforce|JOB|agri_drone|
+	mult = value:bt_share_bio_reprocessing_facilities
+}
+
+bt_share_underground_chemists = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_crafters } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_media_conglomerate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_tankbound_corporate } }
+}
+
+bt_share_underground_chemists_artisans = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|artisan|
+	add = colony.value:count_owned_job_workforce|JOB|artisan_drone|
+	mult = value:bt_share_underground_chemists
+}
+
+bt_share_wrecking_yards = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_naval_contractors } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_catalytic_processing } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_caravan_masters_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_warmongers_corporate } }
+}
+
+bt_share_wrecking_yards_metallurgists = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|foundry|
+	add = colony.value:count_owned_job_workforce|JOB|fabricator|
+	mult = value:bt_share_wrecking_yards
+}
+
+bt_share_pirate_haven = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_private_military_companies } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_crusader_spirit_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_hired_guns } }
+}
+
+bt_share_pirate_haven_soldiers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|soldier|
+	mult = value:bt_share_pirate_haven
+}
+
+bt_share_pirate_haven_knights = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|knight|
+	mult = value:bt_share_pirate_haven
+}
+
+bt_share_underground_clubs = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_hedonism } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_hyperspace_specialty } }
+}
+
+bt_share_underground_clubs_entertainers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|entertainer|
+	mult = value:bt_share_underground_clubs
+}
+
+bt_share_syndicate_outreach_office = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_ascensionists } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_public_relations_specialists } }
+}
+
+bt_share_syndicate_outreach_office_bureaucrats = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|bureaucrat|
+	add = colony.value:count_owned_job_workforce|JOB|coordinator|
+	mult = value:bt_share_syndicate_outreach_office
+}
+
+bt_share_illicit_research_labs = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_dark_consortium } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_memory_vault_corporate } }
+}
+
+bt_share_illicit_research_labs_physicists = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|physicist|
+	mult = value:bt_share_illicit_research_labs
+}
+
+bt_share_illicit_research_labs_biologists = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|biologist|
+	mult = value:bt_share_illicit_research_labs
+}
+
+bt_share_illicit_research_labs_engineers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|engineer|
+	mult = value:bt_share_illicit_research_labs
+}
+
+bt_share_smuggling_rings = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_trading_posts } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_franchising } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_caravan_masters_corporate } }
+}
+
+bt_share_smuggling_rings_traders = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|trader|
+	mult = value:bt_share_smuggling_rings
+}
+
+bt_share_disinformation_center = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_brand_loyalty } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_guided_sapience } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_secret_societies_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_social_concord_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_open_stars_sovereignty } }
+}
+
+bt_share_disinformation_center_politicians = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|politician|
+	mult = value:bt_share_disinformation_center
+}
+
+bt_share_executive_retreat = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_ruthless_competition } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_task_delegation_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_environmental_architects_megacorp } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_entropy_drinkers_corporate } }
+}
+
+bt_share_executive_retreat_entertainers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|entertainer|
+	mult = value:bt_share_executive_retreat
+}
+
+bt_share_xeno_tourism_agency = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_dimensional_worship } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_death_cult_corporate } }
+}
+
+bt_share_xeno_tourism_agency_entertainers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|entertainer|
+	mult = value:bt_share_xeno_tourism_agency
+}
+
+bt_share_imperial_concession_port = {
+	base = 0.10
+}
+
+bt_share_imperial_concession_port_politicians = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|politician|
+	mult = value:bt_share_imperial_concession_port
+}
+
+bt_share_knightly_theme_park = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_hedonism } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_hyperspace_specialty } }
+}
+
+bt_share_knightly_theme_park_entertainers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|entertainer|
+	mult = value:bt_share_knightly_theme_park
+}
+
+bt_share_corporate_clinics = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_private_healthcare_corporate } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_toxic_baths } }
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_toxic_baths_individual_machine } }
+}
+
+bt_share_corporate_clinics_doctors = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|healthcare|
+	mult = value:bt_share_corporate_clinics
+}
+
+bt_share_carceral_test_facility = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_twisted_experimenters_corporate } }
+}
+
+bt_share_carceral_test_facility_enforcers = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|enforcer|
+	add = colony.value:count_owned_job_workforce|JOB|dystopian_enforcer|
+	mult = value:bt_share_carceral_test_facility
+}
+
+bt_share_psionic_offices = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_corporate_chosen } }
+}
+
+bt_share_psionic_offices_psi = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|shroud_trader|
+	mult = value:bt_share_psionic_offices
+}
+
+bt_share_augmentation_bazaars_branch = {
+	base = 0.10
+	modifier = { add = 0.05 branch_office_owner = { has_valid_civic = civic_augmentation_bazaars } }
+}
+
+bt_share_augmentation_bazaars_branch_augmentors = {
+	base = 0
+	add = colony.value:count_owned_job_workforce|JOB|augmentor|
+	mult = value:bt_share_augmentation_bazaars_branch
+}

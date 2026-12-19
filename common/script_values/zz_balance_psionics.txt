@@ -1,0 +1,11 @@
+psionic_workforce_basic_value = {
+	base = 5			# 5% Base
+	modifier = {
+		exists = owner
+		owner = {
+			has_tradition = tr_psionics_breach_shroud
+		}
+		add = 5			# +5% from tradition
+	}
+	divide = 100		# Normalise to percentages
+}

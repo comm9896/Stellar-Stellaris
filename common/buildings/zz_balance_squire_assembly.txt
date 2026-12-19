@@ -1,0 +1,189 @@
+building_order_keep = {
+	base_buildtime = 180
+
+	can_demolish = no
+	can_be_disabled = no
+
+	empire_limit = {
+		base = 1
+	}
+
+	category = government
+
+	building_sets = {
+		knights
+	}
+
+	potential = {
+		owner = {
+			has_origin = origin_toxic_knights
+			NOT = {
+				has_country_flag = quest_abandoned
+			}
+		}
+		planet = {
+			OR = {
+				has_planet_flag = toxic_knights_habitat
+				has_planet_flag = toxic_knights_settled_world
+				has_carrier_flag = toxic_knights_arkship
+			}
+		}
+	}
+
+	destroy_trigger = {
+		NOT = {
+			owner? = {
+				has_origin = origin_toxic_knights
+			}
+		}
+	}
+
+	planet_modifier = {
+		job_knight_add = @building_static_jobs
+		planet_resettlement_unemployed_destination_mult = 1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_country_flag = toxoids_7060_A
+			}
+		}
+		job_knight_add = @building_static_jobs
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				NOT = {
+					has_country_flag = quest_over
+				}
+			}
+		}
+		modifier = {
+			job_knight_add = @building_static_jobs
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_country_flag = toxoids_7090_a
+			}
+		}
+		planet_stability_add = 5
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_country_flag = toxoids_7130_a
+			}
+		}
+		job_knight_add = @building_static_jobs
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_country_flag = toxoids_7060_B
+			}
+		}
+		job_knight_add = @building_static_jobs
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_country_flag = toxoids_7040_c
+			}
+		}
+		job_knight_add = @building_static_jobs
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_country_flag = toxoids_7095_a
+			}
+		}
+		job_knight_add = @building_static_jobs
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = {
+				has_country_flag = toxoids_7160_a
+			}
+		}
+		job_knight_add = @building_static_jobs
+	}
+
+	resources = {
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = 1000
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		category = planet_buildings
+	}
+
+	triggered_desc = {
+		text = building_order_keep_effect
+	}
+
+	inline_script = {
+		script = buildings/balance_squire_assembly
+		ADDITIONAL_TRIGGER = "NOT = { has_active_building = building_order_castle }"
+	}
+}
+
+building_order_castle = {
+	icon = building_order_holding
+	base_buildtime = 180
+	can_demolish = no
+	can_be_disabled = no
+	can_build = no
+
+	category = government
+
+	building_sets = {
+		knights
+	}
+
+	destroy_trigger = {
+		OR = {
+			NOT = { exists = owner }
+			NOT = { owner = { has_origin = origin_toxic_knights } }
+		}
+	}
+
+	planet_modifier = {
+		job_knight_add = @building_static_jobs
+		planet_resettlement_unemployed_destination_mult = 0.2
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner = { NOT = { has_country_flag = quest_over } }
+		}
+		modifier = {
+			job_knight_add = @building_static_jobs
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+	}
+
+	triggered_desc = {
+		text = building_order_keep_effect
+	}
+
+	inline_script = {
+		script = buildings/balance_squire_assembly
+		ADDITIONAL_TRIGGER = "always = yes"
+	}
+}

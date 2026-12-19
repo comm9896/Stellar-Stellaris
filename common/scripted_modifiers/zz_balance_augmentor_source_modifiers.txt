@@ -1,0 +1,9 @@
+balance_host_augmentor_workforce = {
+	category = colony
+	hidden = yes
+}
+
+balance_host_augmentor_drone_workforce = {
+	category = colony
+	hidden = yes
+}

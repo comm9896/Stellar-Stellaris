@@ -1,0 +1,125 @@
+balance_structure_assembly_amenities = {
+	base = 0
+	add = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	multiply = $SLOTS$
+}
+
+balance_structure_assembly_branch = {
+	base = 0
+	add = modifier:job_roboticist_branch_office_value_mult
+	multiply = $SLOTS$
+}
+
+balance_structure_assembly_upkeep = {
+	base = 1
+	add = modifier:planet_jobs_upkeep_mult
+	add = modifier:planet_jobs_$RESOURCE$_upkeep_mult
+	add = modifier:planet_pop_assemblers_upkeep_mult
+	add = modifier:planet_pop_assemblers_$RESOURCE$_upkeep_mult
+	min = 0
+	multiply = $SLOTS$
+}
+
+balance_structure_assembly_extra_upkeep = {
+	base = 0
+	add = modifier:planet_pop_assemblers_$RESOURCE$_upkeep_add
+	min = 0
+	multiply = value:balance_structure_assembly_upkeep|RESOURCE|$RESOURCE$|SLOTS|$SLOTS$|
+}
+
+# Each copy supplies an equal share of the total capacity added by the zone.
+balance_replication_zone_slots_per_instance = {
+	base = 0
+	add = modifier:balance_replication_zone_assembly_slots
+	divide = value:balance_replication_zone_instance_count
+}
+
+balance_replication_zone_instance_count = {
+	base = 0
+	add = value:count_zones|TYPE|machine_replication|
+	min = 1
+}
+
+balance_assembly_automation_energy_mult = {
+	base = 1
+	add = modifier:planet_automated_jobs_upkeep_mult
+	add = modifier:planet_automated_jobs_energy_upkeep_mult
+	min = 0
+}
+
+balance_host_robot_assembly_slots = {
+	base = 0
+	add = modifier:balance_host_robot_assembly_workforce
+	min = 0
+	divide = 100
+}
+
+balance_retreat_assembly_slots = {
+	base = 0
+	add = modifier:balance_host_retreat_$KIND$_workforce
+	min = 0
+	divide = 100
+}
+
+balance_retreat_assembly_amenities = {
+	base = 0
+	add = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	multiply = value:balance_retreat_assembly_slots|KIND|spawner|
+}
+
+balance_retreat_assembly_upkeep = {
+	base = 0
+	add = value:balance_structure_assembly_upkeep|RESOURCE|$RESOURCE$|SLOTS|1|
+	multiply = value:balance_retreat_assembly_slots|KIND|$KIND$|
+}
+
+balance_retreat_assembly_extra_upkeep = {
+	base = 0
+	add = value:balance_structure_assembly_extra_upkeep|RESOURCE|$RESOURCE$|SLOTS|1|
+	multiply = value:balance_retreat_assembly_slots|KIND|$KIND$|
+}
+
+balance_identity_research = {
+	base = $PER_SLOT$
+	add = modifier:planet_jobs_engineering_research_produces_add
+	add = modifier:planet_pop_assemblers_engineering_research_produces_add
+	min = 0
+	multiply = value:balance_assembler_engineering_research_mult
+	multiply = 2
+}
+
+balance_assembler_engineering_research_mult = {
+	base = 1
+	add = modifier:planet_jobs_produces_mult
+	add = modifier:planet_jobs_engineering_research_produces_mult
+	min = 0
+}
+
+balance_reassigner_upkeep_mult = {
+	base = 1
+	add = modifier:planet_jobs_upkeep_mult
+	add = modifier:planet_jobs_consumer_goods_upkeep_mult
+	min = 0
+}
+
+balance_assembler_bonus_production = {
+	base = 0
+	add = modifier:planet_jobs_$RESOURCE$_produces_add
+	add = modifier:planet_pop_assemblers_$RESOURCE$_produces_add
+	min = 0
+	multiply = value:balance_assembler_production_mult|RESOURCE|$RESOURCE$|
+	multiply = $SLOTS$
+}
+
+balance_assembler_production_mult = {
+	base = 1
+	add = modifier:planet_jobs_produces_mult
+	add = modifier:planet_jobs_$RESOURCE$_produces_mult
+	min = 0
+}
+
+balance_retreat_total_slots = {
+	base = 0
+	add = value:balance_retreat_assembly_slots|KIND|spawner|
+	add = value:balance_retreat_assembly_slots|KIND|replicator|
+}

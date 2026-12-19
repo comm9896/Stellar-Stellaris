@@ -1,0 +1,190 @@
+# Assembly and growth are applied by the capital from the original job capacities.
+
+augmentor = { # Normal empire
+	category = specialist
+
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_augmentation_center
+			icon = augmentor
+			desc = job_augmentor_growth_desc
+		}
+
+		swap_type = {
+			desc = job_augmentor_research_desc
+
+			trigger = {
+				is_cyborg_empire = no
+			}
+
+			weight = 1
+		}
+	}
+
+	tags = { research amenities }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+
+	resources = {
+		category = planet_augmentors
+
+		produces = {
+			trigger = {
+				is_cyborg_empire = no
+			}
+			society_research = 1.5
+			engineering_research = 1.5
+		}
+
+		produces = {
+			trigger = {
+				is_cyborg_empire = yes
+			}
+			society_research = 1.75
+			engineering_research = 1.75
+		}
+
+		upkeep = {
+			alloys = 1
+		}
+
+		upkeep = {
+			trigger = {
+				owner = {
+					has_active_tradition = tr_cybernetics_metabolic_reprocessing
+				}
+			}
+			alloys = 0.35
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 500
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = 500
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}
+
+augmentor_drone = { # Gestalt empire
+	category = complex_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_augmentation_center
+			icon = augmentor
+			desc = job_augmentor_drone_research_desc
+		}
+	}
+
+	tags = { research amenities }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	resources = {
+		category = planet_augmentors
+
+		produces = {
+			trigger = {
+				OR = {
+					is_cyborg_empire = yes
+					owner = {
+						has_valid_civic = civic_machine_assimilator
+					}
+				}
+			}
+			society_research = 1.75
+			engineering_research = 1.75
+		}
+
+		produces = {
+			trigger = {
+				is_cyborg_empire = no
+				owner? = {
+					NOT = {
+						has_valid_civic = civic_machine_assimilator
+					}
+				}
+			}
+			society_research = 1.5
+			engineering_research = 1.5
+		}
+
+		upkeep = {
+			trigger = {
+				owner? = {
+					NOT = {
+						has_valid_civic = civic_machine_assimilator
+					}
+				}
+			}
+			alloys = 1
+		}
+		upkeep = {
+			trigger = {
+				owner? = { has_valid_civic = civic_machine_assimilator }
+			}
+			alloys = 3
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		planet_amenities_no_happiness_add = 500
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @spawner_drone_job_weight
+		mult = value:scripted_modifier_job_weight_mult|MODIFIER|pop_job_amenities_mult|
+		modifier = {
+			factor = 0.5 # job is less useful if pop control is active, but still gives amenities
+			colony? = {
+				has_gestalt_planet_regulation_modifier = yes
+			}
+		}
+		modifier = {
+			factor = 0.01 # crisis purge
+			colony.controller? = {
+				OR = {
+					is_country_type = swarm
+					is_country_type = ai_empire
+				}
+			}
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}

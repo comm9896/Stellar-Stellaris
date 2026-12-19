@@ -1,0 +1,14 @@
+balance_spawner_ideology_reach = {
+	base = 0
+	add = modifier:balance_host_spawner_workforce
+	add = modifier:balance_direct_spawner_assembly_workforce
+	min = 0
+	divide = 4
+}
+
+balance_replicator_ideology_reach = {
+	base = 0
+	add = modifier:balance_replicator_assembly_workforce
+	min = 0
+	divide = 4
+}

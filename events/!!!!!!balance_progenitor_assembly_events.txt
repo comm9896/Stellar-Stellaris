@@ -1,0 +1,96 @@
+namespace = origin
+
+carrier_event = {
+	id = origin.3225
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		owner = { has_origin = origin_progenitor_hive }
+		NOR = {
+			is_planet_class = pc_cosmogenesis_world
+			balance_has_active_offspring_infrastructure = yes
+			has_active_building = building_hive_transcendental_retreat
+			check_modifier_value = {
+				modifier = balance_host_spawner_workforce
+				value >= 100
+			}
+			num_assigned_jobs = {
+				job = spawning_drone
+				value >= 100
+				automated_workforce = yes
+			}
+		}
+		days_passed > 5
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_modifier = missing_offspring_modifier }
+			}
+			add_modifier = {
+				modifier = missing_offspring_modifier
+				days = -1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = origin.3230
+	hide_window = yes
+
+	is_triggered_only = yes
+
+	trigger = {
+		owner = { has_origin = origin_progenitor_hive }
+	}
+
+	immediate = {
+		every_owned_planet = {
+			limit = {
+				NOR = {
+					has_modifier = missing_offspring_modifier
+					is_planet_class = pc_cosmogenesis_world
+					balance_has_active_offspring_infrastructure = yes
+					has_active_building = building_hive_transcendental_retreat
+					check_modifier_value = {
+						modifier = balance_host_spawner_workforce
+						value >= 100
+					}
+					num_assigned_jobs = {
+						job = spawning_drone
+						value >= 100
+						automated_workforce = yes
+					}
+				}
+			}
+			add_modifier = {
+				modifier = missing_offspring_modifier
+				days = -1
+			}
+		}
+		every_owned_planet = {
+			limit = {
+				has_modifier = missing_offspring_modifier
+				OR = {
+					balance_has_active_offspring_infrastructure = yes
+					has_active_building = building_hive_transcendental_retreat
+					check_modifier_value = {
+						modifier = balance_host_spawner_workforce
+						value >= 100
+					}
+					num_assigned_jobs = {
+						job = spawning_drone
+						value >= 100
+						automated_workforce = yes
+					}
+					has_deposit = d_progenitor
+				}
+			}
+			remove_modifier = "missing_offspring_modifier"
+		}
+	}
+}

@@ -1,0 +1,12 @@
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		NOT = { has_trait = trait_necrophage }
+	}
+	bonus_pop_growth = 0.5
+	mult = value:balance_assigned_job_bulk|JOB|necro_apprentice|SCOPE|colony|
+}
+
+triggered_planet_modifier = {
+	fake_pop_growth_mod = 0.5
+	mult = value:balance_assigned_job_bulk|JOB|necro_apprentice|SCOPE|this|
+}

@@ -1,0 +1,13 @@
+# Mirror the vanilla ai_will_accept_enemy truce check for prospective allies.
+ai_will_accept_ally = {
+	from = {
+		custom_tooltip = {
+			fail_text = REFUSE_JOIN_GENOCIDERS
+			is_homicidal = no
+		}
+		custom_tooltip = {
+			fail_text = REFUSE_JOIN_TRUCE
+			not = { has_truce = root }
+		}
+	}
+}

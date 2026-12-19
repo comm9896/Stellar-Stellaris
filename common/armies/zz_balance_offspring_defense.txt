@@ -1,0 +1,49 @@
+offspring_defense = {
+	defensive = yes
+	is_pop_spawned = yes
+	health = 2
+	damage = 1.75
+	has_morale = no
+	morale_damage = 1.30
+	collateral_damage = 0.0
+	war_exhaustion = 0.0
+	icon = GFX_army_type_xenomorph
+	has_species = yes
+
+	potential = {
+		OR = {
+			AND = {
+				exists = planet.owner.overlord
+				has_holding = {
+					holding = holding_offspring_nest
+					owner = planet.owner.overlord
+				}
+			}
+			AND = {
+				planet.owner = { has_origin = origin_progenitor_hive }
+				OR = {
+					AND = {
+						has_offspring_nest = yes
+						num_assigned_jobs = {
+							job = spawning_drone
+							value >= 100
+						}
+					}
+					balance_has_active_offspring_infrastructure = yes
+					has_deposit = d_progenitor
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = defense_armies
+		produces = {
+			trigger = {
+				exists = owner
+				owner = { has_active_tradition = tr_unyielding_resistance_is_frugal }
+			}
+			unity = 0.5
+		}
+	}
+}

@@ -1,0 +1,229 @@
+# Colosseum claim restrictions through year 60; vanilla 4.6 checks preserved.
+can_add_claim = {
+	# Enforce in-line claim: Claim can only be made if any adjacent system checks any of the following conditions:
+	if = {
+		limit = {
+			years_passed < 60
+			root = {is_nomadic = no}
+		}
+
+		any_neighbor_system = {
+			OR = {
+				hidden_trigger = {
+					# Adjacent System is not owned yet
+					AND = {
+						has_owner = no
+						has_access_fleet = prev
+					}
+
+				}
+				custom_tooltip = {
+					text = BALANCE_TUNING_CLAIM_CLAIMED_BY_PLAYER
+					#fail_text = BALANCE_TUNING_CLAIM_ILLEGAL
+					root = {
+						OR = {
+							# Adjacent System is claimed by the player making the claim
+							has_claim = prev
+						}
+					}
+				}
+				custom_tooltip = {
+					text = BALANCE_TUNING_CLAIM_CLAIMED_BY_FEDERATION_MEMBER
+					#fail_text = BALANCE_TUNING_CLAIM_ILLEGAL
+					root = {
+						any_federation_ally = {
+							OR = {
+								# Adjacent System is claimed by a federation member
+								has_claim = prevprev
+							}
+						}
+					}
+				}
+				# Adjacent System is owned by the player making the claim
+				is_owned_by = root
+				custom_tooltip = {
+					text = BALANCE_TUNING_CLAIM_OWNED_BY_FEDERATION_MEMBER
+					#fail_text = BALANCE_TUNING_CLAIM_ILLEGAL
+					root = {
+						any_federation_ally = {
+							OR = {
+								# Adjacent System is owned by a federation member
+								prevprev = {
+									is_owned_by = prev
+								}
+							}
+						}
+					}
+				}
+				custom_tooltip = {
+					text = BALANCE_TUNING_CLAIM_OWNED_BY_NEUTRAL
+					#fail_text = BALANCE_TUNING_CLAIM_ILLEGAL
+					# Adjacent System is owned by a neutral country
+					any_country = {
+						NOR = {
+							# Exclude owner of the system the player is trying to claim
+							is_same_value = prevprev.owner
+							# Exclude the player themselves
+							is_same_value = root
+							# Exclude allies of the owner of the system the player is trying to claim
+							is_in_federation_with = prevprev.owner
+							# Exclude allies of the player themselves
+							is_in_federation_with = root
+						}
+						# Check if the neutral country owns the Adjacent System
+						prev = {
+							is_owned_by = prev
+						}
+					}
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				years_passed < 30
+				OR = {
+						has_star_flag = empire_home_system
+						has_star_flag = neighbor_t1_first_colony
+						has_star_flag = neighbor_t2_second_colony
+						#double check for pretty tooltip
+				}
+			}
+			OR = {
+				years_passed >= 30
+				custom_tooltip = {
+					fail_text = BALANCE_TUNING_CLAIM_PROTECTED
+					#fail_text = BALANCE_TUNING_CLAIM_ILLEGAL_PROTECTED
+					NOR = {
+						has_star_flag = empire_home_system
+						has_star_flag = neighbor_t1_first_colony
+						has_star_flag = neighbor_t2_second_colony
+					}
+				}
+				custom_tooltip = {
+					text = BALANCE_TUNING_CLAIM_PROTECTED_ORIGINAL_OWNER
+					#fail_text = BALANCE_TUNING_CLAIM_ILLEGAL_PROTECTED
+					OR = {
+						has_star_flag = neighbor_t1_first_colony_@root
+						has_star_flag = neighbor_t2_second_colony_@root
+
+					}
+				}
+			}
+		}
+	}
+
+	hidden_trigger = {
+		if = {
+			limit = {
+				root = { NOT = { is_country_type = default } }
+			}
+			always = yes
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_POLICY
+		OR = {
+			root = { has_policy_flag = unrestricted_wars }
+			AND = {
+				exists = owner
+				owner = { is_gestalt = yes }
+			}
+			AND = {
+				exists = owner
+				owner = {
+					any_war = {
+						any_attacker = { is_same_value = prevprev }
+						any_defender = { is_same_value = root }
+					}
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_NOT_VALID_EMPIRE
+		NAND = {
+			exists = owner
+			owner = {
+				NOR = {
+					is_country_type = default
+					is_country_type = fallen_empire
+					is_country_type = awakened_fallen_empire
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_DEVOURING_SWARM
+		NAND = {
+			root = { has_valid_civic = civic_hive_devouring_swarm }
+			root = { is_lithoid_empire = no }
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_DEVOURING_SWARM_LITHOID
+		NAND = {
+			root = { has_valid_civic = civic_hive_devouring_swarm }
+			root = { is_lithoid_empire = yes }
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_ASSIMILATOR
+		NOT = { root = { has_valid_civic = civic_machine_assimilator } }
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_NOMAD
+		NOT = {
+			root = { is_nomadic = yes }
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_PURIFIERS
+		NAND = {
+			exists = owner
+			root = { has_valid_civic = civic_fanatic_purifiers }
+			NOT = {	owner = { is_same_species = root } }
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_EXTERMINATOR
+		NAND = {
+			exists = owner
+			root = { has_valid_civic = civic_machine_terminator }
+			owner = {
+				NOR = {
+					is_same_species = root
+					has_country_flag = synthetic_empire
+					is_machine_empire = yes
+					is_individual_machine = yes
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		fail_text = CANNOT_ADD_CLAIM_THEY_THREAT
+		NAND = {
+			exists = owner
+			owner = {
+				OR = {
+					has_valid_civic = civic_hive_devouring_swarm
+					has_valid_civic = civic_fanatic_purifiers
+					has_valid_civic = civic_machine_terminator
+					has_valid_civic = civic_machine_assimilator
+					has_valid_civic = civic_scorched_earth
+					has_valid_civic = civic_hive_scorched_earth
+				}
+			}
+			root = {
+				NOR = {
+					has_valid_civic = civic_hive_devouring_swarm
+					has_valid_civic = civic_fanatic_purifiers
+					has_valid_civic = civic_machine_terminator
+					has_valid_civic = civic_machine_assimilator
+					has_valid_civic = civic_scorched_earth
+					has_valid_civic = civic_hive_scorched_earth
+				}
+			}
+		}
+	}
+}

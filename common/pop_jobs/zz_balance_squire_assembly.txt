@@ -1,0 +1,116 @@
+squire = {
+	category = worker
+	swappable_data = {
+		default = {
+			condition_string = WORKER_JOB_TRIGGER
+			building_icon = building_order_keep
+		}
+	}
+
+	tags = { soldier amenities }
+
+	is_capped_by_modifier = no
+	count_as_available_for_ai = yes
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+		is_enslaved = no
+	}
+
+	possible_precalc = can_fill_specialist_job #deliberate, they are baby knights
+
+	possible = {
+		hidden_trigger = { exists = owner }
+		owner = {
+			is_gestalt = no
+		}
+		colony? = {
+			OR = {
+				has_active_building = building_order_keep
+				has_active_building = building_order_castle
+			}
+		}
+	}
+
+	triggered_planet_modifier = {
+		planet_defense_armies_add = 0.5
+		pop_knight_bonus_workforce_mult = 0.025
+		planet_knights_upkeep_mult = 0.005
+		pop_knight_commander_bonus_workforce_mult = 0.0125
+	}
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+
+	resources = {
+		category = planet_squires
+		upkeep = {
+			alloys = 0.5
+		}
+		upkeep = {
+			trigger = {
+				colony = { has_modifier = syamelles_curse_habitat }
+			}
+			alloys = 0.5
+		}
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner? = { has_technology = "tech_ground_defense_planning" }
+		}
+		modifier = {
+			country_naval_cap_add = 1
+		}
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				any_owned_leader = {
+					is_councilor = yes
+					has_trait = leader_trait_bellicose
+				}
+			}
+		}
+
+		modifier = {
+			country_naval_cap_add = 0.5
+		}
+		mult = value:bellicose_naval_cap
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				any_owned_leader = {
+					is_councilor = yes
+					has_trait = leader_trait_bellicose
+				}
+			}
+		}
+		modifier = {
+			planet_defense_armies_add = 0.5
+		}
+		mult = value:bellicose_naval_cap
+	}
+
+	inline_script = "jobs/soldier_tag_modifiers"
+
+	weight = {
+		weight = @worker_job_weight
+		mult = 0.5
+	}
+
+	leader_background_class_weight = {
+		commander = @leader_background_class_match
+	}
+}

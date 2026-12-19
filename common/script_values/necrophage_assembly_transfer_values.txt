@@ -1,0 +1,10 @@
+# The trigger counts individual pops. One unit of job output uses 100 pops.
+balance_assigned_job_bulk = {
+	complex_trigger_modifier = {
+		trigger = num_assigned_jobs
+		trigger_scope = $SCOPE$
+		parameters = { job = $JOB$ }
+		mode = add
+	}
+	divide = 100
+}

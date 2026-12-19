@@ -1,0 +1,24 @@
+namespace = balance_trade_policy_refresh
+
+# Reapply cached trade conversions once to existing Knowledge Exchange users.
+event = {
+ id = balance_trade_policy_refresh.1
+ hide_window = yes
+ is_triggered_only = yes
+ immediate = {
+  every_country = {
+   limit = {
+    has_policy_flag = trade_conversion_knowledge_exchange
+    NOT = { has_country_flag = balance_tuning_knowledge_exchange_v1 }
+   }
+   set_trade_conversions = {
+    trade = 0.5
+    physics_research = 0.04
+    society_research = 0.04
+    engineering_research = 0.04
+    energy = 0.15
+   }
+   set_country_flag = balance_tuning_knowledge_exchange_v1
+  }
+ }
+}

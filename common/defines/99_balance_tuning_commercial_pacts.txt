@@ -1,0 +1,3 @@
+NEconomy = {
+	COMMERCIAL_PACTS_INCOME_PERCENTAGE = 0.05 # Half of vanilla's 0.1.
+}

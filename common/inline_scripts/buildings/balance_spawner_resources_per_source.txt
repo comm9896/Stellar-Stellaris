@@ -1,0 +1,82 @@
+upkeep = {
+	trigger = {
+		owner? = { is_lithoid_or_infernal_empire = no }
+	}
+	food = 5
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|food|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	trigger = {
+		owner? = { is_lithoid_empire = yes }
+	}
+	minerals = 5
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|minerals|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	trigger = {
+		owner? = { is_infernal_empire = yes }
+	}
+	alloys = 2
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|$SLOTS$|
+}
+
+produces = {
+	trigger = {
+		healthcare_is_genomic_researcher_trigger = yes
+	}
+	society_research = 1.75
+	mult = value:balance_spawner_research_slots|SLOTS|$SLOTS$|
+}
+
+produces = {
+	trigger = {
+		healthcare_is_genomic_researcher_trigger = yes
+		owner? = { has_completed_genetic_situation = yes }
+	}
+	society_research = 1.75
+	mult = value:balance_spawner_research_slots|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	trigger = {
+		healthcare_is_genomic_researcher_trigger = yes
+		owner? = { is_lithoid_or_infernal_empire = no }
+	}
+	food = 5
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|food|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	trigger = {
+		healthcare_is_genomic_researcher_trigger = yes
+		owner? = { is_lithoid_empire = yes }
+	}
+	minerals = 5
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|minerals|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	trigger = {
+		healthcare_is_genomic_researcher_trigger = yes
+		owner? = { is_infernal_empire = yes }
+	}
+	alloys = 2
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	energy = 1
+	mult = value:balance_structure_assembly_extra_upkeep|RESOURCE|energy|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	sr_living_metal = 1
+	mult = value:balance_structure_assembly_extra_upkeep|RESOURCE|sr_living_metal|SLOTS|$SLOTS$|
+}
+
+inline_script = {
+	script = buildings/balance_assembly_extra_production
+	SLOTS = $SLOTS$
+}

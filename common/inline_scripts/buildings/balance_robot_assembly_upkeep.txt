@@ -1,0 +1,45 @@
+upkeep = {
+	trigger = {
+		owner = { is_gestalt = no }
+	}
+	alloys = 2
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	trigger = {
+		owner = { is_gestalt = no }
+		owner? = { has_country_flag = synth_unscheduled_updates }
+	}
+	alloys = 1
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	trigger = {
+		owner = { is_gestalt = no }
+		owner = {
+			has_active_tradition = tr_cybernetics_metabolic_reprocessing
+		}
+	}
+	alloys = 0.35
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	trigger = {
+		owner = { is_gestalt = yes }
+	}
+	alloys = 1
+	mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|$SLOTS$|
+}
+
+inline_script = {
+	script = buildings/balance_assembly_extra_upkeep
+	SLOTS = $SLOTS$
+}
+
+inline_script = {
+	script = buildings/balance_assembly_extra_production
+	SLOTS = $SLOTS$
+}

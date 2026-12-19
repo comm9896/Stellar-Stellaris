@@ -1,0 +1,14 @@
+balance_spawner_slots = {
+	base = 0
+	add = modifier:balance_host_spawner_workforce
+	min = 0
+	divide = 100
+}
+
+balance_spawner_research_slots = {
+	base = 1
+	add = modifier:planet_jobs_produces_mult
+	add = modifier:planet_jobs_society_research_produces_mult
+	min = 0
+	multiply = $SLOTS$
+}
