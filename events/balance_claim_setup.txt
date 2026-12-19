@@ -1,0 +1,25 @@
+namespace = balance_claim_setup
+
+# Assign original guaranteed systems to their empire for the year-30 reclaim exception.
+event = {
+ id = balance_claim_setup.1
+ hide_window = yes
+ is_triggered_only = yes
+ immediate = {
+  every_country = {
+   limit = { is_country_type = default is_nomadic = no }
+   capital_star = {
+    closest_system = {
+     max_steps = 1
+     limit = { has_star_flag = neighbor_t1_first_colony }
+     set_star_flag = neighbor_t1_first_colony_@prevprev
+    }
+    closest_system = {
+     max_steps = 1
+     limit = { has_star_flag = neighbor_t2_second_colony }
+     set_star_flag = neighbor_t2_second_colony_@prevprev
+    }
+   }
+  }
+ }
+}

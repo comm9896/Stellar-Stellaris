@@ -1,0 +1,4 @@
+inline_script = {
+	script = buildings/balance_spawner_resources_per_source
+	SLOTS = value:balance_spawner_slots
+}

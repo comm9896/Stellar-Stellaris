@@ -1,0 +1,53 @@
+# Colosseum metabolic policy restrictions.
+metabolic_regulation = {
+	category = military
+	potential = {
+		has_tradition = tr_domestication_metabolic_regulation
+	}
+
+	option = {
+		name = no_metabolic_regulation
+
+		AI_weight = {
+			weight = 5
+		}
+	}
+	option = {
+		name = nutrient_rationing
+		valid = {
+			custom_tooltip = {
+				fail_text = balance_tuning_metabolic_ban
+				always = no
+			}
+		}
+		policy_flags = {
+			nutrient_rationing
+		}
+
+		modifier = {
+			space_fauna_ship_upkeep_mult = -0.3
+		}
+
+		AI_weight = {
+			weight = 1
+		}
+	}
+	option = {
+		name = growth_accelerant
+		valid = {
+			custom_tooltip = {
+				fail_text = balance_tuning_metabolic_ban
+				always = no
+			}
+		}
+
+		modifier = {
+			space_fauna_growth_rate_mult = 0.5
+			space_fauna_ship_upkeep_mult = 0.3
+		}
+
+		AI_weight = {
+			weight = 1
+		}
+	}
+}

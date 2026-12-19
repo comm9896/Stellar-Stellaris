@@ -1,0 +1,20 @@
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		can_use_bonus_pop_growth = { COLONY = colony }
+		colony = {
+			has_modifier = syamelles_curse_habitat
+			$ADDITIONAL_TRIGGER$
+		}
+	}
+	bonus_pop_growth = 0.1
+	mult = value:balance_assigned_job_bulk|JOB|squire|SCOPE|colony|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		has_modifier = syamelles_curse_habitat
+		$ADDITIONAL_TRIGGER$
+	}
+	fake_pop_growth_mod = 0.1
+	mult = value:balance_assigned_job_bulk|JOB|squire|SCOPE|this|
+}

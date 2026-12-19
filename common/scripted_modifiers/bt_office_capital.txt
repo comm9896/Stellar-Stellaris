@@ -1,0 +1,4 @@
+bt_office_amenities = { category = country good = yes icon = mod_branch_office_value_mult }
+bt_office_security = { category = country good = yes icon = mod_branch_office_value_mult }
+bt_office_xp = { category = country good = yes icon = mod_branch_office_value_mult }
+bt_office_stability = { category = country good = yes icon = mod_branch_office_value_mult }

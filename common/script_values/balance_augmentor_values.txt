@@ -1,0 +1,16 @@
+balance_augmentor_slots = {
+	base = 0
+	add = modifier:balance_host_$JOB$_workforce
+	min = 0
+	divide = 100
+}
+
+balance_working_augmentor_drones = {
+	base = 0
+	complex_trigger_modifier = {
+		trigger = num_assigned_jobs
+		parameters = { job = augmentor_drone }
+		mode = add
+	}
+	divide = 100
+}

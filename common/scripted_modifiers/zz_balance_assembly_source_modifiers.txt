@@ -1,0 +1,34 @@
+balance_replication_zone_assembly_slots = {
+	category = colony
+	hidden = yes
+}
+
+balance_host_robot_assembly_workforce = {
+	category = colony
+	hidden = yes
+}
+
+balance_host_retreat_replicator_workforce = {
+	category = colony
+	hidden = yes
+}
+
+balance_host_retreat_spawner_workforce = {
+	category = colony
+	hidden = yes
+}
+
+balance_host_spawner_workforce = {
+	category = colony
+	hidden = yes
+}
+
+balance_replicator_assembly_workforce = {
+	category = colony
+	hidden = yes
+}
+
+balance_direct_spawner_assembly_workforce = {
+	category = colony
+	hidden = yes
+}

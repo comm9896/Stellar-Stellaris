@@ -1,0 +1,209 @@
+holding_transcendental_retreat = {
+	base_buildtime = @b1_time
+	owner_type = subject_holding
+	icon = building_transcendental_retreat
+	planet_limit = 1
+
+	category = amenity
+
+	resources = {
+		category = planet_holdings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @b1_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = {
+			minerals = @b2_upkeep
+		}
+	}
+
+	potential = {
+		owner = {
+			is_wilderness_empire = no
+			overlord? = {
+				is_natural_design_empire = yes
+			}
+		}
+	}
+
+	destroy_trigger = {
+		owner.overlord = {
+			is_natural_design_empire = no
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = planet.owner
+			planet.owner = {
+				has_ascension_path = yes
+			}
+		}
+		monthly_loyalty = -0.5
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = planet.owner
+			planet.owner = {
+				has_ascension_path = no
+			}
+		}
+		monthly_loyalty = 0.5
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_natural_design_empire = yes
+			}
+		}
+		planet_jobs_produces_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			planet.owner = { is_gestalt = no }
+		}
+		job_overlord_healthcare_add = 100
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			planet.owner = { is_hive_empire = yes }
+		}
+		balance_host_retreat_spawner_workforce = 100
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			planet.owner = { is_machine_empire = yes }
+		}
+		balance_host_retreat_replicator_workforce = 100
+	}
+}
+
+# Keep the vanilla Natural Design retreat effects while moving its spawning
+# workforce into the building-level assembly automation.
+building_transcendental_retreat = {
+	base_buildtime = @b2_time
+	planet_limit = 1
+	category = pop_assembly
+	building_sets = { government urban research society }
+
+	potential = {
+		exists = owner
+		owner = { has_valid_civic = civic_natural_design }
+		NOT = { has_modifier = resort_colony }
+		NOT = { has_modifier = slave_colony }
+	}
+	allow = { always = yes }
+	destroy_trigger = {
+		exists = owner
+		OR = {
+			owner = { NOT = { has_valid_civic = civic_natural_design } }
+			has_modifier = slave_colony
+			has_modifier = resort_colony
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = { exists = owner }
+		logistic_growth_mult = 0.025
+		planet_doctors_unity_produces_add = 1
+		mult = owner.value:transcendental_growth
+	}
+	triggered_planet_modifier = {
+		potential = { always = yes }
+		planet_jobs_produces_mult = 0.1
+	}
+	triggered_planet_modifier = {
+		potential = { always = yes }
+		modifier = { job_healthcare_add = 100 }
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = rare_crystals
+			COST = @b3_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = { energy = @b3_upkeep }
+	}
+	triggered_desc = { text = natural_design_ascension_bonus }
+	prerequisites = {}
+}
+
+# Hive counterpart shown as “Геномный охранный садок”. The vanilla
+# growth/Unity/planet-jobs modifiers remain intact; only the spawning-drone
+# jobs are replaced by the building-level output and upkeep scripts.
+building_hive_transcendental_retreat = {
+	base_buildtime = @b2_time
+	planet_limit = 1
+	category = pop_assembly
+	building_sets = { government urban research society }
+
+	potential = {
+		exists = owner
+		owner = { has_valid_civic = civic_hive_natural_design }
+		NOT = { has_modifier = resort_colony }
+		NOT = { has_modifier = slave_colony }
+		owner = { is_wilderness_empire = no }
+	}
+	allow = { always = yes }
+	destroy_trigger = {
+		exists = owner
+		OR = {
+			owner = { NOT = { has_valid_civic = civic_hive_natural_design } }
+			has_modifier = slave_colony
+			has_modifier = resort_colony
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = { exists = owner }
+		logistic_growth_mult = 0.025
+		planet_pop_assemblers_unity_produces_add = 1
+		mult = owner.value:transcendental_growth
+	}
+	triggered_planet_modifier = {
+		potential = { always = yes }
+		planet_jobs_produces_mult = 0.1
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { is_hive_empire = yes } }
+		balance_direct_spawner_assembly_workforce = 100
+	}
+
+	inline_script = {
+		script = buildings/balance_spawner_output_per_source
+		SLOTS = 1
+		SPECIES_SLOTS = 1
+	}
+
+	resources = {
+		inline_script = {
+			script = buildings/balance_spawner_resources_per_source
+			SLOTS = 1
+		}
+		category = planet_buildings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = rare_crystals
+			COST = @b3_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = { energy = @b3_upkeep }
+	}
+	triggered_desc = { trigger = { is_scope_valid = yes } text = natural_design_hive_ascension_bonus }
+	triggered_desc = { trigger = { is_scope_valid = no } text = natural_design_hive_ascension_bonus_no_scope }
+	prerequisites = {}
+}

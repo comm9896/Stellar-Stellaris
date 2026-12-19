@@ -1,0 +1,12 @@
+# Colosseum requires three selected perks before adopting the affected ascension trees.
+# Hard Reset retains its Flesh Is Weak exception.
+balance_tuning_can_ascend = {
+    if = {
+        limit = { has_origin = origin_unplugged }
+        OR = {
+            num_ascension_perks >= 3
+            has_ascension_perk = ap_the_flesh_is_weak
+        }
+    }
+    else = { num_ascension_perks >= 3 }
+}

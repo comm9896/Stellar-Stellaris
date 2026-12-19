@@ -1,0 +1,9 @@
+upkeep = {
+	energy = 1
+	mult = value:balance_structure_assembly_extra_upkeep|RESOURCE|energy|SLOTS|$SLOTS$|
+}
+
+upkeep = {
+	sr_living_metal = 1
+	mult = value:balance_structure_assembly_extra_upkeep|RESOURCE|sr_living_metal|SLOTS|$SLOTS$|
+}

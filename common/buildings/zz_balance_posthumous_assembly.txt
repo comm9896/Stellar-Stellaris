@@ -1,0 +1,90 @@
+building_posthumous_employment_center = {
+	base_buildtime = @b1_time
+	planet_limit = 1
+
+	category = pop_assembly
+
+	building_sets = {
+		government
+		urban
+	}
+
+	potential = {
+		exists = owner
+		OR = {
+			owner = { is_ai = no }
+			NAND = {
+				free_district_slots = 0
+				free_building_slots <= 1
+				free_housing <= 0
+				free_jobs <= 0
+			}
+		}
+		owner = {
+			is_regular_empire = yes
+			has_valid_civic = civic_permanent_employment
+		}
+	}
+
+	allow = {
+		has_upgraded_capital = yes
+	}
+
+	destroy_trigger = {
+		exists = owner
+		OR = {
+			owner = {
+				NOT = { has_valid_civic = civic_permanent_employment }
+			}
+			AND = {
+				owner = { is_ai = yes }
+				free_district_slots = 0
+				free_building_slots = 0
+				free_housing <= 0
+				free_jobs <= 0
+			}
+		}
+	}
+
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = {
+			has_trait = trait_zombie
+		}
+		bonus_pop_growth = 1
+	}
+	planet_modifier = {
+		fake_pop_growth_mod = 1
+	}
+
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = {
+			has_trait = trait_zombie
+			owner = { has_edict = sacrifice_bounty_zombie }
+		}
+		bonus_pop_growth = 1
+	}
+	triggered_planet_modifier = {
+		potential = {
+			owner = { has_edict = sacrifice_bounty_zombie }
+		}
+		fake_pop_growth_mod = 1
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = rare_crystals
+			COST = @b1_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = {
+			energy = @b1_upkeep
+		}
+		upkeep = {
+			consumer_goods = 2
+			mult = value:balance_reassigner_upkeep_mult
+		}
+	}
+}

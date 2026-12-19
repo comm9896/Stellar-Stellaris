@@ -1,0 +1,10 @@
+﻿l_english:
+  BALANCE_TUNING_CLAIM_OWNED_BY_FEDERATION_MEMBER:0 "Is Owned by a §BFederation Member§!"
+  BALANCE_TUNING_CLAIM_CLAIMED_BY_PLAYER:0 "Is Claimed by §Y[Root.GetName]§!"
+  BALANCE_TUNING_CLAIM_PROTECTED:0 "Is not a Capital or Guaranteed Habitable"
+  BALANCE_TUNING_CLAIM_PROTECTED_ORIGINAL_OWNER:0 "Is a Guaranteed Habitable of §Y[Root.GetName]§!"
+  BALANCE_TUNING_CLAIM_CLAIMED_BY_FEDERATION_MEMBER:0 "Is Claimed by a §BFederation Member§!"
+  BALANCE_TUNING_CLAIM_OWNED_BY_NEUTRAL:0 "Is Owned by a §LNeutral Empire§!"
+  BALANCE_TUNING_CLAIM_ILLEGAL:0 "Claim must be in line!"
+  BALANCE_TUNING_CLAIM_ILLEGAL_PROTECTED:0 "Capitals and Guaranteed Habitables cannot be claimed before y30!"
+ balance_tuning_metabolic_ban:0 "This metabolic policy option is disabled by Balance Tuning rules."

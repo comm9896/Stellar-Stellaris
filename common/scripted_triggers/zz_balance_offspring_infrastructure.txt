@@ -1,0 +1,8 @@
+balance_has_active_offspring_infrastructure = {
+	OR = {
+		has_active_building = building_offspring_nest
+		fleet.starbase? = {
+			has_starbase_building = arkship_offspring_outlook
+		}
+	}
+}

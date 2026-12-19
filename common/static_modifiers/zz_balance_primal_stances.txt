@@ -1,0 +1,13 @@
+primal_calling_shelter_modifier = {
+	icon = "gfx/interface/icons/origins/origins_primal_calling.dds"
+	custom_tooltip = primal_calling_shelter_modifier_tt
+	show_only_custom_tooltip = yes
+	diplo_weight_space_fauna_mult = 0.5
+}
+
+primal_calling_symbiosis_modifier = {
+	icon = "gfx/interface/icons/origins/origins_primal_calling.dds"
+	custom_tooltip = primal_calling_symbiosis_modifier_tt
+	show_only_custom_tooltip = yes
+	diplo_weight_space_fauna_mult = 0.5
+}

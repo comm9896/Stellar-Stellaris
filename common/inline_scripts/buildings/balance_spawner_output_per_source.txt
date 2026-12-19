@@ -1,0 +1,81 @@
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		is_hive_species = yes
+	}
+	bonus_pop_growth = 2
+	mult = $SPECIES_SLOTS$
+}
+
+triggered_planet_modifier = {
+	fake_pop_growth_mod = 2
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		owner? = { has_origin = origin_necrophage }
+		growing_species? = {
+			NOT = { has_trait = trait_hive_mind }
+		}
+	}
+	modifier = {
+		logistic_growth_mult = 0.1
+	}
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		spawning_drone_is_offspring_drone_trigger = yes
+	}
+	modifier = {
+		planet_jobs_simple_drone_produces_mult = 0.1
+	}
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		always = yes
+	}
+	planet_amenities_no_happiness_add = 500
+	mult = value:balance_structure_assembly_amenities|SLOTS|$SLOTS$|
+}
+
+triggered_country_modifier = {
+	potential = {
+		healthcare_is_genomic_researcher_trigger = yes
+		exists = owner
+		owner = {
+			has_completed_genetic_situation = no
+		}
+	}
+	biomorphosis_progress_mult = 0.0125
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		healthcare_is_genomic_researcher_trigger = yes
+		exists = owner
+		owner = {
+			has_cloning_artificial_population_tradition = yes
+			is_gestalt = no
+		}
+	}
+	planet_crime_add = @genomic_cloning_crime
+	mult = $SLOTS$
+}
+
+triggered_planet_modifier = {
+	potential = {
+		healthcare_is_genomic_researcher_trigger = yes
+		exists = owner
+		owner = {
+			has_cloning_artificial_population_tradition = yes
+			is_gestalt = yes
+		}
+	}
+	planet_crime_no_happiness_add = @genomic_cloning_crime
+	mult = $SLOTS$
+}

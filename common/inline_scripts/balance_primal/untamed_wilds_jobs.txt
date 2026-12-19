@@ -1,0 +1,18 @@
+# Untamed Wilds grants the appropriate job to the colony's current owner.
+triggered_planet_modifier = {
+	potential = {
+		has_modifier = untamed_wilds
+		exists = owner
+		owner = { is_gestalt = no }
+	}
+	job_wrangler_add = 100
+}
+
+triggered_planet_modifier = {
+	potential = {
+		has_modifier = untamed_wilds
+		exists = owner
+		owner = { is_gestalt = yes }
+	}
+	job_drone_wrangler_add = 100
+}

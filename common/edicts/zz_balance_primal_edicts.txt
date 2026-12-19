@@ -1,0 +1,35 @@
+@Edict1Cost = 15
+@EdictPerpetual = -1
+
+beasts_burden = {
+	length = @EdictPerpetual
+	icon = "GFX_edict_type_policy"
+	resources = {
+		category = edicts
+		cost = {
+			unity = @Edict1Cost
+			multiplier = value:edict_size_effect
+		}
+		upkeep = {
+			unity = @Edict1Cost
+			multiplier = value:edict_size_effect
+		}
+	}
+
+	potential = {
+		has_modifier = primal_calling_exploit_modifier
+	}
+
+	modifier = {
+		planet_farmers_produces_mult = 0.15
+		planet_jobs_worker_produces_mult = 0.10
+		pop_slave_bonus_workforce_mult = 0.10
+	}
+
+	allow = {
+	}
+
+	ai_weight = {
+		weight = 0
+	}
+}

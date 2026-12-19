@@ -1,0 +1,3 @@
+NGameplay = {
+	BRANCH_OFFICE_INCOME_SCALE = 0.05
+}

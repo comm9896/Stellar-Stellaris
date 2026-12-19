@@ -1,0 +1,10 @@
+﻿l_russian:
+ mod_balance_direct_spawner_assembly_workforce:0 "Рабочая сила для прямой органической сборки"
+ mod_balance_host_augmentor_drone_workforce:0 "Рабочая сила дронов-аугментаторов на принимающей планете"
+ mod_balance_host_augmentor_workforce:0 "Рабочая сила аугментаторов на принимающей планете"
+ mod_balance_host_retreat_replicator_workforce:0 "Рабочая сила репликаторов убежища на принимающей планете"
+ mod_balance_host_retreat_spawner_workforce:0 "Рабочая сила производителей потомства в убежище на принимающей планете"
+ mod_balance_host_robot_assembly_workforce:0 "Рабочая сила сборщиков роботов на принимающей планете"
+ mod_balance_host_spawner_workforce:0 "Рабочая сила производителей потомства на принимающей планете"
+ mod_balance_replication_zone_assembly_slots:0 "Ячейки сборки в зоне репликации"
+ mod_balance_replicator_assembly_workforce:0 "Рабочая сила репликаторов для сборки"

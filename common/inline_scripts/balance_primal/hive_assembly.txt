@@ -1,0 +1,11 @@
+# Apply growth from assigned Wranglers without using their effective workforce.
+triggered_planet_modifier = {
+	potential = {
+		owner = {
+			has_origin = origin_primal_calling
+			is_hive_empire = yes
+		}
+	}
+	bonus_pop_growth_mult = 0.025
+	mult = value:balance_assigned_job_bulk|JOB|drone_wrangler|SCOPE|this|
+}

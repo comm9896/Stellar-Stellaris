@@ -1,0 +1,451 @@
+building_fe_clinic_1 = {
+	base_buildtime = @b3_time
+	can_build = yes
+	can_demolish = yes
+	planet_limit = 1
+
+	category = amenity
+
+	building_sets = {
+		fallen_empire
+		urban
+	}
+
+	potential = {
+		owner? = {
+			OR = {
+				is_regular_empire = yes
+				is_hive_empire = yes
+			}
+			OR = {
+				is_fallen_empire = yes
+				has_technology = tech_fe_clinic_1
+				has_country_flag = fe_clinic_1_can_build
+			}
+		}
+		NOR = {
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = ancrel.10004.failtext
+			owner? = {
+				OR = {
+					check_variable = {
+						which = fe_clinic_1_build_count
+						value >= 1
+					}
+					is_fallen_empire = yes
+					has_technology = tech_fe_clinic_1
+				}
+			}
+		}
+	}
+
+	destroy_trigger = {
+		owner? = {
+			is_machine_empire = yes
+			is_fallen_empire = no
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+		upkeep = {
+			trigger = {
+				owner = {
+					is_hive_empire = yes
+					is_wilderness_empire = no
+					NOT = { has_country_flag = virtuality_traditions_unlocked }
+				}
+			}
+			# Energy previously consumed by automated spawning drones.
+			energy = 3
+			mult = value:balance_assembly_automation_energy_mult
+		}
+		cost = {
+			alloys = @fe_alloy_cost_1
+			sr_dark_matter = @fe_rr_cost_1
+		}
+		upkeep = {
+			sr_dark_matter = @fe_rr_upkeep_1
+			alloys = @b2_alloy_upkeep
+			energy = @fe_energy_upkeep_1
+		}
+		cost = {
+			trigger = {
+				owner? = {
+					is_wilderness_empire = yes
+				}
+			}
+			biomass = @b3_biomass
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_wilderness_empire = yes
+				has_tradition = tr_purity_finish
+			}
+		}
+		planet_building_build_speed_mult = 0.03
+		planet_decision_enact_speed_mult = 0.03
+	}
+
+	country_modifier = {
+		leader_lifespan_add = 1
+	}
+
+	inline_script = {
+		script = jobs/spawning_drone_add
+		AMOUNT = 150
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_regular_empire = yes
+			}
+		}
+		job_healthcare_add = 150
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_gestalt = no
+				NOT = { has_country_flag = virtuality_traditions_unlocked }
+			}
+		}
+		job_healthcare_automated_workforce_mult = @fe_automation_specialist_1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_technology = tech_gene_tailoring
+			}
+			any_owned_pop_group = {
+				has_auto_modding_trait = yes
+			}
+		}
+		auto_mod_monthly_add = 400
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				game_start_auto_mod_empire = yes
+			}
+			any_owned_pop_group = {
+				has_auto_modding_trait = yes
+			}
+		}
+		auto_mod_monthly_add = 400
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_country_flag = clone_army_full_potential
+				has_active_tradition = tr_cloning_artificial_population_clone_army
+			}
+		}
+		clone_soldiers_sustained = @clones_sustained_low
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_purity_heightened_attributes_tradition = yes
+			}
+		}
+		organic_pop_bonus_workforce_mult = @medical_workforce_mult
+	}
+
+	on_queued = {
+		if = { # kill on the same planet
+			limit = {
+				is_variable_set = local_spent_biomass
+				any_owned_pop_group = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+			}
+			random_owned_pop_group = {
+				limit = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+				kill_pop_group = {
+					pop_group = this
+					amount = local_spent_biomass
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_variable_set = local_spent_biomass
+			}
+			owner? = {
+				global_biomass_spender = yes
+			}
+		}
+		owner? = {
+			subtract_variable = {
+				which = fe_clinic_1_build_count
+				value = 1
+			}
+		}
+	}
+
+	on_unqueued = {
+		unqueue_biomass_effect = yes
+		owner? = {
+			change_variable = {
+				which = fe_clinic_1_build_count
+				value = 1
+			}
+		}
+	}
+
+	upgrades = {
+		building_fe_clinic_2
+	}
+
+	show_in_tech = tech_fe_clinic_1
+}
+
+building_fe_clinic_2 = {
+	base_buildtime = @b3_time
+	can_build = no
+	planet_limit = 1
+
+	category = amenity
+
+	building_sets = {
+		fallen_empire
+		urban
+	}
+
+	potential = {
+		owner? = {
+			OR = {
+				is_regular_empire = yes
+				is_hive_empire = yes
+			}
+			OR = {
+				is_fallen_empire = yes
+				has_technology = tech_fe_clinic_2
+				has_country_flag = fe_clinic_1_can_build
+			}
+		}
+		NOR = {
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = ancrel.10004.failtext
+			OR = {
+				has_building_construction = building_fe_clinic_2
+				owner? = {
+					OR = {
+						check_variable = {
+							which = fe_clinic_1_upgrade_count
+							value >= 1
+						}
+						is_fallen_empire = yes
+						has_technology = tech_fe_clinic_2
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = cosmogenesis_aborted_tt
+			NOT = {
+				owner? = {
+					has_country_flag = cosmogenesis_aborted
+				}
+			}
+		}
+	}
+
+	destroy_trigger = {
+		owner? = {
+			is_machine_empire = yes
+			is_fallen_empire = no
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+		upkeep = {
+			trigger = {
+				owner = {
+					is_hive_empire = yes
+					is_wilderness_empire = no
+					NOT = { has_country_flag = virtuality_traditions_unlocked }
+				}
+			}
+			# Energy previously consumed by automated spawning drones.
+			energy = 12
+			mult = value:balance_assembly_automation_energy_mult
+		}
+		cost = {
+			alloys = @fe_alloy_cost_2
+			sr_dark_matter = @fe_rr_cost_2
+		}
+		upkeep = {
+			sr_dark_matter = @fe_rr_upkeep_2
+			alloys = @b3_alloy_upkeep
+			energy = @fe_energy_upkeep_2
+		}
+		cost = {
+			trigger = {
+				owner? = {
+					is_wilderness_empire = yes
+				}
+			}
+			biomass = @b3_biomass
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_wilderness_empire = yes
+				has_tradition = tr_purity_finish
+			}
+		}
+		planet_building_build_speed_mult = 0.03
+		planet_decision_enact_speed_mult = 0.03
+	}
+
+	country_modifier = {
+		leader_lifespan_add = 2
+	}
+
+	inline_script = {
+		script = jobs/spawning_drone_add
+		AMOUNT = 300
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_regular_empire = yes
+			}
+		}
+		job_healthcare_add = 300
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_gestalt = no
+				NOT = { has_country_flag = virtuality_traditions_unlocked }
+			}
+		}
+		job_healthcare_automated_workforce_mult = @fe_automation_specialist_2
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_technology = tech_gene_tailoring
+			}
+			any_owned_pop_group = {
+				has_auto_modding_trait = yes
+			}
+		}
+		auto_mod_monthly_add = 600
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				game_start_auto_mod_empire = yes
+			}
+			any_owned_pop_group = {
+				has_auto_modding_trait = yes
+			}
+		}
+		auto_mod_monthly_add = 600
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_country_flag = clone_army_full_potential
+				has_active_tradition = tr_cloning_artificial_population_clone_army
+			}
+		}
+		clone_soldiers_sustained = @clones_sustained_low
+		mult = 2
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_purity_heightened_attributes_tradition = yes
+			}
+		}
+		organic_pop_bonus_workforce_mult = @medical_workforce_mult
+		mult = 2
+	}
+
+	on_queued = {
+		if = { # kill on the same planet
+			limit = {
+				is_variable_set = local_spent_biomass
+				any_owned_pop_group = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+			}
+			random_owned_pop_group = {
+				limit = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+				kill_pop_group = {
+					pop_group = this
+					amount = local_spent_biomass
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_variable_set = local_spent_biomass
+			}
+			owner? = {
+				global_biomass_spender = yes
+			}
+		}
+		owner? = {
+			subtract_variable = {
+				which = fe_clinic_1_upgrade_count
+				value = 1
+			}
+		}
+	}
+
+	on_unqueued = {
+		unqueue_biomass_effect = yes
+		owner? = {
+			change_variable = {
+				which = fe_clinic_1_upgrade_count
+				value = 1
+			}
+		}
+	}
+
+	show_in_tech = tech_fe_clinic_2
+}

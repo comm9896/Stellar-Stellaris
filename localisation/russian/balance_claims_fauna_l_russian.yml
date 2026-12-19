@@ -1,0 +1,10 @@
+﻿l_russian:
+ BALANCE_TUNING_CLAIM_OWNED_BY_FEDERATION_MEMBER:0 "Принадлежит §BЧлену Федерации§!"
+ BALANCE_TUNING_CLAIM_CLAIMED_BY_PLAYER:0 "Заявлено §Y[Root.GetName]§!"
+ BALANCE_TUNING_CLAIM_PROTECTED:0 "Не является столицей или гарантированно пригодным для жизни миром"
+ BALANCE_TUNING_CLAIM_PROTECTED_ORIGINAL_OWNER:0 "Является гарантированно пригодным для жизни миром §Y[Root.GetName]§!"
+ BALANCE_TUNING_CLAIM_CLAIMED_BY_FEDERATION_MEMBER:0 "Заявлено §BЧленом Федерации§!"
+ BALANCE_TUNING_CLAIM_OWNED_BY_NEUTRAL:0 "Принадлежит §LНейтральной Империи§!"
+ BALANCE_TUNING_CLAIM_ILLEGAL:0 "Претензия должна быть в линии!"
+ BALANCE_TUNING_CLAIM_ILLEGAL_PROTECTED:0 "Столицы и гарантированные миры нельзя заявлять до 30 года!"
+ balance_tuning_metabolic_ban:0 "Этот вариант метаболической политики запрещён правилами Balance Tuning."

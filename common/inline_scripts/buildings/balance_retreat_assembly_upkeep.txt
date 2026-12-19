@@ -1,0 +1,47 @@
+upkeep = {
+	alloys = 1
+	mult = value:balance_retreat_assembly_upkeep|KIND|replicator|RESOURCE|alloys|
+}
+
+upkeep = {
+	trigger = { owner = { is_organic_empire = yes } }
+	food = 5
+	mult = value:balance_retreat_assembly_upkeep|KIND|spawner|RESOURCE|food|
+}
+
+upkeep = {
+	trigger = { owner = { is_lithoid_empire = yes } }
+	minerals = 5
+	mult = value:balance_retreat_assembly_upkeep|KIND|spawner|RESOURCE|minerals|
+}
+
+upkeep = {
+	trigger = { owner = { is_infernal_empire = yes } }
+	alloys = 2
+	mult = value:balance_retreat_assembly_upkeep|KIND|spawner|RESOURCE|alloys|
+}
+
+upkeep = {
+	energy = 1
+	mult = value:balance_retreat_assembly_extra_upkeep|KIND|replicator|RESOURCE|energy|
+}
+
+upkeep = {
+	sr_living_metal = 1
+	mult = value:balance_retreat_assembly_extra_upkeep|KIND|replicator|RESOURCE|sr_living_metal|
+}
+
+upkeep = {
+	energy = 1
+	mult = value:balance_retreat_assembly_extra_upkeep|KIND|spawner|RESOURCE|energy|
+}
+
+upkeep = {
+	sr_living_metal = 1
+	mult = value:balance_retreat_assembly_extra_upkeep|KIND|spawner|RESOURCE|sr_living_metal|
+}
+
+inline_script = {
+	script = buildings/balance_assembly_extra_production
+	SLOTS = value:balance_retreat_total_slots
+}

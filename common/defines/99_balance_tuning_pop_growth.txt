@@ -1,0 +1,3 @@
+NPop = {
+	LOGISTIC_POP_GROWTH_FLOOR = 3.0
+}

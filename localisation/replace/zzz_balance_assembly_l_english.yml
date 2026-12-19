@@ -1,0 +1,6 @@
+﻿l_english:
+ building_hive_transcendental_retreat_desc: "The warren provides one Hive assembler equivalent and §G+2§! monthly organic growth for Hive species. For a Progenitor Hive it also increases Menial Drone output on this colony by §G10%§!."
+ building_genomic_facility_desc: "This facility studies the genetic future of our species. For Hive Minds it provides two assembler equivalents, giving §G+4§! monthly organic growth for Hive species. For a Progenitor Hive they also increase Menial Drone output on this colony by §G20%§!."
+ natural_design_hive_ascension_bonus: "For each §YAscension Perk§! taken by the empire, this colony gains: $TABBED_NEW_LINE$- Growth Speed: §G+2.5%§!. $TABBED_NEW_LINE$- $r_unity$: §G+1§! base Unity per assembler equivalent, including the warren itself (one equivalent corresponds to 100 assembler workforce)."
+ mod_planet_pop_assemblers_unity_produces_add: "£unity£ Unity per 100 assembler workforce or equivalent"
+ natural_design_hive_ascension_bonus_no_scope: "$natural_design_hive_ascension_bonus$"

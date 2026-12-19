@@ -1,0 +1,189 @@
+building_identity_complex = {
+	base_buildtime = @b3_time
+	empire_limit = {
+		base = 1
+	}
+
+	desc = {
+		text = building_identity_complex_desc
+	}
+
+	category = pop_assembly
+
+	building_sets = {
+		government
+		urban
+		research
+		physics
+	}
+
+	potential = {
+		owner = {
+			has_country_flag = identity_complex_available
+		}
+	}
+
+	destroy_trigger = {
+		exists = owner
+		NOT = {
+			owner = { has_country_flag = identity_complex_available }
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 1000
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner? = {
+				NOT = { has_country_flag = identity_designer_converter }
+			}
+		}
+		planet_pop_assembly_add = 2
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				exists = ruler
+				ruler = {
+					has_trait = leader_trait_legendary_great_inventor
+				}
+				NOT = {
+					has_valid_civic = civic_dystopian_society
+				}
+			}
+		}
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				exists = ruler
+				ruler = {
+					has_trait = leader_trait_legendary_great_inventor_2
+				}
+				NOT = {
+					has_valid_civic = civic_dystopian_society
+				}
+			}
+		}
+		planet_amenities_add = 400
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				exists = ruler
+				ruler = {
+					has_trait = leader_trait_legendary_great_inventor_3
+				}
+				NOT = {
+					has_valid_civic = civic_dystopian_society
+				}
+			}
+		}
+		planet_amenities_add = 600
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_active_tradition = tr_synthetics_prefabricated_components
+				NOT = {
+					has_valid_civic = civic_dystopian_society
+				}
+			}
+		}
+		planet_amenities_add = 400
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner? = { has_policy_flag = computation_core_production }
+		}
+		foundry_jobs_bonus_workforce_mult = 0.050
+		artisan_jobs_bonus_workforce_mult = 0.050
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner? = { has_policy_flag = computation_core_stability }
+		}
+		bureaucrat_jobs_bonus_workforce_mult = 0.050
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			owner? = { has_policy_flag = computation_core_research }
+		}
+		physicist_jobs_bonus_workforce_mult = 0.050
+		biologist_jobs_bonus_workforce_mult = 0.050
+		engineer_jobs_bonus_workforce_mult = 0.050
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			always = yes
+		}
+		# Actual value determined in the script value below
+		branch_office_value_mult = 2
+		mult = value:balance_structure_assembly_branch|SLOTS|1|
+	}
+
+	resources = {
+		category = planet_buildings
+		produces = {
+			society_research = 1
+			mult = value:balance_assembler_bonus_production|RESOURCE|society_research|SLOTS|2|
+		}
+		produces = {
+			unity = 1
+			mult = value:balance_assembler_bonus_production|RESOURCE|unity|SLOTS|2|
+		}
+		inline_script = {
+			script = buildings/balance_assembly_extra_upkeep
+			SLOTS = 2
+		}
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = rare_crystals
+			COST = @b3_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = {
+			energy = @b3_upkeep
+		}
+		produces = {
+			trigger = {
+				owner = { has_country_flag = identity_designer_converter }
+			}
+			engineering_research = 1
+			mult = value:balance_identity_research|PER_SLOT|1|
+		}
+		produces = {
+			trigger = {
+				owner = { NOT = { has_country_flag = identity_designer_converter } }
+			}
+			engineering_research = 1
+			mult = value:balance_identity_research|PER_SLOT|2.5|
+		}
+		upkeep = {
+			mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|1|
+			alloys = 4
+		}
+	}
+
+	is_essential = yes
+}

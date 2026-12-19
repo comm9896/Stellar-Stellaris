@@ -1,0 +1,74 @@
+# Restored 3.14 Primal Calling ethic effects; amenities use the 4.6 scale.
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_primal_calling is_materialist = yes }
+	}
+	planet_amenities_add = 200
+	mult = value:scripted_modifier_ethics_weight_mult|MODIFIER|pop_job_amenities_mult|ETHIC|materialist|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_primal_calling is_spiritualist = yes }
+	}
+	pop_amenities_usage_mult = -0.025
+	mult = value:scripted_ethics_weight_mult|ETHIC|spiritualist|
+}
+
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_primal_calling is_militarist = yes }
+	}
+	country_naval_cap_add = 1
+	mult = value:scripted_ethics_weight_mult|ETHIC|militarist|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_primal_calling is_egalitarian = yes }
+	}
+	pop_housing_usage_mult = -0.0125
+	mult = value:scripted_ethics_weight_mult|ETHIC|egalitarian|
+}
+
+triggered_country_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_primal_calling is_authoritarian = yes }
+	}
+	country_edict_fund_add = 3
+	mult = value:scripted_ethics_weight_mult|ETHIC|authoritarian|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_primal_calling is_xenophobe = yes }
+	}
+	pop_citizen_happiness = 0.0125
+	mult = value:scripted_ethics_weight_mult|ETHIC|xenophobe|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_primal_calling is_xenophile = yes }
+	}
+	planet_pops_upkeep_mult = -0.0125
+	mult = value:scripted_ethics_weight_mult|ETHIC|xenophile|
+}
+
+# 4.6 removed the active living-standard-only modifier; this covers all pop trade.
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_origin = origin_primal_calling is_pacifist = yes }
+	}
+	planet_pops_trade_produces_mult = 0.05
+	mult = value:scripted_ethics_weight_mult|ETHIC|pacifist|
+}

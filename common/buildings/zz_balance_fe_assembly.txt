@@ -1,0 +1,483 @@
+building_fe_assembly_1 = {
+	base_buildtime = @b3_time
+	can_build = yes
+	can_demolish = yes
+	planet_limit = 1
+
+	category = pop_assembly
+
+	building_sets = {
+		fallen_empire
+		urban
+	}
+
+	potential = {
+		exists = owner
+		OR = {
+			owner? = {
+				is_regular_empire = yes
+				NOT = {
+					has_policy_flag = robots_outlawed
+				}
+				OR = {
+					NOT = {
+						has_ascension_perk = ap_engineered_evolution
+					}
+					is_materialist = yes
+				}
+			}
+			owner? = {
+				is_machine_empire = yes
+			}
+		}
+
+		owner? = {
+			OR = {
+				is_fallen_empire = yes
+				has_technology = tech_fe_assembly_1
+				has_country_flag = fe_assembly_1_can_build
+			}
+		}
+
+		NOR = {
+			has_modifier = resort_colony
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = ancrel.10004.failtext
+			owner? = {
+				OR = {
+					check_variable = {
+						which = fe_assembly_1_build_count
+						value >= 1
+					}
+					is_fallen_empire = yes
+					has_technology = tech_fe_assembly_1
+				}
+			}
+		}
+	}
+
+	destroy_trigger = {
+		owner? = {
+			is_fallen_empire = no
+			is_machine_empire = no
+			OR = {
+				is_regular_empire = no
+				has_policy_flag = robots_outlawed
+			}
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/balance_robot_assembly_upkeep
+			SLOTS = 1.5
+		}
+		upkeep = {
+			trigger = {
+				owner = {
+					NOT = { has_country_flag = virtuality_traditions_unlocked }
+					OR = {
+						is_gestalt = no
+						is_wilderness_empire = no
+					}
+				}
+			}
+			# Energy previously consumed by the building's native automation.
+			energy = 3
+			mult = value:balance_assembly_automation_energy_mult
+		}
+		cost = {
+			alloys = @fe_alloy_cost_1
+			sr_living_metal = @fe_rr_cost_1
+		}
+		upkeep = {
+			sr_living_metal = @fe_rr_upkeep_1
+			alloys = @b3_alloy_upkeep
+			energy = @fe_energy_upkeep_1
+		}
+		cost = {
+			trigger = {
+				owner? = {
+					is_wilderness_empire = yes
+				}
+			}
+			biomass = @b3_biomass
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_wilderness_empire = yes
+				has_tradition = tr_purity_finish
+			}
+		}
+		planet_building_build_speed_mult = 0.03
+		planet_decision_enact_speed_mult = 0.03
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				OR = {
+					has_origin = origin_mechanists
+					is_individual_machine = yes
+					has_country_flag = synthetic_empire
+				}
+			}
+			any_owned_pop_group = {
+				has_auto_modding_trait = yes
+			}
+		}
+		auto_mod_monthly_add = 200
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_country_flag = synth_unscheduled_updates
+			}
+		}
+		planet_pop_assembly_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_country_flag = synth_safe_updates
+			}
+		}
+		planet_pop_assembly_mult = -0.1
+		planet_stability_add = 1
+	}
+
+	inline_script = {
+		script = buildings/balance_robot_assembly_output
+		SLOTS = 1.5
+		SPECIES_SLOTS = 1.5
+	}
+
+	# Supports remaining job slots from other sources on this colony.
+	inline_script = {
+		script = jobs/fe_automation
+		JOB = roboticist
+		GESTALT_JOB = replicator
+		TIER = specialist_1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_machine_empire = yes
+			}
+			any_owned_pop_group = {
+				has_auto_modding_trait = yes
+			}
+		}
+		auto_mod_monthly_add = 200
+	}
+
+	on_queued = {
+		if = { # kill on the same planet
+			limit = {
+				is_variable_set = local_spent_biomass
+				any_owned_pop_group = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+			}
+			random_owned_pop_group = {
+				limit = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+				kill_pop_group = {
+					pop_group = this
+					amount = local_spent_biomass
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_variable_set = local_spent_biomass
+			}
+			owner? = {
+				global_biomass_spender = yes
+			}
+		}
+		owner? = {
+			subtract_variable = {
+				which = fe_assembly_1_build_count
+				value = 1
+			}
+		}
+	}
+
+	on_unqueued = {
+		unqueue_biomass_effect = yes
+		owner? = {
+			change_variable = {
+				which = fe_assembly_1_build_count
+				value = 1
+			}
+		}
+	}
+
+	upgrades = {
+		building_fe_assembly_2
+	}
+
+	show_in_tech = tech_fe_assembly_1
+}
+
+building_fe_assembly_2 = {
+	base_buildtime = @b3_time
+	can_build = no
+	planet_limit = 1
+
+	category = pop_assembly
+
+	building_sets = {
+		fallen_empire
+		urban
+	}
+
+	potential = {
+		exists = owner
+		OR = {
+			owner? = {
+				is_regular_empire = yes
+				NOT = {
+					has_policy_flag = robots_outlawed
+				}
+				OR = {
+					is_ai = no
+					NOT = {
+						has_ascension_perk = ap_engineered_evolution
+					}
+					is_materialist = yes
+				}
+			}
+			owner? = {
+				is_machine_empire = yes
+			}
+		}
+		owner? = {
+			OR = {
+				is_fallen_empire = yes
+				has_technology = tech_fe_assembly_2
+				has_country_flag = fe_assembly_1_can_build
+			}
+		}
+
+		NOR = {
+			has_modifier = resort_colony
+			has_modifier = slave_colony
+			has_modifier = penal_colony
+		}
+	}
+
+	allow = {
+		custom_tooltip = {
+			fail_text = ancrel.10004.failtext
+			OR = {
+				has_building_construction = building_fe_assembly_2
+				owner? = {
+					OR = {
+						check_variable = {
+							which = fe_assembly_1_upgrade_count
+							value >= 1
+						}
+						is_fallen_empire = yes
+						has_technology = tech_fe_assembly_2
+					}
+				}
+			}
+		}
+		custom_tooltip = {
+			fail_text = cosmogenesis_aborted_tt
+			NOT = {
+				owner? = {
+					has_country_flag = cosmogenesis_aborted
+				}
+			}
+		}
+	}
+
+	destroy_trigger = {
+		owner? = {
+			is_fallen_empire = no
+			is_machine_empire = no
+			OR = {
+				is_regular_empire = no
+				has_policy_flag = robots_outlawed
+			}
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/balance_robot_assembly_upkeep
+			SLOTS = 3
+		}
+		upkeep = {
+			trigger = {
+				owner = {
+					NOT = { has_country_flag = virtuality_traditions_unlocked }
+					OR = {
+						is_gestalt = no
+						is_wilderness_empire = no
+					}
+				}
+			}
+			# Energy previously consumed by the building's native automation.
+			energy = 12
+			mult = value:balance_assembly_automation_energy_mult
+		}
+		cost = {
+			alloys = @fe_alloy_cost_2
+			sr_living_metal = @fe_rr_cost_2
+		}
+		upkeep = {
+			sr_living_metal = @fe_rr_upkeep_2
+			alloys = @b4_alloy_upkeep
+			energy = @fe_energy_upkeep_2
+		}
+		cost = {
+			trigger = {
+				owner? = {
+					is_wilderness_empire = yes
+				}
+			}
+			biomass = @b3_biomass
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_wilderness_empire = yes
+				has_tradition = tr_purity_finish
+			}
+		}
+		planet_building_build_speed_mult = 0.03
+		planet_decision_enact_speed_mult = 0.03
+	}
+
+	inline_script = {
+		script = buildings/balance_robot_assembly_output
+		SLOTS = 3
+		SPECIES_SLOTS = 3
+	}
+
+	# Supports remaining job slots from other sources on this colony.
+	inline_script = {
+		script = jobs/fe_automation
+		JOB = roboticist
+		GESTALT_JOB = replicator
+		TIER = specialist_2
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				OR = {
+					has_origin = origin_mechanists
+					is_individual_machine = yes
+					has_country_flag = synthetic_empire
+				}
+			}
+			any_owned_pop_group = {
+				has_auto_modding_trait = yes
+			}
+		}
+		auto_mod_monthly_add = 500
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_country_flag = synth_unscheduled_updates
+			}
+		}
+		planet_pop_assembly_mult = 0.1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				has_country_flag = synth_safe_updates
+			}
+		}
+		planet_pop_assembly_mult = -0.1
+		planet_stability_add = 1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_machine_empire = yes
+			}
+			any_owned_pop_group = {
+				has_auto_modding_trait = yes
+			}
+		}
+		auto_mod_monthly_add = 500
+	}
+
+	on_queued = {
+		if = { # kill on the same planet
+			limit = {
+				is_variable_set = local_spent_biomass
+				any_owned_pop_group = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+			}
+			random_owned_pop_group = {
+				limit = {
+					has_trait = trait_wilderness
+					pop_group_size > local_spent_biomass
+				}
+				kill_pop_group = {
+					pop_group = this
+					amount = local_spent_biomass
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				is_variable_set = local_spent_biomass
+			}
+			owner? = {
+				global_biomass_spender = yes
+			}
+		}
+		owner? = {
+			subtract_variable = {
+				which = fe_assembly_1_upgrade_count
+				value = 1
+			}
+		}
+	}
+
+	on_unqueued = {
+		unqueue_biomass_effect = yes
+		owner? = {
+			change_variable = {
+				which = fe_assembly_1_upgrade_count
+				value = 1
+			}
+		}
+	}
+
+	show_in_tech = tech_fe_assembly_2
+}

@@ -1,0 +1,6 @@
+untamed_wilds = {
+	planet_jobs_unity_produces_mult = 0.15
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_titanic_life.dds"
+	icon_frame = 1
+}

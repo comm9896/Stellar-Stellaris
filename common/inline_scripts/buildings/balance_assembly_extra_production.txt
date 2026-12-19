@@ -1,0 +1,14 @@
+produces = {
+	society_research = 1
+	mult = value:balance_assembler_bonus_production|RESOURCE|society_research|SLOTS|$SLOTS$|
+}
+
+produces = {
+	unity = 1
+	mult = value:balance_assembler_bonus_production|RESOURCE|unity|SLOTS|$SLOTS$|
+}
+
+produces = {
+	engineering_research = 1
+	mult = value:balance_assembler_bonus_production|RESOURCE|engineering_research|SLOTS|$SLOTS$|
+}
