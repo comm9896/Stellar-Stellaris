@@ -1,0 +1,214 @@
+# Bio-Parity Refit: evasion half of the split Maneuvering Tentacles mutation.
+# The vanilla tentacles (see 01_mutation_utilities_components.txt) now grant combat speed only.
+
+utility_component_template = {
+	key = "EVASIVE_TENTACLES_SMALL"
+	size = small
+	icon = "GFX_mutation_maneuvering_tentacles_1"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_1" }
+	component_set = "EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.05
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 8
+		}
+	}
+}
+
+utility_component_template = {
+	key = "EVASIVE_TENTACLES_MEDIUM"
+	size = medium
+	icon = "GFX_mutation_maneuvering_tentacles_1"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_1" }
+	component_set = "EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.05
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 8
+		}
+	}
+}
+
+utility_component_template = {
+	key = "EVASIVE_TENTACLES_LARGE"
+	size = large
+	icon = "GFX_mutation_maneuvering_tentacles_1"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_1" }
+	component_set = "EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.05
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 8
+		}
+	}
+}
+
+utility_component_template = {
+	key = "EVASIVE_TENTACLES_EXTRA_LARGE"
+	size = extra_large
+	icon = "GFX_mutation_maneuvering_tentacles_1"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_1" }
+	component_set = "EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.05
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 8
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENHANCED_EVASIVE_TENTACLES_SMALL"
+	size = small
+	icon = "GFX_mutation_maneuvering_tentacles_2"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_2" }
+	component_set = "ENHANCED_EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 12
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENHANCED_EVASIVE_TENTACLES_MEDIUM"
+	size = medium
+	icon = "GFX_mutation_maneuvering_tentacles_2"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_2" }
+	component_set = "ENHANCED_EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 12
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENHANCED_EVASIVE_TENTACLES_LARGE"
+	size = large
+	icon = "GFX_mutation_maneuvering_tentacles_2"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_2" }
+	component_set = "ENHANCED_EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 12
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENHANCED_EVASIVE_TENTACLES_EXTRA_LARGE"
+	size = extra_large
+	icon = "GFX_mutation_maneuvering_tentacles_2"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_2" }
+	component_set = "ENHANCED_EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 12
+		}
+	}
+}
+
+# Bio-Parity Refit: варианты T-тира для троек пустотных червей.
+
+utility_component_template = {
+	key = "EVASIVE_TENTACLES_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_maneuvering_tentacles_1"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_1" }
+	component_set = "EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 16
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENHANCED_EVASIVE_TENTACLES_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_maneuvering_tentacles_2"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_2" }
+	component_set = "ENHANCED_EVASIVE_TENTACLES"
+
+	modifier = {
+		ship_evasion_mult = 0.20
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 24
+		}
+	}
+}

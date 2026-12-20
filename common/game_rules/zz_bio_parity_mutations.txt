@@ -1,0 +1,4 @@
+# Bio-Parity Refit: mutations are usable before Controlled Mutations research.
+can_use_mutations = {
+	hidden_trigger = { exists = this }
+}

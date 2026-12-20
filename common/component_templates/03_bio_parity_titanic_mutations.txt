@@ -1,0 +1,3892 @@
+# Bio-Parity Refit: компоненты мутаций T-тира для троек пустотных червей.
+# Обычные T-компоненты дают удвоенную ёмкость XL-слота; уникальные эффекты остаются уникальными.
+
+# Локальные переменные для T-вариантов штурмовиков.
+@attack_range = 10
+@engagement_range = 125
+@launch_time = 2
+@speed1 = 550
+@speed2 = 600
+@speed3 = 650
+@speed4 = 700
+@speed5 = 725
+@speed6 = 800
+@regen = 0.5
+
+### Оружие
+
+weapon_component_template = {
+	key = "RED_EYE_BEAM_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_eye_beam_1"
+	icon_frame = 1
+	prerequisites = { "tech_lasers_1" }
+	component_set = "RED_EYE_BEAM"
+	projectile_gfx = "infrared_laser_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 320.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BLUE_EYE_BEAM_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_eye_beam_2"
+	icon_frame = 1
+	prerequisites = { "tech_lasers_2" }
+	component_set = "BLUE_EYE_BEAM"
+	projectile_gfx = "blue_laser_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "UV_EYE_BEAM_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_eye_beam_3"
+	icon_frame = 1
+	prerequisites = { "tech_lasers_3" }
+	component_set = "UV_EYE_BEAM"
+	projectile_gfx = "uv_laser_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "XRAY_EYE_BEAM_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_eye_beam_4"
+	icon_frame = 1
+	prerequisites = { "tech_lasers_4" }
+	component_set = "XRAY_EYE_BEAM"
+	projectile_gfx = "uv_laser_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			rare_crystals = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "GAMMA_EYE_BEAM_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_eye_beam_5"
+	icon_frame = 1
+	prerequisites = { "tech_lasers_5" }
+	component_set = "GAMMA_EYE_BEAM"
+	projectile_gfx = "uv_laser_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			rare_crystals = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_PLASMA_THROWER_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_bio_plasma_1"
+	icon_frame = 1
+	prerequisites = { "tech_plasma_1" }
+	component_set = "BIO_PLASMA_THROWER"
+	projectile_gfx = "bio_plasma_thrower_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_PLASMA_ACCELERATOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_bio_plasma_2"
+	icon_frame = 1
+	prerequisites = { "tech_plasma_2" }
+	component_set = "BIO_PLASMA_ACCELERATOR"
+	projectile_gfx = "bio_plasma_accelerator_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			exotic_gases = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_PLASMA_CANNON_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_bio_plasma_3"
+	icon_frame = 1
+	prerequisites = { "tech_plasma_3" }
+	component_set = "BIO_PLASMA_CANNON"
+	projectile_gfx = "bio_plasma_cannon_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			exotic_gases = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "PARTICLE_BEAM_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_beam_1"
+	icon_frame = 1
+	prerequisites = { "tech_energy_lance_1" }
+	component_set = "PARTICLE_BEAM"
+	projectile_gfx = "particle_beam"
+	tags = {
+		weapon_type_energy
+		weapon_role_artillery
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			rare_crystals = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "TACHYON_BEAM_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_beam_2"
+	icon_frame = 1
+	prerequisites = { "tech_energy_lance_2" }
+	component_set = "TACHYON_BEAM"
+	projectile_gfx = "tachyon_lance"
+	tags = {
+		weapon_type_energy
+		weapon_role_artillery
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912.00
+		}
+		cost = {
+			rare_crystals = 3.38
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SHARP_EYE_LASER_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_laser_1"
+	icon_frame = 1
+	prerequisites = { "tech_mining_drone_weapon_1" }
+	component_set = "SHARP_EYE_LASER"
+	projectile_gfx = "gamma_laser_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		weapon_role_anti_hull
+		brawler
+		brawler_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "PROTON_THROWER_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_thrower_1"
+	icon_frame = 1
+	prerequisites = { "tech_energy_torpedoes_1" }
+	component_set = "PROTON_THROWER"
+	projectile_gfx = "proton_thrower"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			exotic_gases = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "NEUTRON_THROWER_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_thrower_2"
+	icon_frame = 1
+	prerequisites = { "tech_energy_torpedoes_2" }
+	component_set = "NEUTRON_THROWER"
+	projectile_gfx = "neutron_thrower"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912.00
+		}
+		cost = {
+			exotic_gases = 3.38
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_DISINTEGRATOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_disintigrator"
+	icon_frame = 1
+	prerequisites = { "tech_extradimensional_weapon_1" }
+	component_set = "BIO_DISINTEGRATOR"
+	projectile_gfx = "space_whale_weapon"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_hull
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912.00
+		}
+		cost = {
+			rare_crystals = 3.38
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "MOLECULAR_DISRUPTOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_disruptor_1"
+	icon_frame = 1
+	prerequisites = { "tech_disruptors_1" }
+	component_set = "MOLECULAR_DISRUPTOR"
+	projectile_gfx = "bio_disruptor_1_large"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_hull
+		brawler
+		brawler_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ION_MOLECULAR_DISRUPTOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_disruptor_2"
+	icon_frame = 1
+	prerequisites = { "tech_disruptors_2" }
+	component_set = "ION_MOLECULAR_DISRUPTOR"
+	projectile_gfx = "bio_disruptor_2_large"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_hull
+		brawler
+		brawler_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			rare_crystals = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "PHASED_MOLECULAR_DISRUPTOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_disruptor_3"
+	icon_frame = 1
+	prerequisites = { "tech_disruptors_3" }
+	component_set = "PHASED_MOLECULAR_DISRUPTOR"
+	projectile_gfx = "bio_disruptor_3_large"
+	tags = {
+		weapon_type_energy
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_hull
+		brawler
+		brawler_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			rare_crystals = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "LIGHTNING_BREATH_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_lightning_breath_1"
+	icon_frame = 1
+	prerequisites = { "tech_space_cloud_weapon_1" }
+	component_set = "LIGHTNING_BREATH"
+	projectile_gfx = "lightning_breath"
+	tags = {
+		weapon_type_energy
+		weapon_type_space_fauna
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_hull
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 136.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "LIGHTNING_EMITTER_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_lightning_emitter_1"
+	icon_frame = 1
+	prerequisites = { "tech_arc_emitter_1" }
+	component_set = "LIGHTNING_EMITTER"
+	projectile_gfx = "arc_emitter"
+	tags = {
+		weapon_type_energy
+		weapon_role_artillery
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	min_range = 10
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			rare_crystals = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "FOCUSED_LIGHTNING_EMITTER_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_lightning_emitter_2"
+	icon_frame = 1
+	prerequisites = { "tech_arc_emitter_2" }
+	component_set = "FOCUSED_LIGHTNING_EMITTER"
+	projectile_gfx = "focused_arc_emitter"
+	tags = {
+		weapon_type_energy
+		weapon_role_artillery
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	min_range = 10
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912.00
+		}
+		cost = {
+			rare_crystals = 3.38
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ENERGY_SIPHON_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_siphon_1"
+	icon_frame = 1
+	prerequisites = { "tech_space_whale_weapon_1" }
+	component_set = "ENERGY_SIPHON"
+	projectile_gfx = "space_whale_weapon"
+	tags = {
+		weapon_type_energy
+		weapon_type_space_fauna
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+	}
+	on_hit = {
+		custom_tooltip = "energy_siphon_on_hit_t_tt"
+		hidden_effect = {
+			from = { repair_shield_amount = @energy_siphon_shield_t_regen }
+		}
+	}
+	custom_tooltip = "energy_siphon_t_tt"
+	modifier = {
+		ship_shield_add = @energy_siphon_shield_t
+	}
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 480
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "NULL_VOID_SIPHON_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_siphon_2"
+	icon_frame = 1
+	prerequisites = { "null_void_beam" }
+	component_set = "NULL_VOID_SIPHON"
+	projectile_gfx = "space_whale_weapon"
+	tags = {
+		weapon_type_energy
+		weapon_type_space_fauna
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SHARD_ACCELERATOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_1"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_1" }
+	component_set = "SHARD_ACCELERATOR"
+	projectile_gfx = "shard_accelerator_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 320.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_COIL_SHARD_ACCELERATOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_2"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_2" }
+	component_set = "BIO_COIL_SHARD_ACCELERATOR"
+	projectile_gfx = "bio_coil_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SHARD_RAIL_ACCELERATOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_3"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_3" }
+	component_set = "SHARD_RAIL_ACCELERATOR"
+	projectile_gfx = "shard_rail_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ADVANCED_SHARD_RAIL_ACCELERATOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_4"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_4" }
+	component_set = "ADVANCED_SHARD_RAIL_ACCELERATOR"
+	projectile_gfx = "advanced_shard_rail_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			volatile_motes = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SHARD_GAUSS_ACCELERATOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_3"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_5" }
+	component_set = "SHARD_GAUSS_ACCELERATOR"
+	projectile_gfx = "shard_gauss_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			volatile_motes = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "THORN_CANNON_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_thorn_cannon_1"
+	icon_frame = 1
+	prerequisites = { "tech_autocannons_1" }
+	component_set = "THORN_CANNON"
+	projectile_gfx = "thorn_cannon_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		brawler
+		brawler_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "RIPPER_THORN_CANNON_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_thorn_cannon_2"
+	icon_frame = 1
+	prerequisites = { "tech_autocannons_2" }
+	component_set = "RIPPER_THORN_CANNON"
+	projectile_gfx = "ripper_thorn_cannon_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		brawler
+		brawler_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			volatile_motes = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ACIDSTORM_THORN_CANNON_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_thorn_cannon_3"
+	icon_frame = 1
+	prerequisites = { "tech_autocannons_3" }
+	component_set = "ACIDSTORM_THORN_CANNON"
+	projectile_gfx = "acidstorm_thorn_cannon_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		brawler
+		brawler_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			volatile_motes = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "NANITE_INFUSED_THORN_CANNON_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_thorn_cannon_4"
+	icon_frame = 1
+	prerequisites = { "tech_nanite_autocannon" }
+	component_set = "NANITE_INFUSED_THORN_CANNON"
+	projectile_gfx = "acidstorm_thorn_cannon_l"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		brawler
+		brawler_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 456.00
+		}
+		cost = {
+			nanites = 3.38
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = nanites }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "CHITIN_BATTERY_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_chitin_1"
+	icon_frame = 1
+	prerequisites = { "tech_kinetic_artillery_1" }
+	component_set = "CHITIN_BATTERY"
+	projectile_gfx = "chitin_battery"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+		weapon_role_artillery
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			volatile_motes = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "CHITIN_ARTILLERY_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_chitin_2"
+	icon_frame = 1
+	prerequisites = { "tech_kinetic_artillery_2" }
+	component_set = "CHITIN_ARTILLERY"
+	projectile_gfx = "chitin_artillery"
+	tags = {
+		weapon_type_kinetic
+		t_slot
+		weapon_role_artillery
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912.00
+		}
+		cost = {
+			volatile_motes = 3.38
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "MEGA_BOMBARD_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_bombard_1"
+	icon_frame = 1
+	prerequisites = { "tech_mass_accelerator_1" }
+	component_set = "MEGA_BOMBARD"
+	projectile_gfx = "mega_bombard"
+	tags = {
+		weapon_type_kinetic
+		weapon_role_artillery
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			volatile_motes = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "GIGA_BOMBARD_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_bombard_2"
+	icon_frame = 1
+	prerequisites = { "tech_mass_accelerator_2" }
+	component_set = "GIGA_BOMBARD"
+	projectile_gfx = "giga_bombard"
+	tags = {
+		weapon_type_kinetic
+		weapon_role_artillery
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912.00
+		}
+		cost = {
+			volatile_motes = 3.38
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "MIASMA_LAUNCHER_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_launcher_1"
+	icon_frame = 1
+	prerequisites = { "tech_missiles_1" }
+	component_set = "MIASMA_LAUNCHER"
+	projectile_gfx = "voidspawn_missile"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 320.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "VOLATILE_MIASMA_LAUNCHER_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_launcher_2"
+	icon_frame = 1
+	prerequisites = { "tech_missiles_2" }
+	component_set = "VOLATILE_MIASMA_LAUNCHER"
+	projectile_gfx = "voidspawn_missile"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ANTIMATTER_LAUNCHER_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_launcher_3"
+	icon_frame = 1
+	prerequisites = { "tech_missiles_3" }
+	component_set = "ANTIMATTER_LAUNCHER"
+	projectile_gfx = "voidspawn_missile"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "QUANTUM_LAUNCHER_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_launcher_4"
+	icon_frame = 1
+	prerequisites = { "tech_missiles_4" }
+	component_set = "QUANTUM_LAUNCHER"
+	projectile_gfx = "voidspawn_missile"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			volatile_motes = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "MARAUDER_LAUNCHER_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_launcher_5"
+	icon_frame = 1
+	prerequisites = { "tech_missiles_4" }
+	component_set = "MARAUDER_LAUNCHER"
+	projectile_gfx = "voidspawn_missile"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			volatile_motes = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SPORE_LAUNCHER_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_spore_launcher_1"
+	icon_frame = 1
+	prerequisites = { "tech_swarmer_missiles_1" }
+	component_set = "REGULAR_SPORE_LAUNCHER"
+	projectile_gfx = "spore_launcher"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BARBED_SPORE_LAUNCHER_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_spore_launcher_2"
+	icon_frame = 1
+	prerequisites = { "tech_swarmer_missiles_2" }
+	component_set = "BARBED_SPORE_LAUNCHER"
+	projectile_gfx = "spore_launcher_02"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			volatile_motes = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_TORPEDOES_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_bio_torpedoes_1"
+	icon_frame = 1
+	prerequisites = {
+		tech_torpedoes_1
+	}
+	component_set = "BIO_TORPEDOES"
+	projectile_gfx = "scourge_missile"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		explosive
+		explosive_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "CARAPACE_BIO_TORPEDOES_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_bio_torpedoes_2"
+	icon_frame = 1
+	prerequisites = { "tech_torpedoes_2" }
+	component_set = "CARAPACE_BIO_TORPEDOES"
+	projectile_gfx = "scourge_missile"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		explosive
+		explosive_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			volatile_motes = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "DEVASTATOR_BIO_TORPEDOES_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_bio_torpedoes_3"
+	icon_frame = 1
+	prerequisites = { "tech_torpedoes_3" }
+	component_set = "DEVASTATOR_BIO_TORPEDOES"
+	projectile_gfx = "scourge_missile"
+	tags = {
+		weapon_type_explosive
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		explosive
+		explosive_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			volatile_motes = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "LARGE_SCOURGE_MISSILE_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_scourge_missile_1"
+	icon_frame = 1
+	prerequisites = { "tech_scourge_missile_1" }
+	component_set = "LARGE_SCOURGE_MISSILE"
+	projectile_gfx = "scourge_missile"
+	tags = {
+		weapon_type_explosive
+		weapon_swarm
+		weapon_type_space_fauna
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 1040.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BARB_BATTERIES_TITANIC"
+	size = titanic
+	type = point_defence
+	icon = "GFX_mutation_barb_1"
+	icon_frame = 1
+	prerequisites = { "tech_flak_batteries_1" }
+	component_set = "BARB_BATTERIES"
+	projectile_gfx = "barb_battery_1"
+	tags = {
+		weapon_type_point_defense
+		weapon_type_kinetic
+	}
+	ai_tags = {
+		weapon_role_point_defense
+		screen
+		screen_stealth
+	}
+	point_defence_targets = { "missile" "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 256
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BARB_CANNONS_TITANIC"
+	size = titanic
+	type = point_defence
+	icon = "GFX_mutation_barb_2"
+	icon_frame = 1
+	prerequisites = { "tech_flak_batteries_2" }
+	component_set = "BARB_CANNONS"
+	projectile_gfx = "barb_battery_2"
+	tags = {
+		weapon_type_point_defense
+		weapon_type_kinetic
+	}
+	ai_tags = {
+		weapon_role_point_defense
+		screen
+		screen_stealth
+	}
+	point_defence_targets = { "missile" "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 320.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BARB_ARTILLERY_TITANIC"
+	size = titanic
+	type = point_defence
+	icon = "GFX_mutation_barb_3"
+	icon_frame = 1
+	prerequisites = { "tech_flak_batteries_3" }
+	component_set = "BARB_ARTILLERY"
+	projectile_gfx = "barb_battery_3"
+	tags = {
+		weapon_type_point_defense
+		weapon_type_kinetic
+	}
+	ai_tags = {
+		weapon_role_point_defense
+		screen
+		screen_stealth
+	}
+	point_defence_targets = { "missile" "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "NANITE_INFUSED_BARB_ARTILLERY_TITANIC"
+	size = titanic
+	type = point_defence
+	icon = "GFX_mutation_barb_4"
+	icon_frame = 1
+	prerequisites = { "tech_nanite_flak_batteries" }
+	component_set = "NANITE_INFUSED_BARB_ARTILLERY"
+	projectile_gfx = "barb_battery_4"
+	tags = {
+		weapon_type_point_defense
+		weapon_type_kinetic
+	}
+	ai_tags = {
+		weapon_role_point_defense
+		screen
+		screen_stealth
+	}
+	point_defence_targets = { "missile" "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+		cost = {
+			nanites = 3.38
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = nanites }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SENTINEL_SPITTER_GUN_TITANIC"
+	size = titanic
+	type = point_defence
+	icon = "GFX_mutation_spitter_gun_1"
+	icon_frame = 1
+	prerequisites = { "tech_pd_tracking_1" }
+	component_set = "SENTINEL_SPITTER_GUN"
+	projectile_gfx = "red_spitter_gun"
+	tags = {
+		weapon_type_point_defense
+		weapon_type_energy
+	}
+	ai_tags = {
+		weapon_role_point_defense
+		screen
+		screen_stealth
+	}
+	point_defence_targets = { "missile" "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 256
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BARRIER_SPITTER_GUN_TITANIC"
+	size = titanic
+	type = point_defence
+	icon = "GFX_mutation_spitter_gun_2"
+	icon_frame = 1
+	prerequisites = { "tech_pd_tracking_2" }
+	component_set = "BARRIER_SPITTER_GUN"
+	projectile_gfx = "blue_spitter_gun"
+	tags = {
+		weapon_type_point_defense
+		weapon_type_energy
+	}
+	ai_tags = {
+		weapon_role_point_defense
+		screen
+		screen_stealth
+	}
+	point_defence_targets = { "missile" "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 320.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "GUARDIAN_SPITTER_GUN_TITANIC"
+	size = titanic
+	type = point_defence
+	icon = "GFX_mutation_spitter_gun_3"
+	icon_frame = 1
+	prerequisites = { "tech_pd_tracking_3" }
+	component_set = "GUARDIAN_SPITTER_GUN"
+	projectile_gfx = "white_spitter_gun"
+	tags = {
+		weapon_type_point_defense
+		weapon_type_energy
+	}
+	ai_tags = {
+		weapon_role_point_defense
+		screen
+		screen_stealth
+	}
+	point_defence_targets = { "missile" "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ANCIENT_COLLAPSER_BEAM_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_ancient_collapser_beam"
+	icon_frame = 1
+	prerequisites = { "tech_archaeo_lasers" }
+	component_set = "ANCIENT_COLLAPSER_BEAM"
+	projectile_gfx = "dark_matter_laser_s"
+	tags = {
+		weapon_type_energy
+		weapon_archaeotech
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			minor_artifacts = 24
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = minor_artifacts }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ANCIENT_MACRO_SHARD_BATTERIES_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_ancient_macro_shard_batteries"
+	icon_frame = 1
+	prerequisites = { "tech_archaeo_mass_drivers" }
+	component_set = "ANCIENT_MACRO_SHARD_BATTERIES"
+	projectile_gfx = "mass_driver_s"
+	tags = {
+		weapon_type_kinetic
+		weapon_archaeotech
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			minor_artifacts = 24
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = minor_artifacts }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ANCIENT_FRAGMENTOR_ARTILLERY_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_ancient_fragmentor_artillery"
+	icon_frame = 1
+	prerequisites = { "tech_archaeo_mass_accelerator" }
+	component_set = "ANCIENT_FRAGMENTOR_ARTILLERY"
+	projectile_gfx = "adv_kinetic_artillery"
+	tags = {
+		weapon_type_kinetic
+		weapon_archaeotech
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912.00
+		}
+		cost = {
+			minor_artifacts = 50
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = minor_artifacts }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ANCIENT_NANO_TALON_CLOUD_LAUNCHER_TITANIC"
+	size = titanic
+	type = missile
+	icon = "GFX_mutation_ancient_nano_talon_cloud_launcher"
+	icon_frame = 1
+	prerequisites = { "tech_archaeo_missiles" }
+	component_set = "ANCIENT_NANO_TALON_CLOUD_LAUNCHER"
+	projectile_gfx = "small_missile"
+	tags = {
+		weapon_type_explosive
+		weapon_archaeotech
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544.00
+		}
+		cost = {
+			minor_artifacts = 28
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = minor_artifacts }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ANCIENT_WEB_SLINGER_TITANIC"
+	size = titanic
+	type = point_defence
+	icon = "GFX_mutation_ancient_web_slinger"
+	icon_frame = 1
+	prerequisites = { "tech_archaeo_point_defence" }
+	component_set = "ANCIENT_WEB_SLINGER"
+	projectile_gfx = "white_laser_pd"
+	tags = {
+		weapon_type_point_defense
+		weapon_type_energy
+		weapon_archaeotech
+	}
+	ai_tags = {
+		weapon_role_point_defense
+		screen
+		screen_stealth
+	}
+	point_defence_targets = { "missile" "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416.00
+		}
+		cost = {
+			minor_artifacts = 32
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = minor_artifacts }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "PSIONIC_BIO_LIGHTNING_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_psionic_bio_lightning"
+	icon_frame = 1
+	prerequisites = { "tech_psionic_lightning" }
+	component_set = "PSIONIC_BIO_LIGHTNING"
+	projectile_gfx = "psionic_arc_emitter"
+	tags = {
+		weapon_type_energy
+		weapon_type_psionic
+		t_slot
+		debuffer_role
+	}
+	ai_tags = {
+		weapon_role_anti_hull
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 520.00
+		}
+		cost = {
+			sr_zro = 1
+		}
+	}
+
+	target_type = target_enemies
+	target_focus = spread
+	on_hit = {
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = this
+					is_civilian = no
+					NOT = { is_ship_class = shipclass_starbase }
+				}
+				random = {
+					chance = value:ship_terrify_chance
+					set_terrified_by = root.from
+					set_ship_flag = is_terrified
+					ship_event = {
+						id = shroud.5
+						days = value:ship_terrify_duration
+					}
+				}
+			}
+		}
+		custom_tooltip = "ship_terrify_tt"
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "PSIONIC_BIO_DISRUPTOR_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_psionic_bio_disruptor"
+	icon_frame = 1
+	prerequisites = { "tech_psionic_disruptor" }
+	component_set = "PSIONIC_BIO_DISRUPTOR"
+	projectile_gfx = "psionic_disruptor_large"
+	tags = {
+		weapon_type_energy
+		weapon_type_psionic
+		t_slot
+		debuffer_role
+	}
+	ai_tags = {
+		weapon_role_anti_hull
+		brawler
+		brawler_stealth
+		debuffer_role
+		debuffer_role_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704.00
+		}
+		cost = {
+			sr_zro = 1.32
+		}
+	}
+
+	target_type = target_enemies
+	target_focus = spread
+	injected_modifier = {
+		modifier = {
+			modifier = psionic_disruptor_anti_fire_rate
+			days = 10
+		}
+		stack_info = {			#A ship can only be affected by one injected modifier of a certain id. If multiple modifiers have the same ID the one with the highest priority will be applied.
+			id = anti_fire_rate
+			priority = 1
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "PSIONIC_BIO_LAUNCHER_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_psionic_bio_launcher"
+	icon_frame = 1
+	prerequisites = { "tech_zro_launcher" }
+	component_set = "PSIONIC_BIO_LAUNCHER"
+	projectile_gfx = "psionic_torpedoes"
+	tags = {
+		weapon_type_energy
+		weapon_type_psionic
+		t_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+		energy_torpedoes
+		energy_torpedoes_stealth
+	}
+
+	min_range = 45.0
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 1164.00
+		}
+		cost = {
+			sr_zro = 2
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+### Защита и вспомогательные компоненты
+
+utility_component_template = {
+	key = "ENERGY_EPIDERMIS_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_epidermis_1"
+	icon_frame = 1
+	prerequisites = { "tech_shields_1" }
+	component_set = "ENERGY_EPIDERMIS"
+
+	modifier = {
+		ship_shield_add = 1612
+		ship_shield_regen_add_static = 20.16
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 160
+		}
+	}
+}
+
+utility_component_template = {
+	key = "IMPROVED_ENERGY_EPIDERMIS_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_epidermis_2"
+	icon_frame = 1
+	prerequisites = { "tech_shields_2" }
+	component_set = "IMPROVED_ENERGY_EPIDERMIS"
+
+	modifier = {
+		ship_shield_add = 2016
+		ship_shield_regen_add_static = 25.2
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 212
+		}
+	}
+}
+
+utility_component_template = {
+	key = "HIGH_ENERGY_SKIN_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_epidermis_3"
+	icon_frame = 1
+	prerequisites = { "tech_shields_3" }
+	component_set = "HIGH_ENERGY_SKIN"
+
+	modifier = {
+		ship_shield_add = 2582
+		ship_shield_regen_add_static = 32.26
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 228
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ADVANCED_ENERGY_SKIN_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_epidermis_4"
+	icon_frame = 1
+	prerequisites = { "tech_shields_4" }
+	component_set = "ADVANCED_ENERGY_SKIN"
+
+	modifier = {
+		ship_shield_add = 3306
+		ship_shield_regen_add_static = 41.32
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 288
+		}
+		cost = {
+			exotic_gases = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "HYPER_ENERGY_SKIN_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_epidermis_5"
+	icon_frame = 1
+	prerequisites = { "tech_shields_5" }
+	component_set = "HYPER_ENERGY_SKIN"
+
+	modifier = {
+		ship_shield_add = 4194
+		ship_shield_regen_add_static = 52.42
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 384
+		}
+		cost = {
+			exotic_gases = 2.66
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "DARK_MATTER_ENERGY_EPIDERMIS_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_epidermis_6"
+	icon_frame = 1
+	prerequisites = { "tech_dark_matter_deflector" }
+	component_set = "DARK_MATTER_ENERGY_EPIDERMIS"
+
+	modifier = {
+		ship_shield_add = 5242
+		ship_shield_regen_add_static = 65.52
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 512
+		}
+		cost = {
+			exotic_gases = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "PSIONIC_SKIN_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_epidermis_7"
+	icon_frame = 1
+	prerequisites = { "tech_psionic_shield" }
+	component_set = "PSIONIC_SKIN"
+
+	modifier = {
+		ship_shield_add = 6452
+		ship_shield_regen_add_static = 80.64
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 592
+		}
+		cost = {
+			sr_zro = 0.66
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "PSIONIC_EPIDERMIS_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_epidermis_8"
+	icon_frame = 1
+	prerequisites = { "tech_psionic_barrier" }
+	component_set = "PSIONIC_EPIDERMIS"
+
+	modifier = {
+		ship_shield_add = 2582
+		ship_shield_regen_add_static = 52.42
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 224
+		}
+	}
+}
+
+utility_component_template = {
+	key = "NANOCOMPOSITE_CARAPACE_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_nanocomposite_carapace_1"
+	icon_frame = 1
+	prerequisites = { "tech_ship_armor_1" }
+	component_set = "NANOCOMPOSITE_CARAPACE"
+
+	modifier = {
+		ship_armor_add = 1612
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 320
+		}
+	}
+}
+
+utility_component_template = {
+	key = "CERAMO_CHITIN_CARAPACE_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_nanocomposite_carapace_2"
+	icon_frame = 1
+	prerequisites = { "tech_ship_armor_2" }
+	component_set = "CERAMO_CHITIN_CARAPACE"
+
+	modifier = {
+		ship_armor_add = 2016
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 416
+		}
+	}
+}
+
+utility_component_template = {
+	key = "PLASTEEL_CARAPACE_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_nanocomposite_carapace_3"
+	icon_frame = 1
+	prerequisites = { "tech_ship_armor_3" }
+	component_set = "PLASTEEL_CARAPACE"
+
+	modifier = {
+		ship_armor_add = 2582
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544
+		}
+	}
+}
+
+utility_component_template = {
+	key = "DURASTEEL_CARAPACE_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_nanocomposite_carapace_4"
+	icon_frame = 1
+	prerequisites = { "tech_ship_armor_4" }
+	component_set = "DURASTEEL_CARAPACE"
+
+	modifier = {
+		ship_armor_add = 3306
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544
+		}
+	}
+}
+
+utility_component_template = {
+	key = "NEUTRONIUM_CARAPACE_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_nanocomposite_carapace_5"
+	icon_frame = 1
+	prerequisites = { "tech_ship_armor_5" }
+	component_set = "NEUTRONIUM_CARAPACE"
+
+	modifier = {
+		ship_armor_add = 4194
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704
+		}
+	}
+}
+
+utility_component_template = {
+	key = "DRACONIC_CARAPACE_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_nanocomposite_carapace_6"
+	icon_frame = 1
+	prerequisites = { "tech_dragon_armor" }
+	component_set = "DRACONIC_CARAPACE"
+
+	modifier = {
+		ship_armor_add = 5242
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912
+		}
+	}
+}
+
+utility_component_template = {
+	key = "CRYSTAL_INFUSED_INNARDS_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_crystal_infused_innards_1"
+	icon_frame = 1
+	prerequisites = { "tech_crystal_armor_1" }
+	component_set = "CRYSTAL_INFUSED_INNARDS"
+
+	modifier = {
+		ship_hull_add = @crystal_infused_innards_hull_t
+	}
+	ship_modifier = {
+		ship_damage_reduction_add = 8
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 780
+		}
+		cost = {
+			rare_crystals = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "CRYSTAL_FORGED_INNARDS_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_crystal_infused_innards_2"
+	icon_frame = 1
+	prerequisites = { "tech_crystal_armor_2" }
+	component_set = "CRYSTAL_FORGED_INNARDS"
+
+	modifier = {
+		ship_hull_add = 2016
+	}
+	ship_modifier = {
+		ship_damage_reduction_add = 10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 1320
+		}
+		cost = {
+			rare_crystals = 2.6
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ANCIENT_SUSPENSION_EPIDERMIS_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_ancient_suspension_epidermis"
+	icon_frame = 1
+	prerequisites = { "tech_archaeoshield" }
+	component_set = "ANCIENT_SUSPENSION_EPIDERMIS"
+
+	modifier = {
+		ship_shield_add = 3306
+		ship_shield_regen_add_static = 41.32
+	}
+
+	ship_modifier = {
+		ship_shield_hardening_add = 0.30
+	}
+
+	triggered_ship_design_modifier = {
+		potential = {
+			exists = from
+			from = { has_ascension_perk = ap_archaeoengineers }
+		}
+		ship_shield_mult = 1.2
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 352
+		}
+		cost = {
+			minor_artifacts = 24
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = minor_artifacts }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ANCIENT_ENERGISED_CARAPACE_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_ancient_energised_carapace"
+	icon_frame = 1
+	prerequisites = { "tech_archaeoarmor" }
+	component_set = "ANCIENT_ENERGISED_CARAPACE"
+
+	modifier = {
+		ship_armor_add = 2582
+		ship_shield_add = 1612
+		ship_shield_regen_add_static = 20.16
+	}
+
+	triggered_ship_design_modifier = {
+		potential = {
+			exists = from
+			from = {
+				OR = {
+					has_ascension_perk = ap_archaeoengineers
+					is_country_type = synth_queen
+				}
+			}
+		}
+		ship_shield_mult = 2
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704
+		}
+		cost = {
+			minor_artifacts = 24
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = minor_artifacts }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "MANEUVERING_TENTACLES_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_maneuvering_tentacles_1"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_1" }
+	component_set = "MANEUVERING_TENTACLES"
+
+	modifier = {
+		ship_speed_mult = 0.20
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 16
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENHANCED_MANEUVERING_TENTACLES_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_maneuvering_tentacles_2"
+	icon_frame = 1
+	prerequisites = { "tech_afterburners_2" }
+	component_set = "ENHANCED_MANEUVERING_TENTACLES"
+
+	modifier = {
+		ship_speed_mult = 0.40
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 24
+		}
+	}
+}
+
+utility_component_template = {
+	key = "REACTIVE_SCALES_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_reactive_scales_1"
+	icon_frame = 1
+	prerequisites = { "tech_armor_hardeners_1" }
+	component_set = "REACTIVE_SCALES"
+
+	ship_modifier = {
+		ship_armor_hardening_add = 0.30
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 80
+		}
+		cost = {
+			rare_crystals = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "LIVING_REACTIVE_SCALES_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_reactive_scales_2"
+	icon_frame = 1
+	prerequisites = { "tech_armor_hardeners_2" }
+	component_set = "LIVING_REACTIVE_SCALES"
+
+	ship_modifier = {
+		ship_armor_hardening_add = 0.50
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 240
+		}
+		cost = {
+			sr_living_metal = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_living_metal }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENERGY_FIELD_HARDENER_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_field_hardener_1"
+	icon_frame = 1
+	prerequisites = { "tech_shield_hardeners_1" }
+	component_set = "ENERGY_FIELD_HARDENER"
+
+	ship_modifier = {
+		ship_shield_hardening_add = 0.30
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 80
+		}
+		cost = {
+			exotic_gases = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "IMPROVED_ENERGY_FIELD_HARDENER_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_energy_field_hardener_2"
+	icon_frame = 1
+	prerequisites = { "tech_shield_hardeners_2" }
+	component_set = "IMPROVED_ENERGY_FIELD_HARDENER"
+
+	ship_modifier = {
+		ship_shield_hardening_add = 0.50
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 240
+		}
+		cost = {
+			sr_zro = 2
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ARTIFICIAL_FIRE_CONTROL_INSTINCT_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_artificial_fire_control_instinct"
+	icon_frame = 1
+	prerequisites = { "tech_auxiliary_fire_control" }
+	component_set = "ARTIFICIAL_FIRE_CONTROL_INSTINCT"
+
+	ship_modifier = {
+		ship_accuracy_add = 10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 80
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENIGMATIC_DECODER_CHIP_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_enigmatic_decoder_chip"
+	icon_frame = 1
+	prerequisites = { "tech_enigmatic_decoder" }
+	component_set = "ENIGMATIC_DECODER_CHIP"
+
+	ship_modifier = {
+		ship_tracking_add = 10
+		ship_accuracy_add = 10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 160
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ENIGMATIC_ENCODER_CHIP_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_enigmatic_encoder_chip"
+	icon_frame = 1
+	prerequisites = { "tech_enigmatic_encoder" }
+	component_set = "ENIGMATIC_ENCODER_CHIP"
+
+	ship_modifier = {
+		ship_disengage_opportunities_add = 2
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 160
+		}
+	}
+}
+
+utility_component_template = {
+	key = "ORBITAL_SHED_DISPERSER_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_orbital_shed_disperser"
+	icon_frame = 1
+	prerequisites = { "tech_orbital_trash_dispersal" }
+	component_set = "ORBITAL_SHED_DISPERSER"
+
+	ship_modifier = {
+		ship_orbital_bombardment_mult = 0.50
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 80
+		}
+	}
+}
+
+utility_component_template = {
+	key = "COMPOSER_BLESSING_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_composer_blessing"
+	icon_frame = 1
+	prerequisites = { "tech_covenant_composer" }
+	component_set = "COMPOSER_BLESSING"
+
+	modifier = {
+		space_fauna_experience_gain_mult = 0.4
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 160
+		}
+		cost = {
+			sr_zro = 4
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "EATER_BLESSING_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_eater_blessing"
+	icon_frame = 1
+	prerequisites = { "tech_covenant_eater" }
+	component_set = "EATER_BLESSING"
+
+	ship_modifier = {
+		ship_orbital_bombardment_mult = 0.4
+		ship_accuracy_add = 10
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 160
+		}
+		cost = {
+			sr_zro = 4
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "INSTRUMENT_BLESSING_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_instrument_blessing"
+	icon_frame = 1
+	prerequisites = { "tech_covenant_instrument" }
+	component_set = "INSTRUMENT_BLESSING"
+
+	modifier = {
+		ship_speed_mult = 0.50
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 160
+		}
+		cost = {
+			sr_zro = 4
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "CRADLE_BLESSING_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_cradle_blessing"
+	icon_frame = 1
+	prerequisites = { "tech_covenant_cradle" }
+	component_set = "CRADLE_BLESSING"
+
+	ship_modifier = {
+		diplo_weight_ship_mult = 1.0
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 160
+		}
+		cost = {
+			sr_zro = 4
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "WHISPERERS_BLESSING_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_whisperers_blessing"
+	icon_frame = 1
+	prerequisites = { "tech_covenant_whisperers" }
+	component_set = "WHISPERERS_BLESSING"
+
+	modifier = {
+		ship_evasion_mult = 0.30
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 160
+		}
+		cost = {
+			sr_zro = 4
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+### Штурмовики
+
+strike_craft_component_template = {
+	key = "FLAGELLA_MARSUPIUM_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = point_defence
+	icon = "GFX_mutation_flagella_marsupium_0"
+	icon_frame = 1
+	ship_behavior = "fighters_behavior"
+	component_set = "FLAGELLA_MARSUPIUM"
+	projectile_gfx = "space_amoeba_weapon"
+	tags = { weapon_type_strike_craft }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 320
+		}
+	}
+
+	count = 16
+	regeneration_per_day = @regen
+	launch_time = @launch_time
+	damage = { min = 4 max = 8 }
+	cooldown = 2.3
+	range = @attack_range
+	engagement_range = @engagement_range
+	accuracy = 1.00
+	tracking = 0.70
+	health = 5
+	armor = 0
+	shield = 10
+
+	evasion = 0.60
+	speed = @speed1
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	armor_damage = 1.5
+}
+
+strike_craft_component_template = {
+	key = "ENHANCED_FLAGELLA_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = point_defence
+	icon = "GFX_mutation_flagella_marsupium_1"
+	icon_frame = 1
+	ship_behavior = "fighters_behavior"
+	prerequisites = { "tech_strike_craft_1" }
+	component_set = "ENHANCED_FLAGELLA"
+	projectile_gfx = "space_amoeba_weapon"
+	tags = { weapon_type_strike_craft }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544
+		}
+	}
+
+	count = 16
+	regeneration_per_day = @regen
+	launch_time = @launch_time
+	damage = { min = 4 max = 10 }
+	cooldown = 2.3
+	range = @attack_range
+	engagement_range = @engagement_range
+	accuracy = 1.00
+	tracking = 0.80
+	health = 7
+	armor = 0
+	shield = 15
+
+	evasion = 0.65
+	speed = @speed2
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	armor_damage = 1.5
+}
+
+strike_craft_component_template = {
+	key = "CYBER_FLAGELLA_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = point_defence
+	icon = "GFX_mutation_flagella_marsupium_2"
+	icon_frame = 1
+	ship_behavior = "fighters_behavior"
+	prerequisites = { "tech_strike_craft_2" }
+	component_set = "CYBER_FLAGELLA"
+	projectile_gfx = "space_amoeba_weapon"
+	tags = { weapon_type_strike_craft }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 544
+		}
+	}
+
+	count = 16
+	regeneration_per_day = @regen
+	launch_time = @launch_time
+	damage = { min = 5 max = 13 }
+	cooldown = 2.3
+	range = @attack_range
+	engagement_range = @engagement_range
+	accuracy = 1.00
+	tracking = 0.9
+	health = 10
+	armor = 0
+	shield = 20
+
+	evasion = 0.8
+	speed = @speed3
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	armor_damage = 1.5
+}
+
+strike_craft_component_template = {
+	key = "SUPER_FLAGELLA_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = point_defence
+	icon = "GFX_mutation_flagella_marsupium_3"
+	icon_frame = 1
+	ship_behavior = "fighters_behavior"
+	prerequisites = { "tech_strike_craft_3" }
+	component_set = "SUPER_FLAGELLA"
+	projectile_gfx = "space_amoeba_weapon"
+	tags = { weapon_type_strike_craft }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704
+		}
+	}
+
+	count = 16
+	regeneration_per_day = @regen
+	launch_time = @launch_time
+	damage = { min = 6 max = 17 }
+	cooldown = 2.3
+	range = @attack_range
+	engagement_range = @engagement_range
+	accuracy = 1.00
+	tracking = 1
+	health = 12
+	armor = 0
+	shield = 25
+
+	evasion = 0.8
+	speed = @speed4
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	armor_damage = 1.5
+}
+
+strike_craft_component_template = {
+	key = "WARMASTER_FLAGELLA_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = point_defence
+	icon = "GFX_mutation_flagella_marsupium_4"
+	icon_frame = 1
+	ship_behavior = "fighters_behavior"
+	prerequisites = { "tech_strike_craft_skrand" }
+	component_set = "WARMASTER_FLAGELLA"
+	projectile_gfx = "space_amoeba_weapon"
+	tags = { weapon_type_strike_craft }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912
+		}
+	}
+
+	count = 16
+	regeneration_per_day = @regen
+	launch_time = @launch_time
+	damage = { min = 8 max = 18 }
+	cooldown = 2.3
+	range = @attack_range
+	engagement_range = @engagement_range
+	accuracy = 1.00
+	tracking = 1
+	health = 13
+	armor = 0
+	shield = 25
+
+	evasion = 0.85
+	speed = @speed5
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	armor_damage = 1.5
+}
+
+strike_craft_component_template = {
+	key = "FLAGELLA_SWARMERS_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = instant
+	icon = "GFX_mutation_flagella_swarmers"
+	icon_frame = 1
+	ship_behavior = "bombers_behavior"
+	prerequisites = { "tech_amoeba_strike_craft_1" }
+	component_set = "FLAGELLA_SWARMERS"
+	projectile_gfx = "small_space_amoeba_weapon"
+	tags = { weapon_type_strike_craft weapon_type_space_fauna }
+	ai_tags = { weapon_role_anti_shield }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 480
+		}
+	}
+
+	count = 16
+	regeneration_per_day = @regen
+	launch_time = @launch_time
+
+	damage = { min = 20 max = 30 }
+	cooldown = 5
+	range = @attack_range
+	engagement_range = 100
+	accuracy = 0.70
+	tracking = 0.50
+
+	health = 20
+	armor = 0
+	shield = 0
+	evasion = 0.50
+
+	speed = 500
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_damage = 1.0
+	shield_penetration = 1
+	armor_damage = 1.5
+}
+
+strike_craft_component_template = {
+	key = "SCOURGE_SWARMERS_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = instant
+	icon = "GFX_mutation_scourge_swarmers"
+	icon_frame = 1
+	ship_behavior = "bombers_behavior"
+	prerequisites = { "tech_swarm_strike_craft_1" }
+	component_set = "SCOURGE_SWARMERS"
+	projectile_gfx = "small_space_amoeba_weapon"
+	tags = { weapon_type_strike_craft weapon_swarm weapon_type_space_fauna }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 800
+		}
+	}
+
+	count = 20
+	regeneration_per_day = @regen
+	launch_time = 1.0
+
+	damage = { min = 8 max = 12 }
+	cooldown = 2
+	range = 10
+	engagement_range = 120
+	accuracy = 1.0
+	tracking = 0.8
+
+	health = 40
+	armor = 20
+	shield = 0
+	evasion = 0.80
+
+	speed = 400
+	rotation_speed = 0.5
+	acceleration = 0.5
+
+	shield_damage = 1.0
+	shield_penetration = 1
+	armor_penetration = 0.66
+}
+
+strike_craft_component_template = {
+	key = "ANCIENT_DRILLER_BEASTS_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = point_defence
+	icon = "GFX_mutation_ancient_driller_beasts"
+	icon_frame = 1
+	ship_behavior = "fighters_behavior"
+	prerequisites = { "tech_archaeo_strike_crafts" }
+	component_set = "ANCIENT_DRILLER_BEASTS"
+	projectile_gfx = "strike_craft_laser_3"
+	tags = { weapon_type_strike_craft weapon_archaeotech }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 704
+		}
+		cost = {
+			minor_artifacts = 20
+		}
+	}
+
+	count = 16
+	regeneration_per_day = @regen
+	launch_time = @launch_time
+
+	damage = { min = 4 max = 16 }
+	cooldown = 2.3
+	range = @attack_range
+	engagement_range = @engagement_range
+	accuracy = 1.00
+	tracking = 1.00
+
+	health = 10
+	armor = 0
+	shield = 25
+	evasion = 0.80
+
+	speed = @speed4
+	rotation_speed = 0.8
+	acceleration = 1
+
+	armor_penetration = 1.0
+	shield_damage = 0.5
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = minor_artifacts }
+		}
+	}
+}
+
+strike_craft_component_template = {
+	key = "PSIONIC_SAPPERS_TITANIC"
+	size = titanic
+	entity = "space_amoeba_small_entity"
+	weapon_type = point_defence
+	icon = "GFX_mutation_psionic_sappers"
+	icon_frame = 1
+	ship_behavior = "fighters_behavior"
+	prerequisites = { "tech_psionic_bombers" }
+	component_set = "PSIONIC_SAPPERS"
+	projectile_gfx = "psionic_strike_craft_laser"
+	tags = { weapon_type_strike_craft weapon_type_psionic }
+	ai_tags = { weapon_role_point_defense carrier }
+	point_defence_targets = { "strike_craft" }
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 912
+		}
+		cost = {
+			sr_zro = 1
+		}
+	}
+
+	count = 16
+	regeneration_per_day = @regen
+	launch_time = @launch_time
+
+	damage = { min = 5 max = 13 }
+	cooldown = 2.3
+	range = @attack_range
+	engagement_range = @engagement_range
+	accuracy = 1.00
+	tracking = 0.35
+
+	health = 13
+	armor = 0
+	shield = 35
+	evasion = 0.9
+
+	speed = @speed6
+	rotation_speed = 0.8
+	acceleration = 1
+
+	shield_penetration = 1.0
+	armor_damage = 1.5
+	size_damage_factor = 0.05
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = sr_zro }
+		}
+	}
+}
+
+### Уникальные мутации
+
+utility_component_template = {
+	inline_script = {
+		script = grand_archive/mutations/camouflage/camouflage_mutation
+		COMPONENT_SET = CAMOUFLAGE_1
+		SIZE_CAPITAL = TITANIC
+		SIZE = titanic
+		ICON = GFX_mutation_camouflage_1
+		STRENGTH = @cloaking_very_low_strength
+		DYNAMIC_COST = 160
+		EXOTIC_GASES = 10
+		RARE_CRYSTALS = 0
+		DARK_MATTER = 0
+		ZRO = 0
+		PREREQUISITE = tech_cloaking_1
+		POTENTIAL_TRIGGER = cloaking_should_nullify_shield_mutation
+		SHIELD_NULLIFICATION = @shield_nullification_high
+		WEIGHT = @basic_cloaking_weight
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = grand_archive/mutations/camouflage/camouflage_mutation
+		COMPONENT_SET = CAMOUFLAGE_2
+		SIZE_CAPITAL = TITANIC
+		SIZE = titanic
+		ICON = GFX_mutation_camouflage_2
+		STRENGTH = @cloaking_low_strength
+		DYNAMIC_COST = 200
+		EXOTIC_GASES = 14
+		RARE_CRYSTALS = 14
+		DARK_MATTER = 0
+		ZRO = 0
+		PREREQUISITE = tech_cloaking_2
+		POTENTIAL_TRIGGER = cloaking_should_nullify_shield_mutation
+		SHIELD_NULLIFICATION = @shield_nullification_high
+		WEIGHT = @advanced_cloaking_weight
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = grand_archive/mutations/camouflage/camouflage_mutation
+		COMPONENT_SET = CAMOUFLAGE_3
+		SIZE_CAPITAL = TITANIC
+		SIZE = titanic
+		ICON = GFX_mutation_camouflage_3
+		STRENGTH = @cloaking_medium_strength
+		DYNAMIC_COST = 560
+		EXOTIC_GASES = 34
+		RARE_CRYSTALS = 34
+		DARK_MATTER = 0
+		ZRO = 0
+		PREREQUISITE = tech_cloaking_3
+		POTENTIAL_TRIGGER = cloaking_should_nullify_shield_mutation
+		SHIELD_NULLIFICATION = @shield_nullification_high
+		WEIGHT = @elite_cloaking_weight
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = grand_archive/mutations/camouflage/camouflage_mutation
+		COMPONENT_SET = CAMOUFLAGE_4
+		SIZE_CAPITAL = TITANIC
+		SIZE = titanic
+		ICON = GFX_mutation_camouflage_4
+		STRENGTH = @cloaking_high_strength
+		DYNAMIC_COST = 1440
+		EXOTIC_GASES = 88
+		RARE_CRYSTALS = 0
+		DARK_MATTER = 1.0
+		ZRO = 0
+		PREREQUISITE = tech_cloaking_dark_matter
+		POTENTIAL_TRIGGER = cloaking_should_nullify_shield_mutation
+		SHIELD_NULLIFICATION = @shield_nullification_low
+		WEIGHT = @dark_matter_cloaking_weight
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = grand_archive/mutations/camouflage/camouflage_mutation
+		COMPONENT_SET = CAMOUFLAGE_5
+		SIZE_CAPITAL = TITANIC
+		SIZE = titanic
+		ICON = GFX_mutation_camouflage_5
+		STRENGTH = @cloaking_very_high_strength
+		DYNAMIC_COST = 1760
+		EXOTIC_GASES = 114
+		RARE_CRYSTALS = 0
+		DARK_MATTER = 0
+		ZRO = 1.0
+		PREREQUISITE = tech_cloaking_psi
+		POTENTIAL_TRIGGER = cloaking_should_nullify_shield_psi_mutation
+		SHIELD_NULLIFICATION = @shield_nullification_high
+		WEIGHT = @psi_cloaking_weight
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = grand_archive/mutations/virulent_cysts_mutation
+		SIZE_CAP = TITANIC
+		SIZE = titanic
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = grand_archive/mutations/herdsong_chords_mutation
+		SIZE_CAP = TITANIC
+		SIZE = titanic
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = "grand_archive/mutations/unique_mutation_starborne_biology"
+		KEY = "STARBORNE_BIOLOGY_TITANIC"
+		SIZE = titanic
+	}
+}
+
+utility_component_template = {
+	key = "ELASTIC_TISSUE_TITANIC"
+	size = titanic
+	icon = "GFX_mutation_elastic_tissue"
+	icon_frame = 1
+	prerequisites = { "tech_controlled_mutations_2" }
+	component_set = "ELASTIC_TISSUE"
+
+	modifier = {
+		ship_hull_mult = 0.35
+		ship_armor_mult = 0.35
+		ship_shield_mult = 0.35
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 240
+		}
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = "grand_archive/mutations/unique_mutation_restorative_enzymes"
+		KEY = "RESTORATIVE_ENZYMES_TITANIC"
+		SIZE = titanic
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = "grand_archive/mutations/unique_mutation_combat_synapses"
+		KEY = "COMBAT_SYNAPSES_TITANIC"
+		SIZE = titanic
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = "grand_archive/mutations/unique_mutation_berserker_glands"
+		KEY = "BERSERKER_GLANDS_TITANIC"
+		SIZE = titanic
+	}
+}
+
+utility_component_template = {
+	inline_script = {
+		script = "grand_archive/mutations/unique_mutation_catalytic_bladder"
+		KEY = "CATALYTIC_BLADDER_TITANIC"
+		SIZE = titanic
+	}
+}
+
+weapon_component_template = {
+	key = "GASTRIC_FOUNTAIN_TITANIC"
+	size = titanic
+	type = instant
+	icon = "GFX_mutation_gastric_fountain"
+	icon_frame = 1
+	prerequisites = { "tech_unique_mutation_cutholoid" }
+	potential = {
+		OR = {
+			is_ship_size = cutholoids_hatchling
+			is_ship_size = cutholoids_juvenile
+			is_ship_size = cutholoids
+		}
+	}
+	component_set = "GASTRIC_FOUNTAIN"
+	projectile_gfx = "gastric_fountain_l"
+	tags = {
+		weapon_type_energy
+		t_slot
+		weapon_type_space_fauna
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 15.0
+	min_range = 45
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = 1280
+		}
+	}
+}

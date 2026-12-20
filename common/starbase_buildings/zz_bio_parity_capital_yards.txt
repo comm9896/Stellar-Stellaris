@@ -1,0 +1,66 @@
+bio_parity_capital_yards = {
+	icon = "GFX_spaceport_module_colossus_assembly_yard"
+	construction_days = 720
+	category = sm_naval_support_cat
+
+	potential = {
+		exists = owner
+		owner = {
+			is_beastmasters_empire = yes
+			has_technology = tech_metabolic_gases
+			has_dna = { ship_category = voidworm }
+		}
+		OR = {
+			is_normal_starbase = yes
+			has_starbase_size = starbase_hatchery
+		}
+	}
+
+	possible = {
+		OR = {
+			AND = {
+				custom_tooltip = {
+					fail_text = "requires_citadel"
+					has_starbase_size >= starbase_citadel
+				}
+				custom_tooltip = {
+					fail_text = "bio_parity_requires_beastport"
+					OR = {
+						has_starbase_module = beastport
+						starbase_buildable_is_in_queue_before = {
+							first = beastport
+							second = bio_parity_capital_yards
+						}
+					}
+				}
+			}
+			has_starbase_size = starbase_hatchery
+		}
+	}
+
+	resources = {
+		category = starbase_buildings
+		cost = {
+			alloys = 1250
+		}
+		upkeep = {
+			energy = 25
+		}
+	}
+
+	station_modifier = {
+		custom_tooltip = sm_bio_parity_capital_yards_desc_modifier
+		show_only_custom_tooltip = no
+		starbase_shipyard_capacity_add = 2
+	}
+
+	show_in_tech = "tech_metabolic_gases"
+	show_tech_unlock_if = {
+		is_beastmasters_empire = yes
+	}
+
+	# Не меняем шаблоны звёздных баз ИИ ради одной постройки.
+	ai_weight = {
+		weight = 0
+	}
+}

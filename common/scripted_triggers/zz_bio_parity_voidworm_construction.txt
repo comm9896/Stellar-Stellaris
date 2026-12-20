@@ -1,0 +1,43 @@
+bio_parity_troika_potential_construction = {
+	OR = {
+		is_scope_type = starbase
+		AND = {
+			is_scope_type = megastructure
+			OR = {
+				is_megastructure_type = mega_shipyard_3
+				is_megastructure_type = mega_shipyard_restored
+			}
+		}
+	}
+}
+
+bio_parity_troika_possible_construction = {
+	if = {
+		limit = {
+			is_scope_type = megastructure
+		}
+		OR = {
+			is_megastructure_type = mega_shipyard_3
+			is_megastructure_type = mega_shipyard_restored
+		}
+	}
+	else_if = {
+		limit = {
+			is_arkship_starbase = yes
+		}
+		custom_tooltip = {
+			fail_text = arkship_capital_shipyard_trigger
+			has_starbase_module = arkship_capital_shipyard
+		}
+	}
+	else = {
+		custom_tooltip = {
+			fail_text = bio_parity_capital_yards_trigger
+			is_scope_type = starbase
+			OR = {
+				has_starbase_building = capital_yards
+				has_starbase_building = bio_parity_capital_yards
+			}
+		}
+	}
+}

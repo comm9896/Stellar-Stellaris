@@ -1,0 +1,6 @@
+# Абсолютные эффекты T-версии Energy Siphon равны двум XL-компонентам.
+@energy_siphon_shield_t = 1500
+@energy_siphon_shield_t_regen = 300
+
+# Корпус T-версии Crystal-Infused Innards равен двум XL-компонентам.
+@crystal_infused_innards_hull_t = 1260

@@ -1,0 +1,75 @@
+# Bio-Parity Refit: two additional slots per mutation technology.
+tech_controlled_mutations = {
+	cost = @tier2cost2
+	area = society
+	tier = 2
+	category = { biology }
+	weight = @tier2cost2
+	prerequisites = { tech_alien_cloning }
+
+	potential = {
+		OR = {
+			is_beastmasters_empire = yes
+			has_any_dna = yes
+		}
+	}
+
+	feature_flags = {
+		mutations
+	}
+
+	modifier = {
+		mutation_slots_add = 2
+	}
+
+	technology_swap = {
+		name = tech_controlled_mutations
+		trigger = {
+			is_reanimator = yes
+		}
+		modifier = {
+			mutation_slots_add = 2
+			reanimated_ship_damage_mult = 0.15
+			reanimated_ship_fire_rate_mult = 0.15
+		}
+		weight = {
+			factor = 1
+		}
+	}
+}
+
+tech_controlled_mutations_2 = {
+	cost = @tier4cost2
+	area = society
+	tier = 4
+	category = { biology }
+	weight = @tier4cost2
+	prerequisites = { tech_controlled_mutations }
+
+	modifier = {
+		mutation_slots_add = 2
+	}
+
+	prereqfor_desc = {
+		hide_prereq_for_desc = component
+		custom = {
+			title = tech_controlled_mutations_2_title
+			desc = tech_controlled_mutations_2_tooltip
+		}
+	}
+
+	technology_swap = {
+		name = tech_controlled_mutations_2
+		trigger = {
+			is_reanimator = yes
+		}
+		modifier = {
+			mutation_slots_add = 2
+			reanimated_ship_damage_mult = 0.15
+			reanimated_ship_fire_rate_mult = 0.15
+		}
+		weight = {
+			factor = 1
+		}
+	}
+}
