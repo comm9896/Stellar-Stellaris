@@ -73,10 +73,19 @@ building_private_mining_consortium = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_miners_trade_produces_add = 1
+		mult = value:bt_share_private_mining_consortium
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_private_mining_consortium_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			minerals = 4
 			mult = value:bt_share_private_mining_consortium_miners
 		}
@@ -197,10 +206,19 @@ building_food_conglomerate = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_farmers_trade_produces_add = 1
+		mult = value:bt_share_food_conglomerate
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_food_conglomerate_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			food = 6
 			mult = value:bt_share_food_conglomerate_farmers
 		}
@@ -303,10 +321,19 @@ building_virtual_entertainment_studios = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_artisans_trade_produces_add = 1
+		mult = value:bt_share_virtual_entertainment_studios
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_virtual_entertainment_studios_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			consumer_goods = 6
 			mult = value:bt_share_virtual_entertainment_studios_artisans
 		}
@@ -436,10 +463,19 @@ building_private_shipyards = {
 		planet_crime_floor_add = @crime_floor_from_legal_crime
 	}
 
+	triggered_planet_modifier = {
+		planet_metallurgists_trade_produces_add = 1
+		mult = value:bt_share_private_shipyards
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_private_shipyards_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			alloys = 3
 			mult = value:bt_share_private_shipyards_metallurgists
 		}
@@ -564,17 +600,24 @@ building_military_contractors = {
 		mult = value:bt_share_military_contractors_knights
 	}
 
+	triggered_planet_modifier = {
+		planet_soldiers_trade_produces_add = 1
+		mult = value:bt_share_military_contractors
+	}
+
+	triggered_planet_modifier = {
+		potential = { OR = { has_active_building = building_order_keep has_active_building = building_order_castle } }
+		planet_knights_trade_produces_add = 1
+		mult = value:bt_share_military_contractors
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_military_contractors_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
-		produces = {
-			trade = 1
-			mult = value:bt_share_military_contractors_soldiers
-		}
-		produces = {
-			trigger = { OR = { has_active_building = building_order_keep has_active_building = building_order_castle } }
-			trade = 1
-			mult = value:bt_share_military_contractors_knights
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -672,15 +715,28 @@ building_industrial_subsidiary = {
 		}
 		job_capital_trader_add = @traders_from_civic
 	}
+	triggered_planet_modifier = {
+		planet_artisans_trade_produces_add = 1
+		mult = value:bt_share_industrial_subsidiary
+	}
+
+	triggered_planet_modifier = {
+		planet_metallurgists_trade_produces_add = 1
+		mult = value:bt_share_industrial_subsidiary
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_industrial_subsidiary_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			consumer_goods = 6
 			mult = value:bt_share_industrial_subsidiary_artisans
 		}
 		produces = {
-			trade = 1
 			alloys = 3
 			mult = value:bt_share_industrial_subsidiary_metallurgists
 		}
@@ -775,10 +831,19 @@ building_public_relations_office = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_bureaucrats_trade_produces_add = 1
+		mult = value:bt_share_public_relations_office
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_public_relations_office_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			unity = 3
 			mult = value:bt_share_public_relations_office_bureaucrats
 		}
@@ -881,20 +946,37 @@ building_private_research_initiative = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_physicists_trade_produces_add = 1
+		mult = value:bt_share_private_research_initiative
+	}
+
+	triggered_planet_modifier = {
+		planet_biologists_trade_produces_add = 1
+		mult = value:bt_share_private_research_initiative
+	}
+
+	triggered_planet_modifier = {
+		planet_engineers_trade_produces_add = 1
+		mult = value:bt_share_private_research_initiative
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_private_research_initiative_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			physics_research = 3
 			mult = value:bt_share_private_research_initiative_physicists
 		}
 		produces = {
-			trade = 1
 			society_research = 3
 			mult = value:bt_share_private_research_initiative_biologists
 		}
 		produces = {
-			trade = 1
 			engineering_research = 3
 			mult = value:bt_share_private_research_initiative_engineers
 		}
@@ -1006,10 +1088,19 @@ building_amusement_megaplex = {
 		mult = value:bt_share_amusement_megaplex_entertainers
 	}
 
+	triggered_planet_modifier = {
+		planet_entertainers_trade_produces_add = 1
+		mult = value:bt_share_amusement_megaplex
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_amusement_megaplex_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			unity = 0.5
 			mult = value:bt_share_amusement_megaplex_entertainers
 		}
@@ -1128,12 +1219,18 @@ building_commercial_forum = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_traders_trade_produces_add = 8
+		mult = value:bt_share_commercial_forum
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_commercial_forum_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
-		produces = {
-			trade = 8
-			mult = value:bt_share_commercial_forum_traders
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -1273,10 +1370,19 @@ building_corporate_embassy = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_politicians_trade_produces_add = 2
+		mult = value:bt_share_corporate_embassy
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_corporate_embassy_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 2
 			unity = 5
 			mult = value:bt_share_corporate_embassy_politicians
 		}
@@ -1426,17 +1532,24 @@ building_private_security = {
 		mult = value:bt_share_private_security_enforcers
 	}
 
+	triggered_planet_modifier = {
+		planet_enforcers_trade_produces_add = 2
+		mult = value:bt_share_private_security
+	}
+
+	triggered_planet_modifier = {
+		potential = { branch_office_owner = { is_illegal_criminal = yes } }
+		planet_criminals_trade_produces_add = 2
+		mult = value:bt_share_private_security
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_private_security_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
-		produces = {
-			trade = 2
-			mult = value:bt_share_private_security_enforcers
-		}
-		produces = {
-			trigger = { branch_office_owner = { is_illegal_criminal = yes } }
-			trade = 2
-			mult = value:bt_share_private_security_criminals
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -1555,10 +1668,19 @@ building_wildcat_miners = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_miners_trade_produces_add = 1
+		mult = value:bt_share_wildcat_miners
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_wildcat_miners_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			minerals = 4
 			mult = value:bt_share_wildcat_miners_miners
 		}
@@ -1693,10 +1815,19 @@ building_bio_reprocessing_facilities = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_farmers_trade_produces_add = 1
+		mult = value:bt_share_bio_reprocessing_facilities
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_bio_reprocessing_facilities_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			food = 6
 			mult = value:bt_share_bio_reprocessing_facilities_farmers
 		}
@@ -1833,10 +1964,19 @@ building_underground_chemists = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_artisans_trade_produces_add = 1
+		mult = value:bt_share_underground_chemists
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_underground_chemists_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			consumer_goods = 6
 			mult = value:bt_share_underground_chemists_artisans
 		}
@@ -1997,10 +2137,19 @@ building_wrecking_yards = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_metallurgists_trade_produces_add = 1
+		mult = value:bt_share_wrecking_yards
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_wrecking_yards_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			alloys = 3
 			mult = value:bt_share_wrecking_yards_metallurgists
 		}
@@ -2163,17 +2312,24 @@ building_pirate_haven = {
 		mult = value:bt_share_pirate_haven_knights
 	}
 
+	triggered_planet_modifier = {
+		planet_soldiers_trade_produces_add = 1
+		mult = value:bt_share_pirate_haven
+	}
+
+	triggered_planet_modifier = {
+		potential = { OR = { has_active_building = building_order_keep has_active_building = building_order_castle } }
+		planet_knights_trade_produces_add = 1
+		mult = value:bt_share_pirate_haven
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_pirate_haven_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
-		produces = {
-			trade = 1
-			mult = value:bt_share_pirate_haven_soldiers
-		}
-		produces = {
-			trigger = { OR = { has_active_building = building_order_keep has_active_building = building_order_castle } }
-			trade = 1
-			mult = value:bt_share_pirate_haven_knights
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -2284,10 +2440,19 @@ building_underground_clubs = {
 		mult = value:bt_share_underground_clubs_entertainers
 	}
 
+	triggered_planet_modifier = {
+		planet_entertainers_trade_produces_add = 1
+		mult = value:bt_share_underground_clubs
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_underground_clubs_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			unity = 0.5
 			mult = value:bt_share_underground_clubs_entertainers
 		}
@@ -2420,10 +2585,19 @@ building_syndicate_outreach_office = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_bureaucrats_trade_produces_add = 1
+		mult = value:bt_share_syndicate_outreach_office
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_syndicate_outreach_office_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			unity = 3
 			mult = value:bt_share_syndicate_outreach_office_bureaucrats
 		}
@@ -2539,20 +2713,37 @@ building_illicit_research_labs = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_physicists_trade_produces_add = 1
+		mult = value:bt_share_illicit_research_labs
+	}
+
+	triggered_planet_modifier = {
+		planet_biologists_trade_produces_add = 1
+		mult = value:bt_share_illicit_research_labs
+	}
+
+	triggered_planet_modifier = {
+		planet_engineers_trade_produces_add = 1
+		mult = value:bt_share_illicit_research_labs
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_illicit_research_labs_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			physics_research = 3
 			mult = value:bt_share_illicit_research_labs_physicists
 		}
 		produces = {
-			trade = 1
 			society_research = 3
 			mult = value:bt_share_illicit_research_labs_biologists
 		}
 		produces = {
-			trade = 1
 			engineering_research = 3
 			mult = value:bt_share_illicit_research_labs_engineers
 		}
@@ -2685,12 +2876,18 @@ building_smuggling_rings = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_traders_trade_produces_add = 8
+		mult = value:bt_share_smuggling_rings
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_smuggling_rings_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
-		produces = {
-			trade = 8
-			mult = value:bt_share_smuggling_rings_traders
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -2870,10 +3067,19 @@ building_disinformation_center = {
 		job_capital_trader_add = @traders_from_civic
 	}
 
+	triggered_planet_modifier = {
+		planet_politicians_trade_produces_add = 2
+		mult = value:bt_share_disinformation_center
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_disinformation_center_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 2
 			unity = 5
 			mult = value:bt_share_disinformation_center_politicians
 		}
@@ -2999,10 +3205,19 @@ building_executive_retreat = {
 		mult = value:bt_share_executive_retreat_entertainers
 	}
 
+	triggered_planet_modifier = {
+		planet_entertainers_trade_produces_add = 1
+		mult = value:bt_share_executive_retreat
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_executive_retreat_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			unity = 0.5
 			mult = value:bt_share_executive_retreat_entertainers
 		}
@@ -3101,10 +3316,19 @@ building_xeno_tourism_agency = {
 		mult = value:bt_share_xeno_tourism_agency_entertainers
 	}
 
+	triggered_planet_modifier = {
+		planet_entertainers_trade_produces_add = 1
+		mult = value:bt_share_xeno_tourism_agency
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_xeno_tourism_agency_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			unity = 0.5
 			mult = value:bt_share_xeno_tourism_agency_entertainers
 		}
@@ -3175,10 +3399,19 @@ building_imperial_concession_port = {
 		planet_crime_floor_add = @crime_floor_from_legal_crime
 	}
 
+	triggered_planet_modifier = {
+		planet_politicians_trade_produces_add = 1.5
+		mult = value:bt_share_imperial_concession_port
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_imperial_concession_port_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1.5
 			unity = 5
 			mult = value:bt_share_imperial_concession_port_politicians
 		}
@@ -3274,10 +3507,19 @@ building_knightly_theme_park = {
 		mult = value:bt_share_knightly_theme_park_entertainers
 	}
 
+	triggered_planet_modifier = {
+		planet_entertainers_trade_produces_add = 1
+		mult = value:bt_share_knightly_theme_park
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_knightly_theme_park_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 1
 			unity = 0.5
 			mult = value:bt_share_knightly_theme_park_entertainers
 		}
@@ -3424,12 +3666,18 @@ building_corporate_clinics = {
 		mult = value:bt_share_corporate_clinics_doctors
 	}
 
+	triggered_planet_modifier = {
+		planet_doctors_trade_produces_add = 5
+		mult = value:bt_share_corporate_clinics
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_corporate_clinics_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
-		produces = {
-			trade = 5
-			mult = value:bt_share_corporate_clinics_doctors
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -3498,10 +3746,19 @@ building_carceral_test_facility = {
 		mult = value:bt_share_carceral_test_facility_enforcers
 	}
 
+	triggered_planet_modifier = {
+		planet_enforcers_trade_produces_add = 2
+		mult = value:bt_share_carceral_test_facility
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_carceral_test_facility_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		produces = {
-			trade = 2
 			society_research = 1
 			mult = value:bt_share_carceral_test_facility_enforcers
 		}
@@ -3590,12 +3847,18 @@ building_psionic_offices = {
 
 	custom_tooltip = building_psionic_offices_tt
 
+	triggered_planet_modifier = {
+		planet_traders_trade_produces_add = 6
+		mult = value:bt_share_psionic_offices
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_psionic_offices_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
-		produces = {
-			trade = 6
-			mult = value:bt_share_psionic_offices_psi
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
