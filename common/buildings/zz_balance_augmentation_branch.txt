@@ -116,6 +116,11 @@ building_augmentation_bazaars_branch = {
 		text = bt_income_augmentation_bazaars_branch_15_tt
 	}
 
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_augmentation_bazaars_branch_total_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
 		inline_script = {

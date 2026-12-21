@@ -1,53 +1,588 @@
-# Use the same workforce and civic multipliers as the corporate produces blocks.
-bt_office_tooltip_amount = {
+# Planet scope. Count occupied workforce on the colony as in vanilla num_weighted_jobs_with_tag.
+# Job lists mirror bt_office_shares. Keep the owner share in planet scope.
+
+bt_office_workforce_augmentors = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = augmentor } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_miners = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { OR = { has_job_type = miner has_job_type = mining_drone } } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_farmers = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { OR = { has_job_type = agri_drone has_job_type = farmer } } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_artisans = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { OR = { has_job_type = artisan has_job_type = artisan_drone } } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_metallurgists = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { OR = { has_job_type = fabricator has_job_type = foundry } } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_soldiers = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = soldier } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_knights = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = knight } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_bureaucrats = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { OR = { has_job_type = bureaucrat has_job_type = coordinator } } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_physicists = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = physicist } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_biologists = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = biologist } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_engineers = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = engineer } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_entertainers = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = entertainer } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_traders = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { OR = { has_job_type = shroud_trader has_job_type = trader } } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_politicians = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = politician } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_enforcers = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { OR = { has_job_type = dystopian_enforcer has_job_type = enforcer } } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_criminals = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = criminal } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_office_workforce_doctors = {
+	complex_trigger_modifier = {
+		trigger = count_owned_workforce
+		trigger_scope = colony
+		parameters = { limit = { has_job_type = healthcare } }
+		mode = add
+	}
+	divide = 100
+}
+
+bt_income_augmentation_bazaars_branch_trade = {
 	base = 0
-	add = value:$SHARE$
-	mult = $BASE$
+	add = value:bt_office_workforce_augmentors
+	mult = value:bt_share_augmentation_bazaars_branch
+	mult = 15
+}
+
+bt_income_private_mining_consortium_trade = {
+	base = 0
+	add = value:bt_office_workforce_miners
+	mult = value:bt_share_private_mining_consortium
+	mult = 10
+}
+
+bt_income_private_mining_consortium_minerals = {
+	base = 0
+	add = value:bt_office_workforce_miners
+	mult = value:bt_share_private_mining_consortium
+	mult = 4
+}
+
+bt_income_food_conglomerate_trade = {
+	base = 0
+	add = value:bt_office_workforce_farmers
+	mult = value:bt_share_food_conglomerate
+	mult = 10
+}
+
+bt_income_food_conglomerate_food = {
+	base = 0
+	add = value:bt_office_workforce_farmers
+	mult = value:bt_share_food_conglomerate
+	mult = 6
+}
+
+bt_income_virtual_entertainment_studios_trade = {
+	base = 0
+	add = value:bt_office_workforce_artisans
+	mult = value:bt_share_virtual_entertainment_studios
+	mult = 10
+}
+
+bt_income_virtual_entertainment_studios_consumer_goods = {
+	base = 0
+	add = value:bt_office_workforce_artisans
+	mult = value:bt_share_virtual_entertainment_studios
+	mult = 6
+}
+
+bt_income_private_shipyards_trade = {
+	base = 0
+	add = value:bt_office_workforce_metallurgists
+	mult = value:bt_share_private_shipyards
+	mult = 10
+}
+
+bt_income_private_shipyards_alloys = {
+	base = 0
+	add = value:bt_office_workforce_metallurgists
+	mult = value:bt_share_private_shipyards
+	mult = 3
 }
 
 bt_income_military_contractors_trade = {
 	base = 0
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_military_contractors_soldiers|BASE|10|
+	add = value:bt_office_workforce_soldiers
 	modifier = {
 		OR = { has_active_building = building_order_keep has_active_building = building_order_castle }
-		add = value:bt_office_tooltip_amount|SHARE|bt_share_military_contractors_knights|BASE|10|
+		add = value:bt_office_workforce_knights
 	}
+	mult = value:bt_share_military_contractors
+	mult = 10
 }
 
 bt_income_industrial_subsidiary_trade = {
 	base = 0
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_industrial_subsidiary_artisans|BASE|10|
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_industrial_subsidiary_metallurgists|BASE|10|
+	add = value:bt_office_workforce_artisans
+	add = value:bt_office_workforce_metallurgists
+	mult = value:bt_share_industrial_subsidiary
+	mult = 10
+}
+
+bt_income_industrial_subsidiary_consumer_goods = {
+	base = 0
+	add = value:bt_office_workforce_artisans
+	mult = value:bt_share_industrial_subsidiary
+	mult = 6
+}
+
+bt_income_industrial_subsidiary_alloys = {
+	base = 0
+	add = value:bt_office_workforce_metallurgists
+	mult = value:bt_share_industrial_subsidiary
+	mult = 3
+}
+
+bt_income_public_relations_office_trade = {
+	base = 0
+	add = value:bt_office_workforce_bureaucrats
+	mult = value:bt_share_public_relations_office
+	mult = 10
+}
+
+bt_income_public_relations_office_unity = {
+	base = 0
+	add = value:bt_office_workforce_bureaucrats
+	mult = value:bt_share_public_relations_office
+	mult = 3
 }
 
 bt_income_private_research_initiative_trade = {
 	base = 0
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_physicists|BASE|10|
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_biologists|BASE|10|
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_engineers|BASE|10|
+	add = value:bt_office_workforce_physicists
+	add = value:bt_office_workforce_biologists
+	add = value:bt_office_workforce_engineers
+	mult = value:bt_share_private_research_initiative
+	mult = 10
+}
+
+bt_income_private_research_initiative_physics_research = {
+	base = 0
+	add = value:bt_office_workforce_physicists
+	mult = value:bt_share_private_research_initiative
+	mult = 3
+}
+
+bt_income_private_research_initiative_society_research = {
+	base = 0
+	add = value:bt_office_workforce_biologists
+	mult = value:bt_share_private_research_initiative
+	mult = 3
+}
+
+bt_income_private_research_initiative_engineering_research = {
+	base = 0
+	add = value:bt_office_workforce_engineers
+	mult = value:bt_share_private_research_initiative
+	mult = 3
+}
+
+bt_income_amusement_megaplex_trade = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_amusement_megaplex
+	mult = 10
+}
+
+bt_income_amusement_megaplex_unity = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_amusement_megaplex
+	mult = 0.5
+}
+
+bt_income_commercial_forum_trade = {
+	base = 0
+	add = value:bt_office_workforce_traders
+	mult = value:bt_share_commercial_forum
+	mult = 5
+}
+
+bt_income_corporate_embassy_trade = {
+	base = 0
+	add = value:bt_office_workforce_politicians
+	mult = value:bt_share_corporate_embassy
+	mult = 20
+}
+
+bt_income_corporate_embassy_unity = {
+	base = 0
+	add = value:bt_office_workforce_politicians
+	mult = value:bt_share_corporate_embassy
+	mult = 5
 }
 
 bt_income_private_security_trade = {
 	base = 0
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_private_security_enforcers|BASE|20|
+	add = value:bt_office_workforce_enforcers
 	modifier = {
 		branch_office_owner = { is_illegal_criminal = yes }
-		add = value:bt_office_tooltip_amount|SHARE|bt_share_private_security_criminals|BASE|20|
+		add = value:bt_office_workforce_criminals
 	}
+	mult = value:bt_share_private_security
+	mult = 20
+}
+
+bt_income_wildcat_miners_trade = {
+	base = 0
+	add = value:bt_office_workforce_miners
+	mult = value:bt_share_wildcat_miners
+	mult = 10
+}
+
+bt_income_wildcat_miners_minerals = {
+	base = 0
+	add = value:bt_office_workforce_miners
+	mult = value:bt_share_wildcat_miners
+	mult = 4
+}
+
+bt_income_bio_reprocessing_facilities_trade = {
+	base = 0
+	add = value:bt_office_workforce_farmers
+	mult = value:bt_share_bio_reprocessing_facilities
+	mult = 10
+}
+
+bt_income_bio_reprocessing_facilities_food = {
+	base = 0
+	add = value:bt_office_workforce_farmers
+	mult = value:bt_share_bio_reprocessing_facilities
+	mult = 6
+}
+
+bt_income_underground_chemists_trade = {
+	base = 0
+	add = value:bt_office_workforce_artisans
+	mult = value:bt_share_underground_chemists
+	mult = 10
+}
+
+bt_income_underground_chemists_consumer_goods = {
+	base = 0
+	add = value:bt_office_workforce_artisans
+	mult = value:bt_share_underground_chemists
+	mult = 6
+}
+
+bt_income_wrecking_yards_trade = {
+	base = 0
+	add = value:bt_office_workforce_metallurgists
+	mult = value:bt_share_wrecking_yards
+	mult = 10
+}
+
+bt_income_wrecking_yards_alloys = {
+	base = 0
+	add = value:bt_office_workforce_metallurgists
+	mult = value:bt_share_wrecking_yards
+	mult = 3
 }
 
 bt_income_pirate_haven_trade = {
 	base = 0
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_pirate_haven_soldiers|BASE|10|
+	add = value:bt_office_workforce_soldiers
 	modifier = {
 		OR = { has_active_building = building_order_keep has_active_building = building_order_castle }
-		add = value:bt_office_tooltip_amount|SHARE|bt_share_pirate_haven_knights|BASE|10|
+		add = value:bt_office_workforce_knights
 	}
+	mult = value:bt_share_pirate_haven
+	mult = 10
+}
+
+bt_income_underground_clubs_trade = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_underground_clubs
+	mult = 10
+}
+
+bt_income_underground_clubs_unity = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_underground_clubs
+	mult = 0.5
+}
+
+bt_income_syndicate_outreach_office_trade = {
+	base = 0
+	add = value:bt_office_workforce_bureaucrats
+	mult = value:bt_share_syndicate_outreach_office
+	mult = 10
+}
+
+bt_income_syndicate_outreach_office_unity = {
+	base = 0
+	add = value:bt_office_workforce_bureaucrats
+	mult = value:bt_share_syndicate_outreach_office
+	mult = 3
 }
 
 bt_income_illicit_research_labs_trade = {
 	base = 0
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_physicists|BASE|10|
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_biologists|BASE|10|
-	add = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_engineers|BASE|10|
+	add = value:bt_office_workforce_physicists
+	add = value:bt_office_workforce_biologists
+	add = value:bt_office_workforce_engineers
+	mult = value:bt_share_illicit_research_labs
+	mult = 10
+}
+
+bt_income_illicit_research_labs_physics_research = {
+	base = 0
+	add = value:bt_office_workforce_physicists
+	mult = value:bt_share_illicit_research_labs
+	mult = 3
+}
+
+bt_income_illicit_research_labs_society_research = {
+	base = 0
+	add = value:bt_office_workforce_biologists
+	mult = value:bt_share_illicit_research_labs
+	mult = 3
+}
+
+bt_income_illicit_research_labs_engineering_research = {
+	base = 0
+	add = value:bt_office_workforce_engineers
+	mult = value:bt_share_illicit_research_labs
+	mult = 3
+}
+
+bt_income_smuggling_rings_trade = {
+	base = 0
+	add = value:bt_office_workforce_traders
+	mult = value:bt_share_smuggling_rings
+	mult = 5
+}
+
+bt_income_disinformation_center_trade = {
+	base = 0
+	add = value:bt_office_workforce_politicians
+	mult = value:bt_share_disinformation_center
+	mult = 20
+}
+
+bt_income_disinformation_center_unity = {
+	base = 0
+	add = value:bt_office_workforce_politicians
+	mult = value:bt_share_disinformation_center
+	mult = 5
+}
+
+bt_income_executive_retreat_trade = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_executive_retreat
+	mult = 10
+}
+
+bt_income_executive_retreat_unity = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_executive_retreat
+	mult = 0.5
+}
+
+bt_income_xeno_tourism_agency_trade = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_xeno_tourism_agency
+	mult = 10
+}
+
+bt_income_xeno_tourism_agency_unity = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_xeno_tourism_agency
+	mult = 0.5
+}
+
+bt_income_imperial_concession_port_trade = {
+	base = 0
+	add = value:bt_office_workforce_politicians
+	mult = value:bt_share_imperial_concession_port
+	mult = 15
+}
+
+bt_income_imperial_concession_port_unity = {
+	base = 0
+	add = value:bt_office_workforce_politicians
+	mult = value:bt_share_imperial_concession_port
+	mult = 5
+}
+
+bt_income_knightly_theme_park_trade = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_knightly_theme_park
+	mult = 10
+}
+
+bt_income_knightly_theme_park_unity = {
+	base = 0
+	add = value:bt_office_workforce_entertainers
+	mult = value:bt_share_knightly_theme_park
+	mult = 0.5
+}
+
+bt_income_corporate_clinics_trade = {
+	base = 0
+	add = value:bt_office_workforce_doctors
+	mult = value:bt_share_corporate_clinics
+	mult = 10
+}
+
+bt_income_carceral_test_facility_trade = {
+	base = 0
+	add = value:bt_office_workforce_enforcers
+	mult = value:bt_share_carceral_test_facility
+	mult = 20
+}
+
+bt_income_carceral_test_facility_society_research = {
+	base = 0
+	add = value:bt_office_workforce_enforcers
+	mult = value:bt_share_carceral_test_facility
+	mult = 1
+}
+
+bt_income_psionic_offices_trade = {
+	base = 0
+	add = value:bt_office_workforce_traders
+	mult = value:bt_share_psionic_offices
+	mult = 5
 }
