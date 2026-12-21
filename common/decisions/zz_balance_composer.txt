@@ -1,0 +1,49 @@
+decision_add_aura_blocker = {
+	owned_planets_only = yes
+	sound = event_energy_field
+	icon = decision_add_aura_blocker
+
+	resources = {
+		category = decisions
+		cost = {
+			food = 400
+		}
+	}
+	enactment_time = 360
+
+	potential = {
+		has_shroud_dlc = yes
+		exists = owner
+		owner = { has_country_flag = fertility_accord }
+		# You need free district capacity to add the deposits
+		if = {
+			limit = {
+				owner = {
+					NOR = {
+						has_covenant_with_the_composer_of_strands = yes
+						has_country_flag = forging_our_own_path
+					}
+				}
+			}
+			free_district_slots > 1
+		}
+		count_deposits = {
+			type = d_aura_blocker
+			count <= value:max_shroud_vegetation
+		}
+	}
+
+	effect = {
+		custom_tooltip = decision_add_aura_blocker_tt
+		hidden_effect = {
+			while = {
+				count = 2
+				add_blocker = { type = d_aura_blocker }
+			}
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+	}
+}
