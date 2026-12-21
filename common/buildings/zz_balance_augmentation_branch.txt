@@ -96,7 +96,7 @@ building_augmentation_bazaars_branch = {
 	}
 
 	triggered_planet_modifier = {
-		planet_augmentors_trade_produces_add = 1.5
+		planet_augmentors_trade_produces_add = 15
 		mult = value:bt_share_augmentation_bazaars_branch
 	}
 

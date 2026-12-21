@@ -74,6 +74,53 @@ wrangler = {
 
 	resources = {
 		category = planet_primal_jobs
+		# Materialist research bonus per tier
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_materialist } }
+			physics_research = 0.25
+			society_research = 0.25
+			engineering_research = 0.25
+		}
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_fanatic_materialist } }
+			physics_research = 0.5
+			society_research = 0.5
+			engineering_research = 0.5
+		}
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_absolute_materialist } }
+			physics_research = 1
+			society_research = 1
+			engineering_research = 1
+		}
+
+		# Spiritualist unity bonus per tier
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_spiritualist } }
+			unity = 0.5
+		}
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_fanatic_spiritualist } }
+			unity = 1
+		}
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_absolute_spiritualist } }
+			unity = 2
+		}
+
+		# Egalitarian trade bonus per tier
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_egalitarian } }
+			trade = 1
+		}
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_fanatic_egalitarian } }
+			trade = 2
+		}
+		produces = {
+			trigger = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_absolute_egalitarian } }
+			trade = 4
+		}
 		produces = {
 			society_research = 1
 			unity = 1

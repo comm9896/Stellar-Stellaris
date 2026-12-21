@@ -74,7 +74,7 @@ building_private_mining_consortium = {
 	}
 
 	triggered_planet_modifier = {
-		planet_miners_trade_produces_add = 1
+		planet_miners_trade_produces_add = 10
 		mult = value:bt_share_private_mining_consortium
 	}
 
@@ -207,7 +207,7 @@ building_food_conglomerate = {
 	}
 
 	triggered_planet_modifier = {
-		planet_farmers_trade_produces_add = 1
+		planet_farmers_trade_produces_add = 10
 		mult = value:bt_share_food_conglomerate
 	}
 
@@ -322,7 +322,7 @@ building_virtual_entertainment_studios = {
 	}
 
 	triggered_planet_modifier = {
-		planet_artisans_trade_produces_add = 1
+		planet_artisans_trade_produces_add = 10
 		mult = value:bt_share_virtual_entertainment_studios
 	}
 
@@ -464,7 +464,7 @@ building_private_shipyards = {
 	}
 
 	triggered_planet_modifier = {
-		planet_metallurgists_trade_produces_add = 1
+		planet_metallurgists_trade_produces_add = 10
 		mult = value:bt_share_private_shipyards
 	}
 
@@ -601,13 +601,13 @@ building_military_contractors = {
 	}
 
 	triggered_planet_modifier = {
-		planet_soldiers_trade_produces_add = 1
+		planet_soldiers_trade_produces_add = 10
 		mult = value:bt_share_military_contractors
 	}
 
 	triggered_planet_modifier = {
 		potential = { OR = { has_active_building = building_order_keep has_active_building = building_order_castle } }
-		planet_knights_trade_produces_add = 1
+		planet_knights_trade_produces_add = 10
 		mult = value:bt_share_military_contractors
 	}
 
@@ -716,12 +716,12 @@ building_industrial_subsidiary = {
 		job_capital_trader_add = @traders_from_civic
 	}
 	triggered_planet_modifier = {
-		planet_artisans_trade_produces_add = 1
+		planet_artisans_trade_produces_add = 10
 		mult = value:bt_share_industrial_subsidiary
 	}
 
 	triggered_planet_modifier = {
-		planet_metallurgists_trade_produces_add = 1
+		planet_metallurgists_trade_produces_add = 10
 		mult = value:bt_share_industrial_subsidiary
 	}
 
@@ -832,7 +832,7 @@ building_public_relations_office = {
 	}
 
 	triggered_planet_modifier = {
-		planet_bureaucrats_trade_produces_add = 1
+		planet_bureaucrats_trade_produces_add = 10
 		mult = value:bt_share_public_relations_office
 	}
 
@@ -947,17 +947,17 @@ building_private_research_initiative = {
 	}
 
 	triggered_planet_modifier = {
-		planet_physicists_trade_produces_add = 1
+		planet_physicists_trade_produces_add = 10
 		mult = value:bt_share_private_research_initiative
 	}
 
 	triggered_planet_modifier = {
-		planet_biologists_trade_produces_add = 1
+		planet_biologists_trade_produces_add = 10
 		mult = value:bt_share_private_research_initiative
 	}
 
 	triggered_planet_modifier = {
-		planet_engineers_trade_produces_add = 1
+		planet_engineers_trade_produces_add = 10
 		mult = value:bt_share_private_research_initiative
 	}
 
@@ -1089,7 +1089,7 @@ building_amusement_megaplex = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_amusement_megaplex
 	}
 
@@ -1220,7 +1220,7 @@ building_commercial_forum = {
 	}
 
 	triggered_planet_modifier = {
-		planet_traders_trade_produces_add = 8
+		planet_traders_trade_produces_add = 80
 		mult = value:bt_share_commercial_forum
 	}
 
@@ -1371,7 +1371,7 @@ building_corporate_embassy = {
 	}
 
 	triggered_planet_modifier = {
-		planet_politicians_trade_produces_add = 2
+		planet_politicians_trade_produces_add = 20
 		mult = value:bt_share_corporate_embassy
 	}
 
@@ -1533,13 +1533,13 @@ building_private_security = {
 	}
 
 	triggered_planet_modifier = {
-		planet_enforcers_trade_produces_add = 2
+		planet_enforcers_trade_produces_add = 20
 		mult = value:bt_share_private_security
 	}
 
 	triggered_planet_modifier = {
 		potential = { branch_office_owner = { is_illegal_criminal = yes } }
-		planet_criminals_trade_produces_add = 2
+		planet_criminals_trade_produces_add = 20
 		mult = value:bt_share_private_security
 	}
 
@@ -1669,7 +1669,7 @@ building_wildcat_miners = {
 	}
 
 	triggered_planet_modifier = {
-		planet_miners_trade_produces_add = 1
+		planet_miners_trade_produces_add = 10
 		mult = value:bt_share_wildcat_miners
 	}
 
@@ -1816,7 +1816,7 @@ building_bio_reprocessing_facilities = {
 	}
 
 	triggered_planet_modifier = {
-		planet_farmers_trade_produces_add = 1
+		planet_farmers_trade_produces_add = 10
 		mult = value:bt_share_bio_reprocessing_facilities
 	}
 
@@ -1965,7 +1965,7 @@ building_underground_chemists = {
 	}
 
 	triggered_planet_modifier = {
-		planet_artisans_trade_produces_add = 1
+		planet_artisans_trade_produces_add = 10
 		mult = value:bt_share_underground_chemists
 	}
 
@@ -2138,7 +2138,7 @@ building_wrecking_yards = {
 	}
 
 	triggered_planet_modifier = {
-		planet_metallurgists_trade_produces_add = 1
+		planet_metallurgists_trade_produces_add = 10
 		mult = value:bt_share_wrecking_yards
 	}
 
@@ -2313,13 +2313,13 @@ building_pirate_haven = {
 	}
 
 	triggered_planet_modifier = {
-		planet_soldiers_trade_produces_add = 1
+		planet_soldiers_trade_produces_add = 10
 		mult = value:bt_share_pirate_haven
 	}
 
 	triggered_planet_modifier = {
 		potential = { OR = { has_active_building = building_order_keep has_active_building = building_order_castle } }
-		planet_knights_trade_produces_add = 1
+		planet_knights_trade_produces_add = 10
 		mult = value:bt_share_pirate_haven
 	}
 
@@ -2441,7 +2441,7 @@ building_underground_clubs = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_underground_clubs
 	}
 
@@ -2586,7 +2586,7 @@ building_syndicate_outreach_office = {
 	}
 
 	triggered_planet_modifier = {
-		planet_bureaucrats_trade_produces_add = 1
+		planet_bureaucrats_trade_produces_add = 10
 		mult = value:bt_share_syndicate_outreach_office
 	}
 
@@ -2714,17 +2714,17 @@ building_illicit_research_labs = {
 	}
 
 	triggered_planet_modifier = {
-		planet_physicists_trade_produces_add = 1
+		planet_physicists_trade_produces_add = 10
 		mult = value:bt_share_illicit_research_labs
 	}
 
 	triggered_planet_modifier = {
-		planet_biologists_trade_produces_add = 1
+		planet_biologists_trade_produces_add = 10
 		mult = value:bt_share_illicit_research_labs
 	}
 
 	triggered_planet_modifier = {
-		planet_engineers_trade_produces_add = 1
+		planet_engineers_trade_produces_add = 10
 		mult = value:bt_share_illicit_research_labs
 	}
 
@@ -2877,7 +2877,7 @@ building_smuggling_rings = {
 	}
 
 	triggered_planet_modifier = {
-		planet_traders_trade_produces_add = 8
+		planet_traders_trade_produces_add = 80
 		mult = value:bt_share_smuggling_rings
 	}
 
@@ -3068,7 +3068,7 @@ building_disinformation_center = {
 	}
 
 	triggered_planet_modifier = {
-		planet_politicians_trade_produces_add = 2
+		planet_politicians_trade_produces_add = 20
 		mult = value:bt_share_disinformation_center
 	}
 
@@ -3206,7 +3206,7 @@ building_executive_retreat = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_executive_retreat
 	}
 
@@ -3317,7 +3317,7 @@ building_xeno_tourism_agency = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_xeno_tourism_agency
 	}
 
@@ -3400,7 +3400,7 @@ building_imperial_concession_port = {
 	}
 
 	triggered_planet_modifier = {
-		planet_politicians_trade_produces_add = 1.5
+		planet_politicians_trade_produces_add = 15
 		mult = value:bt_share_imperial_concession_port
 	}
 
@@ -3508,7 +3508,7 @@ building_knightly_theme_park = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_knightly_theme_park
 	}
 
@@ -3667,7 +3667,7 @@ building_corporate_clinics = {
 	}
 
 	triggered_planet_modifier = {
-		planet_doctors_trade_produces_add = 5
+		planet_doctors_trade_produces_add = 50
 		mult = value:bt_share_corporate_clinics
 	}
 
@@ -3747,7 +3747,7 @@ building_carceral_test_facility = {
 	}
 
 	triggered_planet_modifier = {
-		planet_enforcers_trade_produces_add = 2
+		planet_enforcers_trade_produces_add = 20
 		mult = value:bt_share_carceral_test_facility
 	}
 
@@ -3848,7 +3848,7 @@ building_psionic_offices = {
 	custom_tooltip = building_psionic_offices_tt
 
 	triggered_planet_modifier = {
-		planet_traders_trade_produces_add = 6
+		planet_traders_trade_produces_add = 60
 		mult = value:bt_share_psionic_offices
 	}
 

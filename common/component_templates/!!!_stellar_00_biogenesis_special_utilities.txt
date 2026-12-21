@@ -1,15 +1,29 @@
-@balance_mauler_stage_1_growth_1_upkeep = 1.147
-@balance_mauler_stage_1_growth_2_upkeep = 1.272
-@balance_mauler_stage_2_growth_1_upkeep = 1.617
-@balance_stinger_stage_1_growth_1_upkeep = 12.352
-@balance_stinger_stage_1_growth_2_upkeep = 13.352
-@balance_stinger_stage_2_growth_1_upkeep = 17.854
-@balance_weaver_stage_1_growth_1_upkeep = 2.534
-@balance_weaver_stage_1_growth_2_upkeep = 2.784
-@balance_weaver_stage_2_growth_1_upkeep = 3.434
-@balance_harbinger_stage_1_growth_1_upkeep = 5.264
-@balance_harbinger_stage_1_growth_2_upkeep = 5.764
-@balance_harbinger_stage_2_growth_1_upkeep = 7.044
+# Monthly upkeep = base gland + full T3 equipment of the most expensive next-stage layout.
+# S/P, M/G, L/H, XL=4L; bio armor III and genetic auxiliary III. Ship upkeep multiplier is separate.
+@balance_mauler_stage_1_growth_1_upkeep = 1.617
+@balance_mauler_stage_1_growth_1_upkeep_alloys = 0.272
+@balance_mauler_stage_1_growth_2_upkeep = 1.742
+@balance_mauler_stage_1_growth_2_upkeep_alloys = 0.272
+@balance_mauler_stage_2_growth_1_upkeep = 2.409
+@balance_mauler_stage_2_growth_1_upkeep_alloys = 0.408
+@balance_stinger_stage_1_growth_1_upkeep = 17.854
+@balance_stinger_stage_1_growth_1_upkeep_alloys = 3.330
+@balance_stinger_stage_1_growth_2_upkeep = 18.854
+@balance_stinger_stage_1_growth_2_upkeep_alloys = 3.330
+@balance_stinger_stage_2_growth_1_upkeep = 23.356
+@balance_stinger_stage_2_growth_1_upkeep_alloys = 4.410
+@balance_weaver_stage_1_growth_1_upkeep = 3.434
+@balance_weaver_stage_1_growth_1_upkeep_alloys = 0.587
+@balance_weaver_stage_1_growth_2_upkeep = 3.684
+@balance_weaver_stage_1_growth_2_upkeep_alloys = 0.587
+@balance_weaver_stage_2_growth_1_upkeep = 4.436
+@balance_weaver_stage_2_growth_1_upkeep_alloys = 0.766
+@balance_harbinger_stage_1_growth_1_upkeep = 7.044
+@balance_harbinger_stage_1_growth_1_upkeep_alloys = 1.260
+@balance_harbinger_stage_1_growth_2_upkeep = 7.544
+@balance_harbinger_stage_1_growth_2_upkeep_alloys = 1.260
+@balance_harbinger_stage_2_growth_1_upkeep = 8.946
+@balance_harbinger_stage_2_growth_1_upkeep_alloys = 1.620
 
 utility_component_template = {
 	key = "MAULER_STAGE_1_GROWTH_1"
@@ -25,6 +39,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_mauler_stage_1_growth_1_upkeep
+			alloys = @balance_mauler_stage_1_growth_1_upkeep_alloys
 		}
 	}
 
@@ -67,6 +82,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_mauler_stage_1_growth_2_upkeep
+			alloys = @balance_mauler_stage_1_growth_2_upkeep_alloys
 		}
 	}
 
@@ -111,6 +127,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_mauler_stage_2_growth_1_upkeep
+			alloys = @balance_mauler_stage_2_growth_1_upkeep_alloys
 		}
 	}
 
@@ -151,6 +168,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_stinger_stage_1_growth_1_upkeep
+			alloys = @balance_stinger_stage_1_growth_1_upkeep_alloys
 		}
 	}
 
@@ -193,6 +211,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_stinger_stage_1_growth_2_upkeep
+			alloys = @balance_stinger_stage_1_growth_2_upkeep_alloys
 		}
 	}
 
@@ -237,6 +256,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_stinger_stage_2_growth_1_upkeep
+			alloys = @balance_stinger_stage_2_growth_1_upkeep_alloys
 		}
 	}
 
@@ -277,6 +297,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_weaver_stage_1_growth_1_upkeep
+			alloys = @balance_weaver_stage_1_growth_1_upkeep_alloys
 		}
 	}
 
@@ -319,6 +340,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_weaver_stage_1_growth_2_upkeep
+			alloys = @balance_weaver_stage_1_growth_2_upkeep_alloys
 		}
 	}
 
@@ -363,6 +385,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_weaver_stage_2_growth_1_upkeep
+			alloys = @balance_weaver_stage_2_growth_1_upkeep_alloys
 		}
 	}
 
@@ -403,6 +426,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_harbinger_stage_1_growth_1_upkeep
+			alloys = @balance_harbinger_stage_1_growth_1_upkeep_alloys
 		}
 	}
 
@@ -445,6 +469,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_harbinger_stage_1_growth_2_upkeep
+			alloys = @balance_harbinger_stage_1_growth_2_upkeep_alloys
 		}
 	}
 
@@ -489,6 +514,7 @@ utility_component_template = {
 		}
 		upkeep = {
 			food = @balance_harbinger_stage_2_growth_1_upkeep
+			alloys = @balance_harbinger_stage_2_growth_1_upkeep_alloys
 		}
 	}
 
