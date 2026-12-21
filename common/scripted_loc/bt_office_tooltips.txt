@@ -100,7 +100,7 @@ defined_text = {
 
 defined_text = {
 	name = GetBtIncomeCommercialForumTrade
-	value = value:bt_office_tooltip_amount|SHARE|bt_share_commercial_forum_traders|BASE|80|
+	value = value:bt_office_tooltip_amount|SHARE|bt_share_commercial_forum_traders|BASE|5|
 }
 
 defined_text = {
@@ -205,7 +205,7 @@ defined_text = {
 
 defined_text = {
 	name = GetBtIncomeSmugglingRingsTrade
-	value = value:bt_office_tooltip_amount|SHARE|bt_share_smuggling_rings_traders|BASE|80|
+	value = value:bt_office_tooltip_amount|SHARE|bt_share_smuggling_rings_traders|BASE|5|
 }
 
 defined_text = {
@@ -260,7 +260,7 @@ defined_text = {
 
 defined_text = {
 	name = GetBtIncomeCorporateClinicsTrade
-	value = value:bt_office_tooltip_amount|SHARE|bt_share_corporate_clinics_doctors|BASE|50|
+	value = value:bt_office_tooltip_amount|SHARE|bt_share_corporate_clinics_doctors|BASE|10|
 }
 
 defined_text = {
@@ -275,7 +275,7 @@ defined_text = {
 
 defined_text = {
 	name = GetBtIncomePsionicOfficesTrade
-	value = value:bt_office_tooltip_amount|SHARE|bt_share_psionic_offices_psi|BASE|60|
+	value = value:bt_office_tooltip_amount|SHARE|bt_share_psionic_offices_psi|BASE|5|
 }
 
 defined_text = {
