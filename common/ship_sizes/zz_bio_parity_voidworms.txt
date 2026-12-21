@@ -181,7 +181,6 @@ voidworms_titan = {
 		cost = {
 			minerals = 4500
 			food = 4500
-			mult = @fauna_cost_scaling
 		}
 		inline_script = {
 			script = "grand_archive/space_fauna_upkeep"

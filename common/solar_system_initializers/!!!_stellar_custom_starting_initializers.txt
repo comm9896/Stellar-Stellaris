@@ -1,20 +1,8 @@
-#############################
-#
-# Custom Starting Systems #
-#
-#############################
-
-@distance = 50
 @jumps = 3
-@planet_min_size = 10
-@planet_max_size = 25
 @base_moon_distance = 10
-@moon_min_size = 6
-@moon_max_size = 10
 @homeworld_min_size = 20
 @homeworld_max_size = 20
 
-# Trinary System I
 custom_starting_init_01 = {
 	class = "rl_trinary_stars"
 
@@ -166,7 +154,6 @@ custom_starting_init_01 = {
 	mandatory_neighbors = yes
 }
 
-# Trinary System II
 custom_starting_init_02 = {
 	class = "rl_trinary_stars"
 
@@ -299,7 +286,6 @@ custom_starting_init_02 = {
 	mandatory_neighbors = yes
 }
 
-# Binary System I
 custom_starting_init_03 = {
 	class = "rl_binary_starting_stars"
 
@@ -430,7 +416,6 @@ custom_starting_init_03 = {
 	mandatory_neighbors = yes
 }
 
-# Binary System II
 custom_starting_init_04 = {
 	class = "rl_binary_starting_stars"
 
@@ -553,7 +538,6 @@ custom_starting_init_04 = {
 	mandatory_neighbors = yes
 }
 
-# Unary System I
 custom_starting_init_05 = {
 	class = "rl_starting_stars"
 	asteroid_belt = {
@@ -698,7 +682,6 @@ custom_starting_init_05 = {
 	mandatory_neighbors = yes
 }
 
-# Unary System II
 custom_starting_init_06 = {
 	class = "rl_starting_stars"
 	asteroid_belt = {
@@ -857,7 +840,6 @@ custom_starting_init_06 = {
 	mandatory_neighbors = yes
 }
 
-# u Andromedae
 titawin_init = {
 	class = "rl_binary_starting_stars"
 	name = "NAME_Titawin"

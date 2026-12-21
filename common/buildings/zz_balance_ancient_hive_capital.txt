@@ -44,6 +44,8 @@ building_ancient_hive_capital = {
 		job_coordinator_add = 500
 	}
 
+	inline_script = "buildings/balance_spawner_output"
+
 	resources = {
 		category = planet_buildings
 		inline_script = "buildings/balance_spawner_resources"

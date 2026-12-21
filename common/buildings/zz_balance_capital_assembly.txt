@@ -943,6 +943,11 @@ building_hive_capital = {
 			energy = 2
 		}
 		inline_script = "buildings/balance_spawner_resources"
+		inline_script = "buildings/balance_retreat_assembly_upkeep"
+		inline_script = {
+			script = buildings/balance_robot_assembly_upkeep
+			SLOTS = value:balance_host_robot_assembly_slots
+		}
 	}
 }
 
@@ -1025,6 +1030,11 @@ building_hive_major_capital = {
 			energy = @b2_upkeep
 		}
 		inline_script = "buildings/balance_spawner_resources"
+		inline_script = "buildings/balance_retreat_assembly_upkeep"
+		inline_script = {
+			script = buildings/balance_robot_assembly_upkeep
+			SLOTS = value:balance_host_robot_assembly_slots
+		}
 	}
 
 	additional_ai_weight = 100
@@ -1870,6 +1880,11 @@ building_imperial_capital = {
 			energy = @b4_upkeep
 		}
 		inline_script = "buildings/balance_spawner_resources"
+		inline_script = "buildings/balance_retreat_assembly_upkeep"
+		inline_script = {
+			script = buildings/balance_robot_assembly_upkeep
+			SLOTS = value:balance_host_robot_assembly_slots
+		}
 	}
 }
 
@@ -1984,6 +1999,11 @@ building_imperial_machine_capital = {
 			energy = @b4_upkeep
 		}
 		inline_script = "buildings/balance_spawner_resources"
+		inline_script = "buildings/balance_retreat_assembly_upkeep"
+		inline_script = {
+			script = buildings/balance_robot_assembly_upkeep
+			SLOTS = value:balance_host_robot_assembly_slots
+		}
 	}
 
 	additional_ai_weight = 100
@@ -2079,6 +2099,11 @@ building_imperial_hive_capital = {
 			energy = @b4_upkeep
 		}
 		inline_script = "buildings/balance_spawner_resources"
+		inline_script = "buildings/balance_retreat_assembly_upkeep"
+		inline_script = {
+			script = buildings/balance_robot_assembly_upkeep
+			SLOTS = value:balance_host_robot_assembly_slots
+		}
 	}
 
 	additional_ai_weight = 100

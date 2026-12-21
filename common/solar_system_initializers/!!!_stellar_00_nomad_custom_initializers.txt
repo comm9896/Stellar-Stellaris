@@ -1,16 +1,5 @@
-######################################
-#
-# Nomad Starting Systems
-#
-######################################
-
 @jumps = 3
 
-# Black Hole
-# Black hole in a nebula surrounded by irradiated wreckage.
-# Planets: 1× broken (0-1 moon), 1× molten, 1× barren, 1× gas giant (1-2 moons), 0-1× barren_cold, 0-1× binary broken pair
-# Note: binary broken pair uses a dummy anchor (delete_me_planet flag) removed by nomads.20 on game start
-# Asteroids: 2-4× rocky
 black_hole_nomad_init = {
 	class = "sc_black_hole"
 	asteroid_belt = {
@@ -387,10 +376,6 @@ black_hole_nomad_init = {
 	mandatory_neighbors = yes
 }
 
-# Luminous Giant
-# Large blue star (sc_b) with a radiation-stripped inner system and icy outer belt.
-# Planets: 1× molten, 1× barren (1 moon), 0-1× toxic, 1× gas giant (1-2 moons), 1× barren_cold
-# Asteroids: 2-3× rocky, 2-3× ice
 blue_giant_nomad_init = {
 	class = "sc_b"
 	asteroid_belt = {
@@ -728,10 +713,6 @@ blue_giant_nomad_init = {
 	mandatory_neighbors = yes
 }
 
-# Neutron Binary
-# Blue star (sc_binary_2) paired with a neutron star companion.
-# Planets: 1× barren (0-1 moon), 1× molten (0-1 moon), 1× toxic, 0-1× gas giant (1-2 moons), 1× barren_cold
-# Asteroids: 4-6× rocky (asteroid belt)
 xray_binary_nomad_init = {
 	class = "sc_binary_2"
 	asteroid_belt = {
@@ -1083,10 +1064,6 @@ xray_binary_nomad_init = {
 	mandatory_neighbors = yes
 }
 
-# Planetary Nursery
-# Brown dwarf (pc_t_star) in a nebula with a protoplanetary disk.
-# Planets: 2× molten, 1× barren_cold, 0-1× frozen (0-1 moon), 1-2× gas giant (1-2 moons each)
-# Asteroids: 3-5× rocky, 2-4× ice
 protoplanetary_nomad_init = {
 	class = "sc_t"
 	asteroid_belt = {
@@ -1430,10 +1407,6 @@ protoplanetary_nomad_init = {
 	mandatory_neighbors = yes
 }
 
-# Supernova Remnant
-# Neutron star in a nebula with scorched debris fields.
-# Planets: 1× broken, 1× barren (0-1 moon), 1× molten, 1× gas giant (1-2 moons), 1× frozen
-# Asteroids: 2-3× rocky (inner belt), 2-3× rocky (outer belt)
 neutron_star_nomad_init = {
 	class = "sc_neutron_star"
 	asteroid_belt = {
@@ -1756,10 +1729,6 @@ neutron_star_nomad_init = {
 	mandatory_neighbors = yes
 }
 
-# Twin Giants
-# Two blue stars (sc_binary_5) orbiting a common barycenter at ±30 units.
-# Planets: 2× barren (inner), 1× molten (0-1 moon), 0-1× toxic, 1× gas giant (1-2 moons), 1× frozen
-# Asteroids: 2-3× rocky, 2-3× ice
 twin_blue_star_nomad_init = {
 	class = "sc_binary_5"
 	asteroid_belt = {

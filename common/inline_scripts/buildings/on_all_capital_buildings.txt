@@ -625,9 +625,13 @@ triggered_planet_modifier = {
 inline_script = "balance_primal/untamed_wilds_jobs"
 inline_script = "balance_primal/hive_assembly"
 
-triggered_planet_modifier = {
-	planet_pop_assembly_add = 2
-	mult = value:balance_host_robot_assembly_slots
+inline_script = {
+	script = buildings/balance_robot_assembly_output
+	SLOTS = value:balance_host_robot_assembly_slots
+	SPECIES_SLOTS = colony.value:balance_host_robot_assembly_slots
 }
 
+inline_script = "buildings/balance_retreat_assembly_output"
 inline_script = "buildings/balance_augmentor_output"
+
+inline_script = "buildings/balance_spawner_output"
