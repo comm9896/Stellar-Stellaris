@@ -942,7 +942,6 @@ building_hive_capital = {
 		upkeep = {
 			energy = 2
 		}
-		inline_script = "buildings/balance_spawner_resources"
 		inline_script = "buildings/balance_retreat_assembly_upkeep"
 		inline_script = {
 			script = buildings/balance_robot_assembly_upkeep
