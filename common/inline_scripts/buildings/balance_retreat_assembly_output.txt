@@ -11,6 +11,12 @@ triggered_planet_modifier = {
 triggered_planet_pop_group_modifier_for_species = {
 	potential = {
 		is_hive_species = yes
+		colony = {
+			check_modifier_value = {
+				modifier = balance_host_retreat_spawner_workforce
+				value > 0
+			}
+		}
 	}
 	bonus_pop_growth = 2
 	mult = colony.value:balance_retreat_assembly_slots|KIND|spawner|

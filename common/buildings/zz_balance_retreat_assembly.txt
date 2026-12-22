@@ -182,10 +182,14 @@ building_hive_transcendental_retreat = {
 		balance_direct_spawner_assembly_workforce = 100
 	}
 
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = { is_hive_species = yes }
+		bonus_pop_growth = 2
+	}
+
 	inline_script = {
 		script = buildings/balance_spawner_output_per_source
 		SLOTS = 1
-		SPECIES_SLOTS = 1
 	}
 
 	resources = {

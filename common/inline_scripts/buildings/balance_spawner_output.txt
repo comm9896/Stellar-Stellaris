@@ -1,5 +1,18 @@
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		is_hive_species = yes
+		colony = {
+			check_modifier_value = {
+				modifier = balance_host_spawner_workforce
+				value > 0
+			}
+		}
+	}
+	bonus_pop_growth = 2
+	mult = colony.value:balance_spawner_slots
+}
+
 inline_script = {
 	script = buildings/balance_spawner_output_per_source
 	SLOTS = value:balance_spawner_slots
-	SPECIES_SLOTS = colony.value:balance_spawner_slots
 }
