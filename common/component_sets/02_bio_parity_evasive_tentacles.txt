@@ -1,0 +1,11 @@
+component_set = {
+	key = "EVASIVE_TENTACLES"
+	icon = "GFX_mutation_maneuvering_tentacles_1"
+	is_space_fauna_component_set = yes
+}
+
+component_set = {
+	key = "ENHANCED_EVASIVE_TENTACLES"
+	icon = "GFX_mutation_maneuvering_tentacles_2"
+	is_space_fauna_component_set = yes
+}

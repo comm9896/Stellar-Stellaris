@@ -1,0 +1,3 @@
+NShip = {
+	SHIP_MAX_EVASION					= 10.0		# Bio-Parity Refit: evasion cap raised from 90% to 1000%, effectively uncapped.
+}

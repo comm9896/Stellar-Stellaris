@@ -95,12 +95,18 @@ building_augmentation_bazaars_branch = {
 		}
 	}
 
+	triggered_planet_modifier = {
+		planet_augmentors_trade_produces_add = 1.5
+		mult = value:bt_share_augmentation_bazaars_branch
+	}
+
+	triggered_desc = {
+		trigger = { has_branch_office = yes }
+		text = bt_income_augmentation_bazaars_branch_tt
+	}
+
 	resources = {
 		category = planet_branch_office_buildings
-		produces = {
-			trade = 1.5
-			mult = value:bt_share_augmentation_bazaars_branch_augmentors
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals

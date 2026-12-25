@@ -1,0 +1,53 @@
+# Use the same workforce and civic multipliers as the corporate produces blocks.
+bt_office_tooltip_amount = {
+	base = 0
+	add = value:$SHARE$
+	mult = $BASE$
+}
+
+bt_income_military_contractors_trade = {
+	base = 0
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_military_contractors_soldiers|BASE|1|
+	modifier = {
+		OR = { has_active_building = building_order_keep has_active_building = building_order_castle }
+		add = value:bt_office_tooltip_amount|SHARE|bt_share_military_contractors_knights|BASE|1|
+	}
+}
+
+bt_income_industrial_subsidiary_trade = {
+	base = 0
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_industrial_subsidiary_artisans|BASE|1|
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_industrial_subsidiary_metallurgists|BASE|1|
+}
+
+bt_income_private_research_initiative_trade = {
+	base = 0
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_physicists|BASE|1|
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_biologists|BASE|1|
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_engineers|BASE|1|
+}
+
+bt_income_private_security_trade = {
+	base = 0
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_private_security_enforcers|BASE|2|
+	modifier = {
+		branch_office_owner = { is_illegal_criminal = yes }
+		add = value:bt_office_tooltip_amount|SHARE|bt_share_private_security_criminals|BASE|2|
+	}
+}
+
+bt_income_pirate_haven_trade = {
+	base = 0
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_pirate_haven_soldiers|BASE|1|
+	modifier = {
+		OR = { has_active_building = building_order_keep has_active_building = building_order_castle }
+		add = value:bt_office_tooltip_amount|SHARE|bt_share_pirate_haven_knights|BASE|1|
+	}
+}
+
+bt_income_illicit_research_labs_trade = {
+	base = 0
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_physicists|BASE|1|
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_biologists|BASE|1|
+	add = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_engineers|BASE|1|
+}

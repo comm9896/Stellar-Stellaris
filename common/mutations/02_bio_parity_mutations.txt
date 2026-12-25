@@ -1,0 +1,26 @@
+# Bio-Parity Refit: evasion counterpart to the vanilla Maneuvering Tentacles line.
+
+evasive_tentacles = {
+	type = aux
+	icon = "GFX_mutation_maneuvering_tentacles_1"
+	ship_components = {
+		small = "EVASIVE_TENTACLES_SMALL"
+		medium = "EVASIVE_TENTACLES_MEDIUM"
+		large = "EVASIVE_TENTACLES_LARGE"
+		extra_large = "EVASIVE_TENTACLES_EXTRA_LARGE"
+		titanic = "EVASIVE_TENTACLES_TITANIC"
+	}
+	upgrades_to = "enhanced_evasive_tentacles"
+}
+
+enhanced_evasive_tentacles = {
+	type = aux
+	icon = "GFX_mutation_maneuvering_tentacles_2"
+	ship_components = {
+		small = "ENHANCED_EVASIVE_TENTACLES_SMALL"
+		medium = "ENHANCED_EVASIVE_TENTACLES_MEDIUM"
+		large = "ENHANCED_EVASIVE_TENTACLES_LARGE"
+		extra_large = "ENHANCED_EVASIVE_TENTACLES_EXTRA_LARGE"
+		titanic = "ENHANCED_EVASIVE_TENTACLES_TITANIC"
+	}
+}

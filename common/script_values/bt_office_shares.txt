@@ -161,6 +161,7 @@ bt_share_commercial_forum = {
 bt_share_commercial_forum_traders = {
 	base = 0
 	add = colony.value:count_owned_job_workforce|JOB|trader|
+	add = colony.value:count_owned_job_workforce|JOB|shroud_trader|
 	mult = value:bt_share_commercial_forum
 }
 
@@ -335,6 +336,7 @@ bt_share_smuggling_rings = {
 bt_share_smuggling_rings_traders = {
 	base = 0
 	add = colony.value:count_owned_job_workforce|JOB|trader|
+	add = colony.value:count_owned_job_workforce|JOB|shroud_trader|
 	mult = value:bt_share_smuggling_rings
 }
 
@@ -434,6 +436,7 @@ bt_share_psionic_offices = {
 bt_share_psionic_offices_psi = {
 	base = 0
 	add = colony.value:count_owned_job_workforce|JOB|shroud_trader|
+	add = colony.value:count_owned_job_workforce|JOB|trader|
 	mult = value:bt_share_psionic_offices
 }
 
