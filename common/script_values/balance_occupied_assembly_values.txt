@@ -1,0 +1,19 @@
+balance_occupied_spawning_jobs = {
+	base = 0
+	add = value:balance_assigned_job_bulk|JOB|spawning_drone|SCOPE|this|
+	add = value:balance_assigned_job_bulk|JOB|overlord_spawning_drone|SCOPE|this|
+	add = value:balance_assigned_job_bulk|JOB|overlord_spawning_drone_lithoid|SCOPE|this|
+}
+
+balance_occupied_tenet_assembly = {
+	base = 0
+	add = value:balance_assigned_job_bulk|JOB|$JOB$|SCOPE|this|
+	multiply = modifier:$MODIFIER$
+}
+
+balance_occupied_telepaths = {
+	base = 0
+	add = value:balance_assigned_job_bulk|JOB|telepath|SCOPE|this|
+	add = value:balance_assigned_job_bulk|JOB|dystopian_telepath|SCOPE|this|
+	add = value:balance_assigned_job_bulk|JOB|telepath_drone|SCOPE|this|
+}

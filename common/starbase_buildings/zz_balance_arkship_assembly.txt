@@ -42,7 +42,7 @@ arkship_offspring_outlook = {
 				is_hive_empire = yes
 			}
 		}
-		balance_host_spawner_workforce = @building_static_jobs_low
+		job_spawning_drone_add = @building_static_jobs_low
 	}
 
 	triggered_planet_modifier = {
@@ -52,7 +52,6 @@ arkship_offspring_outlook = {
 			}
 		}
 		job_augmentor_drone_add = 200
-		balance_host_augmentor_drone_workforce = 200
 	}
 
 	ai_weight = {

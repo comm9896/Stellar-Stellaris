@@ -1,15 +1,6 @@
-triggered_planet_pop_group_modifier_for_species = {
-	potential = {
-		is_hive_species = yes
-	}
-	bonus_pop_growth = 2
-	mult = $SPECIES_SLOTS$
-}
 
-triggered_planet_modifier = {
-	fake_pop_growth_mod = 2
-	mult = $SLOTS$
-}
+
+
 
 triggered_planet_modifier = {
 	potential = {

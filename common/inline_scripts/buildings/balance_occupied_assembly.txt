@@ -1,0 +1,115 @@
+# Each assembly job is counted once by the colony capital. num_assigned_jobs is in hundredths of a job.
+triggered_planet_modifier = {
+	potential = { owner = { is_gestalt = no } }
+	planet_pop_assembly_add = 2
+	mult = value:balance_assigned_job_bulk|JOB|roboticist|SCOPE|this|
+}
+triggered_planet_modifier = {
+	potential = {
+		owner = { is_gestalt = no }
+		owner? = { has_tradition = tr_modularity_2 }
+	}
+	planet_pop_assembly_add = 1
+	mult = value:balance_assigned_job_bulk|JOB|roboticist|SCOPE|this|
+}
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		can_use_bonus_pop_growth = { COLONY = colony }
+		owner = { is_gestalt = no has_active_tradition = tr_cybernetics_metabolic_reprocessing }
+	}
+	bonus_pop_growth = 0.5
+	mult = colony.value:balance_assigned_job_bulk|JOB|roboticist|SCOPE|colony|
+}
+triggered_planet_modifier = {
+	potential = { owner = { is_gestalt = no has_active_tradition = tr_cybernetics_metabolic_reprocessing } }
+	fake_pop_growth_mod = 0.5
+	mult = value:balance_assigned_job_bulk|JOB|roboticist|SCOPE|this|
+}
+
+triggered_planet_modifier = {
+	planet_pop_assembly_add = 1.75
+	mult = value:balance_assigned_job_bulk|JOB|replicator|SCOPE|this|
+}
+triggered_planet_modifier = {
+	potential = { owner? = { has_tradition = tr_modularity_2 } }
+	planet_pop_assembly_add = 0.5
+	mult = value:balance_assigned_job_bulk|JOB|replicator|SCOPE|this|
+}
+triggered_planet_modifier = {
+	planet_pop_assembly_add = 1
+	mult = value:balance_assigned_job_bulk|JOB|overlord_replicator|SCOPE|this|
+}
+
+triggered_planet_pop_group_modifier_for_species = {
+	potential = { is_hive_species = yes }
+	bonus_pop_growth = 2
+	mult = colony.value:balance_occupied_spawning_jobs
+}
+triggered_planet_modifier = {
+	fake_pop_growth_mod = 2
+	mult = value:balance_occupied_spawning_jobs
+}
+
+triggered_planet_modifier = {
+	potential = { owner = { has_active_tradition = tr_cybernetics_metabolic_reprocessing } }
+	planet_pop_assembly_add = 0.5
+	mult = value:balance_assigned_job_bulk|JOB|augmentor|SCOPE|this|
+}
+triggered_planet_modifier = {
+	potential = { is_cyborg_empire = yes }
+	bonus_pop_growth_mult = 0.10
+	mult = value:balance_assigned_job_bulk|JOB|augmentor_drone|SCOPE|this|
+}
+triggered_planet_pop_group_modifier_for_species = {
+	potential = {
+		exists = owner
+		owner = { has_valid_civic = civic_machine_assimilator }
+		has_trait = trait_cybernetic
+		colony = { num_assigned_jobs = { job = augmentor_drone value > 0 } }
+	}
+	bonus_pop_growth = 3
+	mult = colony.value:balance_assigned_job_bulk|JOB|augmentor_drone|SCOPE|colony|
+}
+triggered_planet_modifier = {
+	potential = {
+		exists = owner
+		owner = { has_valid_civic = civic_machine_assimilator }
+		num_assigned_jobs = { job = augmentor_drone value > 0 }
+	}
+	fake_pop_growth_mod = 3
+	mult = value:balance_assigned_job_bulk|JOB|augmentor_drone|SCOPE|this|
+}
+
+triggered_planet_modifier = {
+	potential = { owner? = { is_individual_machine = yes has_active_tenet = tenet_sacred_union } }
+	planet_pop_assembly_mult = 1
+	mult = value:balance_occupied_tenet_assembly|JOB|bureaucrat|MODIFIER|tenet_sacred_union_modifier|
+}
+triggered_planet_modifier = {
+	potential = { owner? = { is_individual_machine = yes has_active_tenet = tenet_homogeneity } }
+	planet_pop_assembly_mult = 1
+	mult = value:balance_occupied_tenet_assembly|JOB|culture_worker|MODIFIER|tenet_homogeneity_modifier|
+}
+triggered_planet_modifier = {
+	potential = { owner = { is_machine_empire = yes has_active_tenet = tenet_sacred_union } }
+	planet_pop_assembly_mult = 1
+	mult = value:balance_occupied_tenet_assembly|JOB|coordinator|MODIFIER|tenet_sacred_union_modifier|
+}
+triggered_planet_modifier = {
+	potential = { owner = { is_machine_empire = yes has_active_tenet = tenet_homogeneity } }
+	planet_pop_assembly_mult = 1
+	mult = value:balance_occupied_tenet_assembly|JOB|culture_worker_gestalt|MODIFIER|tenet_homogeneity_modifier|
+}
+triggered_planet_modifier = {
+	bonus_pop_growth_mult = 0.05
+	mult = value:balance_assigned_job_bulk|JOB|overlord_healthcare|SCOPE|this|
+}
+
+triggered_planet_modifier = {
+	potential = {
+		has_shroud_dlc = yes
+		owner? = { has_covenant_with_the_composer_of_strands = yes is_robot_empire = yes }
+	}
+	planet_pop_assembly_mult = @telepath_composer_growth
+	mult = value:balance_occupied_telepaths
+}

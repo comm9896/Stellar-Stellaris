@@ -1,0 +1,531 @@
+@cost40 = 160
+@cost52 = 208
+@cost34 = 136
+@cost68 = 272
+@cost44 = 176
+@cost88 = 352
+@cost114 = 456
+
+weapon_component_template = {
+	key = "UV_EYE_BEAM_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_eye_beam_3"
+	icon_frame = 1
+	prerequisites = { "tech_lasers_3" }
+	component_set = "UV_EYE_BEAM"
+	projectile_gfx = "uv_laser_l"
+	tags = {
+		weapon_type_energy
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost68
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_PLASMA_THROWER_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_bio_plasma_1"
+	icon_frame = 1
+	prerequisites = { "tech_plasma_1" }
+	component_set = "BIO_PLASMA_THROWER"
+	projectile_gfx = "bio_plasma_thrower_l"
+	tags = {
+		weapon_type_energy
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost68
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_PLASMA_ACCELERATOR_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_bio_plasma_2"
+	icon_frame = 1
+	prerequisites = { "tech_plasma_2" }
+	component_set = "BIO_PLASMA_ACCELERATOR"
+	projectile_gfx = "bio_plasma_accelerator_l"
+	tags = {
+		weapon_type_energy
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost68
+		}
+		cost = {
+			exotic_gases = 1
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_PLASMA_CANNON_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_bio_plasma_3"
+	icon_frame = 1
+	prerequisites = { "tech_plasma_3" }
+	component_set = "BIO_PLASMA_CANNON"
+	projectile_gfx = "bio_plasma_cannon_l"
+	tags = {
+		weapon_type_energy
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_armor
+		gunship
+		gunship_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost88
+		}
+		cost = {
+			exotic_gases = 1.3
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "LIGHTNING_EMITTER_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_lightning_emitter_1"
+	icon_frame = 1
+	prerequisites = { "tech_arc_emitter_1" }
+	component_set = "LIGHTNING_EMITTER"
+	projectile_gfx = "arc_emitter"
+	tags = {
+		weapon_type_energy
+		weapon_role_artillery
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	min_range = 10
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost88
+		}
+		cost = {
+			rare_crystals = 1.3
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "FOCUSED_LIGHTNING_EMITTER_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_lightning_emitter_2"
+	icon_frame = 1
+	prerequisites = { "tech_arc_emitter_2" }
+	component_set = "FOCUSED_LIGHTNING_EMITTER"
+	projectile_gfx = "focused_arc_emitter"
+	tags = {
+		weapon_type_energy
+		weapon_role_artillery
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	firing_arc = 25.0
+	min_range = 10
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost114
+		}
+		cost = {
+			rare_crystals = 1.69
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = rare_crystals }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SHARD_ACCELERATOR_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_1"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_1" }
+	component_set = "SHARD_ACCELERATOR"
+	projectile_gfx = "shard_accelerator_l"
+	tags = {
+		weapon_type_kinetic
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost40
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "BIO_COIL_SHARD_ACCELERATOR_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_2"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_2" }
+	component_set = "BIO_COIL_SHARD_ACCELERATOR"
+	projectile_gfx = "bio_coil_l"
+	tags = {
+		weapon_type_kinetic
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost52
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SHARD_RAIL_ACCELERATOR_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_3"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_3" }
+	component_set = "SHARD_RAIL_ACCELERATOR"
+	projectile_gfx = "shard_rail_l"
+	tags = {
+		weapon_type_kinetic
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost68
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ADVANCED_SHARD_RAIL_ACCELERATOR_LARGE"
+	size = large
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_4"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_4" }
+	component_set = "ADVANCED_SHARD_RAIL_ACCELERATOR"
+	projectile_gfx = "advanced_shard_rail_l"
+	tags = {
+		weapon_type_kinetic
+		l_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost34
+		}
+		cost = {
+			volatile_motes = 0.5
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "ADVANCED_SHARD_RAIL_ACCELERATOR_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_4"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_4" }
+	component_set = "ADVANCED_SHARD_RAIL_ACCELERATOR"
+	projectile_gfx = "advanced_shard_rail_l"
+	tags = {
+		weapon_type_kinetic
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost68
+		}
+		cost = {
+			volatile_motes = 1
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "SHARD_GAUSS_ACCELERATOR_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_shard_accelerator_3"
+	icon_frame = 1
+	prerequisites = { "tech_mass_drivers_5" }
+	component_set = "SHARD_GAUSS_ACCELERATOR"
+	projectile_gfx = "shard_gauss_l"
+	tags = {
+		weapon_type_kinetic
+		x_slot
+	}
+	ai_tags = {
+		weapon_role_anti_shield
+		gunship
+		gunship_stealth
+		artillery
+		artillery_stealth
+	}
+
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost88
+		}
+		cost = {
+			volatile_motes = 1.3
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "CHITIN_BATTERY_LARGE"
+	size = large
+	type = instant
+	icon = "GFX_mutation_chitin_1"
+	icon_frame = 1
+	prerequisites = { "tech_kinetic_artillery_1" }
+	component_set = "CHITIN_BATTERY"
+	projectile_gfx = "chitin_battery"
+	tags = {
+		weapon_type_kinetic
+		l_slot
+		weapon_role_artillery
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost44
+		}
+		cost = {
+			volatile_motes = 0.65
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}
+
+weapon_component_template = {
+	key = "CHITIN_BATTERY_EXTRA_LARGE"
+	size = extra_large
+	type = instant
+	icon = "GFX_mutation_chitin_1"
+	icon_frame = 1
+	prerequisites = { "tech_kinetic_artillery_1" }
+	component_set = "CHITIN_BATTERY"
+	projectile_gfx = "chitin_battery"
+	tags = {
+		weapon_type_kinetic
+		x_slot
+		weapon_role_artillery
+	}
+	ai_tags = {
+		weapon_role_artillery
+		artillery
+		artillery_stealth
+	}
+
+	min_range = 45
+	resources = {
+		category = ship_components
+		inline_script = {
+			script = "grand_archive/mutations/component_dynamic_cost"
+			COST = @cost88
+		}
+		cost = {
+			volatile_motes = 1.3
+			mult = @fauna_cost_scaling
+		}
+	}
+
+	ai_weight = {
+		weight = 1
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = volatile_motes }
+		}
+	}
+}

@@ -1,0 +1,542 @@
+# Monthly upkeep = base gland + full T3 equipment of the most expensive next-stage layout.
+# S/P, M/G, L/H, XL=4L; bio armor III and genetic auxiliary III. Ship upkeep multiplier is separate.
+@balance_mauler_stage_1_growth_1_upkeep = 1.617
+@balance_mauler_stage_1_growth_1_upkeep_alloys = 0.272
+@balance_mauler_stage_1_growth_2_upkeep = 1.742
+@balance_mauler_stage_1_growth_2_upkeep_alloys = 0.272
+@balance_mauler_stage_2_growth_1_upkeep = 2.409
+@balance_mauler_stage_2_growth_1_upkeep_alloys = 0.408
+@balance_stinger_stage_1_growth_1_upkeep = 17.854
+@balance_stinger_stage_1_growth_1_upkeep_alloys = 3.330
+@balance_stinger_stage_1_growth_2_upkeep = 18.854
+@balance_stinger_stage_1_growth_2_upkeep_alloys = 3.330
+@balance_stinger_stage_2_growth_1_upkeep = 23.356
+@balance_stinger_stage_2_growth_1_upkeep_alloys = 4.410
+@balance_weaver_stage_1_growth_1_upkeep = 3.434
+@balance_weaver_stage_1_growth_1_upkeep_alloys = 0.587
+@balance_weaver_stage_1_growth_2_upkeep = 3.684
+@balance_weaver_stage_1_growth_2_upkeep_alloys = 0.587
+@balance_weaver_stage_2_growth_1_upkeep = 4.436
+@balance_weaver_stage_2_growth_1_upkeep_alloys = 0.766
+@balance_harbinger_stage_1_growth_1_upkeep = 7.044
+@balance_harbinger_stage_1_growth_1_upkeep_alloys = 1.260
+@balance_harbinger_stage_1_growth_2_upkeep = 7.544
+@balance_harbinger_stage_1_growth_2_upkeep_alloys = 1.260
+@balance_harbinger_stage_2_growth_1_upkeep = 8.946
+@balance_harbinger_stage_2_growth_1_upkeep_alloys = 1.620
+
+utility_component_template = {
+	key = "MAULER_STAGE_1_GROWTH_1"
+	size = small
+	icon = "GFX_ship_part_growth_component_1"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @mauler_stage_1_bioship_growth_t1_food_cost
+		}
+		upkeep = {
+			food = @balance_mauler_stage_1_growth_1_upkeep
+			alloys = @balance_mauler_stage_1_growth_1_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @mauler_stage_1_bioship_growth_t1_progress
+	}
+
+	potential = {
+		is_ship_size = mauler_stage_1
+	}
+	prerequisites = { tech_mauler_growth_1 }
+	component_set = "bio_ship_unique_components"
+	upgrades_to = "MAULER_STAGE_1_GROWTH_2"
+	upgrade_path = growth
+	ai_tags = {
+		brawler
+		brawler_stealth
+		screen
+		screen_stealth
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "MAULER_STAGE_1_GROWTH_2"
+	size = small
+	icon = "GFX_ship_part_growth_component_2"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @mauler_stage_1_bioship_growth_t2_food_cost
+			exotic_gases = @genetic_component_2_rare_cost
+		}
+		upkeep = {
+			food = @balance_mauler_stage_1_growth_2_upkeep
+			alloys = @balance_mauler_stage_1_growth_2_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @mauler_stage_1_bioship_growth_t2_progress
+	}
+
+	potential = {
+		is_ship_size = mauler_stage_1
+	}
+	prerequisites = { tech_mauler_growth_2 }
+	component_set = "bio_ship_unique_components"
+	upgrade_path = growth
+	ai_tags = {
+		brawler
+		brawler_stealth
+		screen
+		screen_stealth
+	}
+
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "MAULER_STAGE_2_GROWTH_1"
+	size = small
+	icon = "GFX_ship_part_growth_component_1"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @mauler_stage_2_bioship_growth_t1_food_cost
+		}
+		upkeep = {
+			food = @balance_mauler_stage_2_growth_1_upkeep
+			alloys = @balance_mauler_stage_2_growth_1_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @mauler_stage_2_bioship_growth_t1_progress
+	}
+
+	potential = {
+		is_ship_size = mauler_stage_2
+	}
+	prerequisites = { tech_mauler_growth_2 }
+	component_set = "bio_ship_unique_components"
+	upgrade_path = growth
+	ai_tags = {
+		brawler
+		brawler_stealth
+		screen
+		screen_stealth
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "STINGER_STAGE_1_GROWTH_1"
+	size = small
+	icon = "GFX_ship_part_growth_component_1"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @stinger_stage_1_bioship_growth_t1_food_cost
+		}
+		upkeep = {
+			food = @balance_stinger_stage_1_growth_1_upkeep
+			alloys = @balance_stinger_stage_1_growth_1_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @stinger_stage_1_bioship_growth_t1_progress
+	}
+
+	potential = {
+		is_ship_size = stinger_stage_1
+	}
+	prerequisites = { tech_stinger_growth_1 }
+	component_set = "bio_ship_unique_components"
+	upgrades_to = "STINGER_STAGE_1_GROWTH_2"
+	upgrade_path = growth
+	ai_tags = {
+		artillery
+		artillery_stealth
+		gunship
+		gunship_stealth
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "STINGER_STAGE_1_GROWTH_2"
+	size = small
+	icon = "GFX_ship_part_growth_component_2"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @stinger_stage_1_bioship_growth_t2_food_cost
+			exotic_gases = @genetic_component_2_rare_cost
+		}
+		upkeep = {
+			food = @balance_stinger_stage_1_growth_2_upkeep
+			alloys = @balance_stinger_stage_1_growth_2_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @stinger_stage_1_bioship_growth_t2_progress
+	}
+
+	potential = {
+		is_ship_size = stinger_stage_1
+	}
+	prerequisites = { tech_stinger_growth_2 }
+	component_set = "bio_ship_unique_components"
+	upgrade_path = growth
+	ai_tags = {
+		artillery
+		artillery_stealth
+		gunship
+		gunship_stealth
+	}
+
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "STINGER_STAGE_2_GROWTH_1"
+	size = small
+	icon = "GFX_ship_part_growth_component_1"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @stinger_stage_2_bioship_growth_t1_food_cost
+		}
+		upkeep = {
+			food = @balance_stinger_stage_2_growth_1_upkeep
+			alloys = @balance_stinger_stage_2_growth_1_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @stinger_stage_2_bioship_growth_t1_progress
+	}
+
+	potential = {
+		is_ship_size = stinger_stage_2
+	}
+	prerequisites = { tech_stinger_growth_2 }
+	component_set = "bio_ship_unique_components"
+	upgrade_path = growth
+	ai_tags = {
+		artillery
+		artillery_stealth
+		gunship
+		gunship_stealth
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "WEAVER_STAGE_1_GROWTH_1"
+	size = small
+	icon = "GFX_ship_part_growth_component_1"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @weaver_stage_1_bioship_growth_t1_food_cost
+		}
+		upkeep = {
+			food = @balance_weaver_stage_1_growth_1_upkeep
+			alloys = @balance_weaver_stage_1_growth_1_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @weaver_stage_1_bioship_growth_t1_progress
+	}
+
+	potential = {
+		is_ship_size = weaver_stage_1
+	}
+	prerequisites = { tech_weaver_growth_1 }
+	component_set = "bio_ship_unique_components"
+	upgrades_to = "WEAVER_STAGE_1_GROWTH_2"
+	upgrade_path = growth
+	ai_tags = {
+		buffer_role
+		buffer_role_stealth
+		debuffer_role
+		debuffer_role_stealth
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "WEAVER_STAGE_1_GROWTH_2"
+	size = small
+	icon = "GFX_ship_part_growth_component_2"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @weaver_stage_1_bioship_growth_t2_food_cost
+			exotic_gases = @genetic_component_2_rare_cost
+		}
+		upkeep = {
+			food = @balance_weaver_stage_1_growth_2_upkeep
+			alloys = @balance_weaver_stage_1_growth_2_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @weaver_stage_1_bioship_growth_t2_progress
+	}
+
+	potential = {
+		is_ship_size = weaver_stage_1
+	}
+	prerequisites = { tech_weaver_growth_2 }
+	component_set = "bio_ship_unique_components"
+	upgrade_path = growth
+	ai_tags = {
+		buffer_role
+		buffer_role_stealth
+		debuffer_role
+		debuffer_role_stealth
+	}
+
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "WEAVER_STAGE_2_GROWTH_1"
+	size = small
+	icon = "GFX_ship_part_growth_component_1"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @weaver_stage_2_bioship_growth_t1_food_cost
+		}
+		upkeep = {
+			food = @balance_weaver_stage_2_growth_1_upkeep
+			alloys = @balance_weaver_stage_2_growth_1_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @weaver_stage_2_bioship_growth_t1_progress
+	}
+
+	potential = {
+		is_ship_size = weaver_stage_2
+	}
+	prerequisites = { tech_weaver_growth_2 }
+	component_set = "bio_ship_unique_components"
+	upgrade_path = growth
+	ai_tags = {
+		buffer_role
+		buffer_role_stealth
+		debuffer_role
+		debuffer_role_stealth
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "HARBINGER_STAGE_1_GROWTH_1"
+	size = small
+	icon = "GFX_ship_part_growth_component_1"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @harbinger_stage_1_bioship_growth_t1_food_cost
+		}
+		upkeep = {
+			food = @balance_harbinger_stage_1_growth_1_upkeep
+			alloys = @balance_harbinger_stage_1_growth_1_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @harbinger_stage_1_bioship_growth_t1_progress
+	}
+
+	potential = {
+		is_ship_size = harbinger_stage_1
+	}
+	prerequisites = { tech_harbinger_growth_1 }
+	component_set = "bio_ship_unique_components"
+	upgrades_to = "HARBINGER_STAGE_1_GROWTH_2"
+	upgrade_path = growth
+	ai_tags = {
+		carrier
+		carrier_stealth
+		artillery
+		artillery_stealth
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "HARBINGER_STAGE_1_GROWTH_2"
+	size = small
+	icon = "GFX_ship_part_growth_component_2"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @harbinger_stage_1_bioship_growth_t2_food_cost
+			exotic_gases = @genetic_component_2_rare_cost
+		}
+		upkeep = {
+			food = @balance_harbinger_stage_1_growth_2_upkeep
+			alloys = @balance_harbinger_stage_1_growth_2_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @harbinger_stage_1_bioship_growth_t2_progress
+	}
+
+	potential = {
+		is_ship_size = harbinger_stage_1
+	}
+	prerequisites = { tech_harbinger_growth_2 }
+	component_set = "bio_ship_unique_components"
+	upgrade_path = growth
+	ai_tags = {
+		carrier
+		carrier_stealth
+		artillery
+		artillery_stealth
+	}
+
+	ai_weight = {
+		weight = 10
+		modifier = {
+			factor = 0
+			no_resource_for_component = { RESOURCE = exotic_gases }
+		}
+	}
+}
+
+utility_component_template = {
+	key = "HARBINGER_STAGE_2_GROWTH_1"
+	size = small
+	icon = "GFX_ship_part_growth_component_1"
+	icon_frame = 1
+	power = 0
+
+	resources = {
+		category = ship_components
+		cost = {
+			food = @harbinger_stage_2_bioship_growth_t1_food_cost
+		}
+		upkeep = {
+			food = @balance_harbinger_stage_2_growth_1_upkeep
+			alloys = @balance_harbinger_stage_2_growth_1_upkeep_alloys
+		}
+	}
+
+	ship_modifier = {
+		ships_upkeep_mult = 0.5
+		bioship_growth_progress_add = @harbinger_stage_2_bioship_growth_t1_progress
+	}
+
+	potential = {
+		is_ship_size = harbinger_stage_2
+	}
+	prerequisites = { tech_harbinger_growth_2 }
+	component_set = "bio_ship_unique_components"
+	upgrade_path = growth
+	ai_tags = {
+		carrier
+		carrier_stealth
+		artillery
+		artillery_stealth
+	}
+
+	ai_weight = {
+		weight = 5
+	}
+}

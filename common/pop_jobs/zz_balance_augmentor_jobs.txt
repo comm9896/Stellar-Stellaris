@@ -1,4 +1,4 @@
-# Assembly and growth are applied by the capital from the original job capacities.
+# Assembly is applied by the capital from occupied jobs.
 
 augmentor = { # Normal empire
 	category = specialist
@@ -72,6 +72,11 @@ augmentor = { # Normal empire
 		}
 		planet_amenities_add = 500
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	triggered_planet_modifier = {
+		potential = { is_cyborg_empire = yes }
+		logistic_growth_mult = 0.1
 	}
 
 	inline_script = "jobs/research_tag_modifiers"
@@ -161,6 +166,11 @@ augmentor_drone = { # Gestalt empire
 		}
 		planet_amenities_no_happiness_add = 500
 		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	triggered_planet_modifier = {
+		potential = { is_cyborg_empire = yes }
+		logistic_growth_mult = 0.10
 	}
 
 	inline_script = "jobs/research_tag_modifiers"

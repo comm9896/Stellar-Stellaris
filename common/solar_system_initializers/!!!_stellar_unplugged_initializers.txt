@@ -1,0 +1,134 @@
+origin_unplugged_starting_system_init = {
+	class = "rl_starting_stars"
+
+	usage = origin
+
+	flags = { empire_home_system }
+
+	init_effect = {
+		every_neighbor_system = {
+			set_star_flag = empire_cluster
+			every_neighbor_system = {
+				set_star_flag = empire_cluster
+			}
+		}
+		generate_home_system_resources = yes
+	}
+
+	planet = {
+		class = star
+		orbit_distance = 0
+		orbit_angle = 1
+		has_ring = no
+	}
+
+	change_orbit = 30
+
+	planet = {
+		count = 4
+		class = random_non_colonizable
+		orbit_distance = { min = 10 max = 13 }
+		orbit_angle = { min = 90 max = 270 }
+		size = { min = 3 max = 10}
+	}
+
+	planet = {
+		class = pc_nuked
+		orbit_distance = 15
+		orbit_angle = { min = 90 max = 270 }
+		size = 12
+		flags = {
+			unplugged_pre_ftl_carrier_flag
+		}
+		init_effect = {
+			set_carrier_flag = unplugged_pre_ftl_carrier_flag
+			set_planet_flag = nuked_planet_anomalies_disabled
+			add_planet_devastation = 100
+			add_deposit = d_ruined_district
+			add_deposit = d_ruined_district
+			create_ambient_object = {
+				type = abandoned_observation_outpost_generic
+			}
+			create_ambient_object = {
+				type = abandoned_ship_2_object
+				entity_offset = { min = 1 max = 10 }
+				entity_offset_height = -20
+			}
+			add_blocker = { type = d_city_ruins }
+			add_blocker = { type = d_bomb_crater }
+		}
+	}
+
+	planet = {
+		class = ideal_planet_class
+		orbit_distance = 20
+		orbit_angle = { min = 20 max = 50 }
+		size = 20
+		has_ring = no
+		deposit_blockers = none
+		modifiers = none
+		home_planet = yes
+		has_ring = no
+
+		init_effect = {
+			prevent_anomaly = yes
+			generate_empire_home_planet = yes
+			add_modifier = {
+				modifier = unplugged_battlefield
+				days = 3600
+			}
+			set_carrier_flag = unplugged_homeworld
+		}
+
+
+		moon = {
+			class = pc_barren
+			orbit_distance = 10
+			size = 6
+		}
+
+		init_effect = {
+			prevent_anomaly = yes
+			generate_empire_home_planet = yes
+		}
+	}
+
+	planet = {
+		class = pc_gas_giant
+		orbit_distance = 30
+		orbit_angle = { min = 90 max = 270 }
+		size = 24
+		has_ring = yes
+		moon = {
+			class = pc_barren_cold
+			orbit_distance = 15
+			orbit_angle = { min = 90 max = 270 }
+			size = 7
+		}
+		moon = {
+			class = pc_asteroid
+			orbit_distance = 4
+			orbit_angle = { min = 90 max = 270 }
+			size = 2
+		}
+	}
+
+	neighbor_system = {
+		trigger = { num_guaranteed_colonies >= 2 }
+		distance = { min = 10 max = 100 }
+		hyperlane_jumps = { min = 1 max = 1 }
+		initializer = "neighbor_t2_second_colony"
+	}
+	neighbor_system = {
+		trigger = { num_guaranteed_colonies >= 1 }
+		distance = { min = 10 max = 100 }
+		hyperlane_jumps = { min = 1 max = 1 }
+		initializer = "neighbor_t1_first_colony"
+	}
+	neighbor_system = {
+		hyperlane_jumps = { min = 2 max = 3 }
+		distance = { min = 10 max = 100 }
+		initializer = "neighbor_t1"
+	}
+	mandatory_neighbors = yes
+}

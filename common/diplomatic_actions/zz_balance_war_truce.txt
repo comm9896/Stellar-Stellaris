@@ -22,14 +22,32 @@ action_offer_trade_deal = {
 					NOT = {
 						any_war = {
 							NOT = { is_war_participant = { who = from } }
-							any_war_participant = { has_truce = from }
+							OR = {
+								AND = {
+									is_war_participant = { who = root side = attackers }
+									any_defender = { has_truce = from }
+								}
+								AND = {
+									is_war_participant = { who = root side = defenders }
+									any_attacker = { has_truce = from }
+								}
+							}
 						}
 					}
 					from = {
 						NOT = {
 							any_war = {
 								NOT = { is_war_participant = { who = root } }
-								any_war_participant = { has_truce = root }
+								OR = {
+									AND = {
+										is_war_participant = { who = from side = attackers }
+										any_defender = { has_truce = root }
+									}
+									AND = {
+										is_war_participant = { who = from side = defenders }
+										any_attacker = { has_truce = root }
+									}
+								}
 							}
 						}
 					}
