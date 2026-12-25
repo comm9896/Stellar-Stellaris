@@ -42,6 +42,7 @@ triggered_district_planet_modifier = {
 		owner = { is_hive_empire = yes }
 	}
 	balance_host_spawner_workforce = $AMOUNT$
+	job_spawning_drone_add = $AMOUNT$
 }
 
 max_buildings = 1

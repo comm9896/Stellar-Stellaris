@@ -1,7 +1,6 @@
-triggered_planet_modifier = {
-	fake_pop_growth_mod = 2
-	mult = $SLOTS$
-}
+
+
+
 
 triggered_planet_modifier = {
 	potential = {

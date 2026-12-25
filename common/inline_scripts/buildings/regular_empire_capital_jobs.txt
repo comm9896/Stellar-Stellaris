@@ -13,6 +13,7 @@ triggered_planet_modifier = {
 			has_active_tradition = tr_synthetics_prefabricated_components
 		}
 	}
+	job_roboticist_add = 100
 	balance_host_robot_assembly_workforce = 100
 }
 
@@ -26,6 +27,7 @@ triggered_planet_modifier = {
 			is_individual_machine = yes
 		}
 	}
+	job_roboticist_add = 200
 	balance_host_robot_assembly_workforce = 200
 }
 

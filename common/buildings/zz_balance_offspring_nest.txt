@@ -40,48 +40,10 @@ building_offspring_nest = {
 	#	has_carrier_flag = offspring_defeated
 	#}
 
-	triggered_planet_pop_group_modifier_for_species = {
-		potential = {
-			is_hive_species = yes
-		}
-		bonus_pop_growth = 2
+	inline_script = {
+		script = jobs/spawning_drone_add
+		AMOUNT = @building_static_jobs_low
 	}
-
-	triggered_planet_modifier = {
-		fake_pop_growth_mod = 2
-		balance_direct_spawner_assembly_workforce = 100
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			owner? = { has_origin = origin_necrophage }
-			growing_species? = {
-				NOT = { has_trait = trait_hive_mind }
-			}
-		}
-		modifier = {
-			logistic_growth_mult = 0.1
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			spawning_drone_is_offspring_drone_trigger = yes
-		}
-		modifier = {
-			planet_jobs_simple_drone_produces_mult = 0.1
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			always = yes
-		}
-		planet_amenities_no_happiness_add = 500
-		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
-	}
-
-	inline_script = "output/genomic_triggered_modifiers"
 
 	convert_to = {
 		building_spawning_pool
@@ -94,20 +56,11 @@ building_offspring_nest = {
 		}
 		modifier = {
 			job_augmentor_drone_add = 200
-			balance_host_augmentor_drone_workforce = 200
 		}
 	}
 
 	resources = {
 		category = planet_buildings
-		inline_script = {
-			script = buildings/balance_assembly_extra_production
-			SLOTS = 1
-		}
-		inline_script = {
-			script = buildings/balance_assembly_extra_upkeep
-			SLOTS = 1
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -117,67 +70,6 @@ building_offspring_nest = {
 		}
 		upkeep = {
 			energy = 2
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|food|SLOTS|1|
-			trigger = {
-				owner? = { is_lithoid_or_infernal_empire = no }
-			}
-			food = 5
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|minerals|SLOTS|1|
-			trigger = {
-				owner? = { is_lithoid_empire = yes }
-			}
-			minerals = 5
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|1|
-			trigger = {
-				owner? = { is_infernal_empire = yes }
-			}
-			alloys = 2
-		}
-		# Job Swap - Genomic Drone
-		produces = {
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-			}
-			society_research = 1.75
-			mult = value:balance_assembler_production_mult|RESOURCE|society_research|
-		}
-		produces = {
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-				owner? = { has_completed_genetic_situation = yes }
-			}
-			society_research = 1.75
-			mult = value:balance_assembler_production_mult|RESOURCE|society_research|
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|food|SLOTS|1|
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-				owner? = { is_lithoid_or_infernal_empire = no }
-			}
-			food = 5
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|minerals|SLOTS|1|
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-				owner? = { is_lithoid_empire = yes }
-			}
-			minerals = 5
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|1|
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-				owner? = { is_infernal_empire = yes }
-			}
-			alloys = 2
 		}
 	}
 
@@ -189,9 +81,9 @@ building_offspring_nest = {
 building_spawning_pool = {
 	base_buildtime = @b1_time
 	planet_limit = 1
-	additional_ai_weight = 100
 
 	category = pop_assembly
+	additional_ai_weight = @pop_assembly_ai_weight
 
 	building_sets = {
 		government
@@ -217,48 +109,10 @@ building_spawning_pool = {
 		}
 	}
 
-	triggered_planet_pop_group_modifier_for_species = {
-		potential = {
-			is_hive_species = yes
-		}
-		bonus_pop_growth = 2
+	inline_script = {
+		script = jobs/spawning_drone_add
+		AMOUNT = @building_static_jobs_low
 	}
-
-	triggered_planet_modifier = {
-		fake_pop_growth_mod = 2
-		balance_direct_spawner_assembly_workforce = 100
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			owner? = { has_origin = origin_necrophage }
-			growing_species? = {
-				NOT = { has_trait = trait_hive_mind }
-			}
-		}
-		modifier = {
-			logistic_growth_mult = 0.1
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			spawning_drone_is_offspring_drone_trigger = yes
-		}
-		modifier = {
-			planet_jobs_simple_drone_produces_mult = 0.1
-		}
-	}
-
-	triggered_planet_modifier = {
-		potential = {
-			always = yes
-		}
-		planet_amenities_no_happiness_add = 500
-		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
-	}
-
-	inline_script = "output/genomic_triggered_modifiers"
 
 	triggered_planet_modifier = {
 		potential = {
@@ -297,20 +151,11 @@ building_spawning_pool = {
 		}
 		modifier = {
 			job_augmentor_drone_add = 200
-			balance_host_augmentor_drone_workforce = 200
 		}
 	}
 
 	resources = {
 		category = planet_buildings
-		inline_script = {
-			script = buildings/balance_assembly_extra_production
-			SLOTS = 1
-		}
-		inline_script = {
-			script = buildings/balance_assembly_extra_upkeep
-			SLOTS = 1
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -320,67 +165,6 @@ building_spawning_pool = {
 		}
 		upkeep = {
 			energy = 2
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|food|SLOTS|1|
-			trigger = {
-				owner? = { is_lithoid_or_infernal_empire = no }
-			}
-			food = 5
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|minerals|SLOTS|1|
-			trigger = {
-				owner? = { is_lithoid_empire = yes }
-			}
-			minerals = 5
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|1|
-			trigger = {
-				owner? = { is_infernal_empire = yes }
-			}
-			alloys = 2
-		}
-		# Job Swap - Genomic Drone
-		produces = {
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-			}
-			society_research = 1.75
-			mult = value:balance_assembler_production_mult|RESOURCE|society_research|
-		}
-		produces = {
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-				owner? = { has_completed_genetic_situation = yes }
-			}
-			society_research = 1.75
-			mult = value:balance_assembler_production_mult|RESOURCE|society_research|
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|food|SLOTS|1|
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-				owner? = { is_lithoid_or_infernal_empire = no }
-			}
-			food = 5
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|minerals|SLOTS|1|
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-				owner? = { is_lithoid_empire = yes }
-			}
-			minerals = 5
-		}
-		upkeep = {
-			mult = value:balance_structure_assembly_upkeep|RESOURCE|alloys|SLOTS|1|
-			trigger = {
-				healthcare_is_genomic_researcher_trigger = yes
-				owner? = { is_infernal_empire = yes }
-			}
-			alloys = 2
 		}
 	}
 

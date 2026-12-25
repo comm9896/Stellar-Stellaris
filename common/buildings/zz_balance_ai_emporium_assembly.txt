@@ -45,6 +45,8 @@ building_ai_emporium = {
 		}
 		job_roboticist_branch_office_value_mult = 0.10
 		balance_host_robot_assembly_workforce = 100
+	
+		job_roboticist_add = 100
 	}
 
 	custom_tooltip = branch_office_building_trade_bonus

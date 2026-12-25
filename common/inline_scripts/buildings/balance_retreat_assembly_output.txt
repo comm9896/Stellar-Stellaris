@@ -1,31 +1,13 @@
-triggered_planet_modifier = {
-	planet_pop_assembly_add = 1
-	mult = value:balance_retreat_assembly_slots|KIND|replicator|
-}
+
 
 triggered_planet_modifier = {
 	planet_amenities_no_happiness_add = 500
 	mult = value:balance_retreat_assembly_amenities
 }
 
-triggered_planet_pop_group_modifier_for_species = {
-	potential = {
-		is_hive_species = yes
-		colony = {
-			check_modifier_value = {
-				modifier = balance_host_retreat_spawner_workforce
-				value > 0
-			}
-		}
-	}
-	bonus_pop_growth = 2
-	mult = colony.value:balance_retreat_assembly_slots|KIND|spawner|
-}
 
-triggered_planet_modifier = {
-	fake_pop_growth_mod = 2
-	mult = value:balance_retreat_assembly_slots|KIND|spawner|
-}
+
+
 
 triggered_planet_modifier = {
 	potential = {

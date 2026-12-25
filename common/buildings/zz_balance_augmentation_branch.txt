@@ -103,22 +103,9 @@ building_augmentation_bazaars_branch = {
 	triggered_desc = {
 		trigger = {
 			has_branch_office = yes
-			check_variable_arithmetic = { which = value:bt_share_augmentation_bazaars_branch value = 0.10 }
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_augmentation_bazaars_branch_augmentors|BASE|15| value > 0 }
 		}
-		text = bt_income_augmentation_bazaars_branch_10_tt
-	}
-
-	triggered_desc = {
-		trigger = {
-			has_branch_office = yes
-			check_variable_arithmetic = { which = value:bt_share_augmentation_bazaars_branch value = 0.15 }
-		}
-		text = bt_income_augmentation_bazaars_branch_15_tt
-	}
-
-	triggered_desc = {
-		trigger = { has_branch_office = yes }
-		text = bt_income_augmentation_bazaars_branch_total_tt
+		text = bt_income_augmentation_bazaars_branch_tt
 	}
 
 	resources = {

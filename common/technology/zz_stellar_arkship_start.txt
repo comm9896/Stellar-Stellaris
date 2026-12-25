@@ -1,0 +1,31 @@
+# Stellar: arkship construction is available from the start.
+tech_arkship_construction = {
+	area = engineering
+	category = { voidcraft }
+	tier = 0
+	cost = @tier3cost1
+	weight = @tier3weight1
+	start_tech = yes
+
+	potential = {
+		is_nomadic = yes
+	}
+
+	prereqfor_desc = {
+		ship = {
+			title = "TECH_UNLOCK_ARKSHIP_1_CONSTRUCTION_TITLE"
+			desc = "TECH_UNLOCK_ARKSHIP_1_CONSTRUCTION_DESC"
+		}
+	}
+
+	weight_modifier = {
+		factor = 1000
+	}
+
+	ai_weight = {
+		modifier = {
+			factor = 100
+			is_nomadic = yes
+		}
+	}
+}

@@ -1,0 +1,968 @@
+# Assembly from occupied jobs on capitals without on_all_capital_buildings.
+
+building_crude_huts = {
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	can_be_ruined = no
+	position_priority = 0
+	capital_tier = 0
+
+	category = amenity
+
+	building_sets = {
+		pre_ftl
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			is_primitive = yes
+			is_hive_empire = no
+			has_country_flag = stone_age
+		}
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = {
+			OR = {
+				is_primitive = no
+				is_hive_empire = yes
+			}
+		}
+	}
+
+	planet_modifier = {
+		planet_amenities_add = 500
+		planet_housing_add = 400
+		planet_crime_add = -10
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_stone_palace = {
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	can_be_ruined = no
+	position_priority = 0
+	capital_tier = 0
+
+	category = government
+
+	building_sets = {
+		pre_ftl
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			is_primitive = yes
+			is_hive_empire = no
+			OR = {
+				has_country_flag = bronze_age
+				has_country_flag = iron_age
+				has_country_flag = late_medieval_age
+				has_country_flag = renaissance_age
+				has_country_flag = steam_age
+			}
+		}
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = {
+			OR = {
+				is_primitive = no
+				is_hive_empire = yes
+			}
+		}
+	}
+
+	convert_to = {
+		building_hive_capital
+		building_machine_capital
+		building_colony_shelter
+		building_hab_capital
+		building_hab_fe_capital
+		building_colony_shelter_wilderness
+	}
+
+	planet_modifier = {
+		job_primitive_noble_add = 100
+		job_primitive_warrior_add = 100
+		job_primitive_researcher_add = 100
+		job_primitive_priest_add = 100
+		planet_housing_add = 300
+		planet_amenities_add = 2500
+		planet_crime_add = -10
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_primitive_capital = {
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	can_be_ruined = no
+	position_priority = 0
+	capital_tier = 0
+
+	category = government
+
+	building_sets = {
+		pre_ftl
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			is_primitive = yes
+			is_hive_empire = no
+			OR = {
+				has_country_flag = machine_age
+				has_country_flag = industrial_age
+				has_country_flag = atomic_age
+				has_country_flag = early_space_age
+			}
+		}
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = {
+			OR = {
+				is_primitive = no
+				is_hive_empire = yes
+			}
+		}
+	}
+
+	convert_to = {
+		building_machine_capital
+		building_capital
+		building_hive_capital
+		building_hab_capital
+		building_hab_fe_capital
+		building_capital_wilderness
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_primitive = yes
+				OR = {
+					has_country_flag = machine_age
+					has_country_flag = industrial_age
+				}
+			}
+		}
+		job_primitive_bureaucrat_add = 200
+		job_primitive_warrior_2_add = 200
+		job_primitive_researcher_2_add = 200
+		job_primitive_priest_2_add = 200
+		planet_housing_add = 500
+		planet_amenities_add = 2500
+		planet_crime_add = -20
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_primitive = yes
+				OR = {
+					has_country_flag = atomic_age
+					has_country_flag = early_space_age
+				}
+			}
+		}
+		job_primitive_bureaucrat_add = 200
+		job_primitive_warrior_2_add = 200
+		job_primitive_researcher_2_add = 200
+		job_primitive_priest_2_add = 200
+		job_primitive_entertainer_add = 200
+		planet_housing_add = 500
+		planet_amenities_add = 2500
+		planet_crime_add = -20
+		branch_office_target_max_buildings_add = 1
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_hive_crude_huts = {
+	icon = building_crude_huts
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	can_be_ruined = no
+	position_priority = 0
+	capital_tier = 0
+
+	category = amenity
+
+	building_sets = {
+		pre_ftl
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			is_primitive = yes
+			is_hive_empire = yes
+			has_country_flag = stone_age
+		}
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = {
+			OR = {
+				is_primitive = no
+				is_hive_empire = no
+			}
+		}
+	}
+
+	planet_modifier = {
+		planet_amenities_no_happiness_add = 500
+		planet_housing_add = 400
+		planet_crime_no_happiness_add = -10
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_hive_stone_palace = {
+	icon = building_stone_palace
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	can_be_ruined = no
+	position_priority = 0
+	capital_tier = 0
+
+	category = government
+
+	building_sets = {
+		pre_ftl
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			is_primitive = yes
+			is_hive_empire = yes
+			OR = {
+				has_country_flag = bronze_age
+				has_country_flag = iron_age
+				has_country_flag = late_medieval_age
+				has_country_flag = renaissance_age
+				has_country_flag = steam_age
+			}
+		}
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = {
+			OR = {
+				is_primitive = no
+				is_hive_empire = no
+			}
+		}
+	}
+
+	convert_to = {
+		building_hive_capital
+		building_machine_capital
+		building_colony_shelter
+		building_hab_capital
+		building_hab_fe_capital
+		building_colony_shelter_wilderness
+	}
+
+	planet_modifier = {
+		job_primitive_hive_synapse_drone_add = 100
+		job_primitive_hive_warrior_add = 100
+		job_primitive_hive_cerebellum_drone_add = 100
+		job_primitive_hive_spawning_drone_add = 100
+		planet_housing_add = 300
+		planet_amenities_no_happiness_add = 2500
+		planet_crime_no_happiness_add = -10
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_hive_primitive_capital = {
+	icon = building_primitive_capital
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	can_be_ruined = no
+	position_priority = 0
+	capital_tier = 0
+
+	category = government
+
+	building_sets = {
+		pre_ftl
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			is_primitive = yes
+			is_hive_empire = yes
+			OR = {
+				has_country_flag = machine_age
+				has_country_flag = industrial_age
+				has_country_flag = atomic_age
+				has_country_flag = early_space_age
+			}
+		}
+	}
+
+	destroy_trigger = {
+		exists = owner
+		owner = {
+			OR = {
+				is_primitive = no
+				is_hive_empire = no
+			}
+		}
+	}
+
+	convert_to = {
+		building_machine_capital
+		building_capital
+		building_hive_capital
+		building_hab_capital
+		building_hab_fe_capital
+		building_capital_wilderness
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_primitive = yes
+				OR = {
+					has_country_flag = machine_age
+					has_country_flag = industrial_age
+				}
+			}
+		}
+		job_primitive_hive_synapse_drone_2_add = 200
+		job_primitive_hive_warrior_2_add = 200
+		job_primitive_hive_brain_drone_add = 200
+		job_primitive_hive_spawning_drone_add = 200
+		planet_housing_add = 500
+		planet_amenities_no_happiness_add = 2500
+		planet_crime_no_happiness_add = -20
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_primitive = yes
+				OR = {
+					has_country_flag = atomic_age
+					has_country_flag = early_space_age
+				}
+			}
+		}
+		job_primitive_hive_synapse_drone_2_add = 200
+		job_primitive_hive_warrior_2_add = 200
+		job_primitive_hive_brain_drone_add = 200
+		job_primitive_hive_spawning_drone_add = 100
+		planet_housing_add = 500
+		planet_amenities_no_happiness_add = 2500
+		planet_crime_no_happiness_add = -20
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_junkheap = {
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	can_be_ruined = no
+	can_be_disabled = no
+	position_priority = 0
+	capital_tier = 1
+
+	category = amenity
+
+	building_sets = {
+		government
+		urban
+	}
+
+	potential = {
+		exists = owner
+		owner = { is_country_type = ratlings }
+		NOT = { has_modifier = slave_colony }
+	}
+
+	convert_to = {
+		building_machine_capital
+		building_capital
+		building_hive_capital
+	}
+
+	planet_modifier = {
+		planet_housing_add = 1500
+		planet_amenities_add = 2000
+		job_ratling_scavenger_add = 1000
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_ancient_control_center = {
+	base_buildtime = @b3_time
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	position_priority = 0
+	capital_tier = 5
+
+	icon = building_maintenance_depot
+
+	category = government
+
+	building_sets = {
+		fallen_empire
+	}
+
+	potential = {
+		owner? = {
+			is_fallen_empire_machine = yes
+		}
+	}
+
+	convert_to = {
+		building_hive_major_capital
+		building_machine_major_capital
+		building_major_capital
+		building_major_capital_wilderness
+		building_ancient_palace
+	}
+
+	planet_modifier = {
+		planet_housing_add = 1200
+		planet_amenities_add = 15000
+		job_fe_maintenance_bot_add = 400
+		job_fe_guardian_bot_add = 500
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @b2_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = {
+			energy = 10
+		}
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_ancient_palace = {
+	base_buildtime = @b3_time
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	position_priority = 0
+	capital_tier = 5
+
+	icon = building_palace
+
+	category = government
+
+	building_sets = {
+		fallen_empire
+	}
+
+	potential = {
+		owner? = {
+			is_fallen_empire = yes
+			is_hive_empire = no
+		}
+	}
+
+	convert_to = {
+		building_hive_major_capital
+		building_machine_major_capital
+		building_major_capital
+		building_ancient_control_center
+		building_major_capital_wilderness
+	}
+
+	planet_modifier = {
+		planet_housing_add = 1200
+		planet_amenities_add = 15000
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_fallen_empire_spiritualist = no
+			}
+		}
+		job_fe_overseer_add = 200
+		job_fe_protector_add = 200
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_fallen_empire_spiritualist = yes
+			}
+		}
+		job_fe_sky_cardinal_add = 200
+		job_fe_protector_add = 200
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @b2_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = {
+			energy = 10
+		}
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_fe_xeno_zoo = {
+	base_buildtime = @b3_time
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	position_priority = 0
+	capital_tier = 5
+
+	category = amenity
+
+	building_sets = {
+		fallen_empire
+	}
+
+	potential = {
+		owner? = {
+			is_fallen_empire = yes
+			is_xenophile = yes
+			is_wilderness_empire = no
+		}
+	}
+
+	convert_to = {
+		building_hive_capital
+		building_machine_capital
+		building_capital
+	}
+
+	planet_modifier = {
+		planet_amenities_add = 1500
+		job_fe_xeno_keeper_add = 200
+		planet_housing_add = 3000
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @b3_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = {
+			energy = 10
+		}
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_hab_fe_capital = {
+	base_buildtime = @b3_time
+	capital = yes
+	can_build = no
+	can_demolish = yes
+	position_priority = 0
+	capital_tier = 5
+
+	icon = building_capital
+
+	category = government
+
+	building_sets = {
+		fallen_empire
+	}
+
+	potential = {
+		is_planet_class = pc_habitat
+		owner? = {
+			is_fallen_empire = yes
+			is_wilderness_empire = no
+		}
+	}
+
+	convert_to = {
+		building_hab_major_capital
+	}
+
+	resources = {
+		category = planet_buildings
+		inline_script = {
+			script = buildings/nomadic_cost_switcher
+			REGULAR_RESOURCE = minerals
+			NOMADIC_RESOURCE = alloys
+			COST = @b2_minerals
+			NOMADIC_COST_MULT = @nomadic_minerals_to_strategic_ratio
+		}
+		upkeep = {
+			energy = 5
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 500
+		planet_amenities_add = 2500
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_fallen_empire_spiritualist = no
+				is_fallen_empire_machine = no
+			}
+		}
+		job_fe_overseer_add = 100
+		job_fe_protector_add = 100
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_fallen_empire_spiritualist = yes
+			}
+		}
+		job_fe_sky_cardinal_add = 100
+		job_fe_protector_add = 100
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			owner? = {
+				is_fallen_empire_machine = yes
+			}
+		}
+		job_fe_guardian_bot_add = 200
+		job_fe_maintenance_bot_add = 100
+	}
+
+	upgrades = {
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_low_tech_capital = {
+	capital = yes
+	can_build = no
+	can_demolish = no
+	can_be_ruined = no
+	can_be_disabled = no
+	position_priority = 0
+	capital_tier = 1
+
+	category = government
+
+	building_sets = {
+		pre_ftl
+	}
+
+	empire_limit = {
+		base = 1
+	}
+
+	potential = {
+		exists = owner
+		owner = {
+			has_origin = origin_broken_shackles
+		}
+		OR = {
+			has_deposit = d_crashed_slaver_ship
+			has_deposit = d_crashed_slaver_ship_memorial
+		}
+	}
+
+	convert_to = {
+		building_machine_capital
+		building_hive_capital
+	}
+
+	planet_modifier = {
+		job_low_tech_warrior_add = 100
+		planet_housing_add = 400
+		planet_amenities_add = 700
+	}
+
+	inline_script = {
+		script = shroud/jobs/colonist_add
+		AMOUNT = 200
+	}
+
+	upgrades = {
+		building_capital
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_lathe_capital = {
+	capital = yes
+	can_build = no
+	can_demolish = no
+	can_be_ruined = no
+	can_be_disabled = no
+	position_priority = 0
+	building_sets = { cosmogenesis_world }
+	capital_tier = 2
+
+	category = government
+
+	potential = {
+		uses_district_set = cosmogenesis_world
+		exists = owner
+	}
+
+	resources = {
+		category = planet_buildings
+		upkeep = {
+			energy = @b3_upkeep
+			alloys = 5
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 2000
+		planet_amenities_add = 1500
+		planet_stability_add = 10
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_technology = tech_capital_productivity_1 }
+		}
+		modifier = {
+			pop_bonus_workforce_mult = 0.1
+		}
+	}
+
+	upgrades = {
+		"building_lathe_major_capital"
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_lathe_major_capital = {
+	base_buildtime = @b2_time
+	capital = yes
+	can_build = no
+	can_demolish = no
+	can_be_ruined = no
+	can_be_disabled = no
+	position_priority = 0
+	building_sets = { cosmogenesis_world }
+	capital_tier = 3
+
+	category = government
+
+	potential = {
+		uses_district_set = cosmogenesis_world
+		exists = owner
+		owner = {
+			has_ascension_perk = ap_cosmogenesis
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			alloys = @fe_alloy_cost_2
+		}
+		upkeep = {
+			energy = @b3_upkeep
+			alloys = 10
+		}
+	}
+
+	planet_modifier = {
+		pc_cosmogenesis_world_max_districts_add = 2
+		planet_housing_add = 4000
+		planet_amenities_add = 3000
+		planet_stability_add = 10
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_technology = tech_capital_productivity_1
+				NOT = { has_technology = tech_capital_productivity_2 }
+			}
+		}
+		modifier = {
+			pop_bonus_workforce_mult = 0.1
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_technology = tech_capital_productivity_2 }
+		}
+		modifier = {
+			pop_bonus_workforce_mult = 0.2
+		}
+	}
+
+	upgrades = {
+		"building_lathe_super_capital"
+	}
+
+	on_built = {
+		planet = {
+			set_planet_entity = {
+				entity = "neural_calculator_phase_2_entity"
+			}
+		}
+	}
+	inline_script = "buildings/balance_occupied_assembly"
+}
+
+building_lathe_super_capital = {
+	base_buildtime = @b3_time
+	capital = yes
+	can_build = no
+	can_demolish = no
+	can_be_ruined = no
+	can_be_disabled = no
+	position_priority = 0
+	building_sets = { cosmogenesis_world }
+	capital_tier = 4
+
+	category = government
+
+	potential = {
+		uses_district_set = cosmogenesis_world
+		exists = owner
+		owner = {
+			has_ascension_perk = ap_cosmogenesis
+		}
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			alloys = @fe_alloy_cost_2
+		}
+		upkeep = {
+			energy = @b3_upkeep
+			alloys = 15
+		}
+	}
+
+	planet_modifier = {
+		pc_cosmogenesis_world_max_districts_add = 4
+		planet_housing_add = 10000
+		planet_amenities_add = 5000
+		planet_stability_add = 15
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_technology = tech_capital_productivity_1
+				NOT = { has_technology = tech_capital_productivity_2 }
+			}
+		}
+		modifier = {
+			pop_bonus_workforce_mult = 0.1
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_technology = tech_capital_productivity_2
+				NOT = { has_technology = tech_capital_productivity_3 }
+			}
+		}
+		modifier = {
+			pop_bonus_workforce_mult = 0.2
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { has_technology = tech_capital_productivity_3 }
+		}
+		modifier = {
+			pop_bonus_workforce_mult = 0.3
+		}
+	}
+
+	on_built = {
+		planet = {
+			set_planet_entity = {
+				entity = "neural_calculator_phase_3_entity"
+			}
+		}
+	}
+
+	ai_estimate_without_unemployment = yes
+	additional_ai_weight = 200
+	ai_weight_coefficient = 1.2
+	inline_script = "buildings/balance_occupied_assembly"
+}
