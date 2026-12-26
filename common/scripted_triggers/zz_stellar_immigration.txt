@@ -1,0 +1,19 @@
+# Waystations can be inside a foreign empire, not just at its border.
+stellar_bureau_has_contact = {
+	exists = owner
+	solar_system = {
+		OR = {
+			AND = {
+				exists = space_owner
+				space_owner = {
+					NOT = { is_same_value = prevprev.owner }
+					is_immigration_bureau_neighbor_valid = { OWNER = prevprev.owner }
+				}
+			}
+			any_country_neighbor_to_system = {
+				NOT = { is_same_value = prevprev.owner }
+				is_immigration_bureau_neighbor_valid = { OWNER = prevprev.owner }
+			}
+		}
+	}
+}
