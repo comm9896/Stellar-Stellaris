@@ -1,0 +1,31 @@
+possible = {
+	solar_system = { is_inside_nebula = no }
+}
+
+custom_tooltip = sm_stellar_nebula_generator_effect
+ai_weight = { weight = 0 }
+
+# Only the visual is persistent. Jobs check the actual station slots.
+on_finished = {
+	solar_system = {
+		star = {
+			create_ambient_object = {
+				type = "nebula_4"
+				location = this
+			}
+			last_created_ambient_object = {
+				set_ambient_object_flag = stellar_nebula_generator@root
+				set_location = { target = prev distance = 0 angle = random }
+			}
+		}
+	}
+}
+
+on_destroyed = {
+	solar_system = {
+		every_system_ambient_object = {
+			limit = { has_ambient_object_flag = stellar_nebula_generator@root }
+			destroy_ambient_object = this
+		}
+	}
+}

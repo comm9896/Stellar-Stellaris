@@ -6,6 +6,12 @@ stellar_astrometeorology_active = {
 			has_environmental_effects = yes
 			is_inside_nebula = yes
 			has_star_flag = storm_system
+			any_starbase_in_system = {
+				OR = {
+					has_starbase_building = stellar_nebula_generator
+					has_starbase_module = waystation_stellar_nebula_generator
+				}
+			}
 		}
 	}
 }
