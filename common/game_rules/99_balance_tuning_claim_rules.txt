@@ -13,7 +13,7 @@ can_add_claim = {
 					# Adjacent System is not owned yet
 					AND = {
 						has_owner = no
-						has_access_fleet = prev
+						has_access_fleet = root
 					}
 
 				}

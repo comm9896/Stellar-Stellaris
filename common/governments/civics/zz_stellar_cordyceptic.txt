@@ -1,0 +1,24 @@
+civic_hive_cordyceptic_drones = {
+	playable = { has_necroids = yes }
+	ai_playable = { has_necroids = yes }
+	description = "civic_tooltip_cordyceptic_drones"
+	potential = {
+		authority = { value = auth_hive_mind }
+	}
+	random_weight = {
+		base = @civic_default_random_weight
+	}
+	ai_weight = {
+		base = @ai_civic_default_base_weight
+	}
+	modifier = {
+		councilor_gestalt_legion_exp_gain = @gestalt_civic_node_xp_rate
+		space_fauna_ship_damage_mult = 0.1
+		add_attunement_the_eater_of_worlds = @civic_attunement1
+	}
+	swap_type = {
+		name = civic_wilderness_cordyceptic_drones
+		trigger = { is_wilderness_empire = yes }
+		description = "civic_tooltip_cordyceptic_drones"
+	}
+}
