@@ -1,0 +1,45 @@
+decision_stellar_create_nebula = {
+	owned_planets_only = yes
+	sound = event_laboratory_sound
+	icon = decision_engineering_research
+
+	resources = {
+		category = decisions
+		cost = {
+			energy = 2000
+			exotic_gases = 100
+		}
+	}
+
+	potential = {
+		is_colony = yes
+		exists = owner
+		owner = {
+			is_nomadic = no
+			OR = {
+				has_valid_civic = civic_astrometeorology
+				has_valid_civic = civic_astrometeorology_megacorp
+				has_valid_civic = civic_astrometeorology_hive
+				has_valid_civic = civic_astrometeorology_machine
+			}
+		}
+		solar_system = { is_inside_nebula = no }
+	}
+
+	effect = {
+		custom_tooltip = decision_stellar_create_nebula_effect
+		hidden_effect = {
+			solar_system = {
+				create_nebula = {
+					radius = 1
+					effect = {
+						create_nebula_4 = yes
+						nebula_cloaking_effect = yes
+					}
+				}
+			}
+		}
+	}
+
+	ai_weight = { weight = 0 }
+}

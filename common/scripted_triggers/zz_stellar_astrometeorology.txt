@@ -1,0 +1,11 @@
+# Colony scope. One bonus and one surcharge even when conditions overlap.
+stellar_astrometeorology_active = {
+	physicist_is_astrometeorologist_trigger = yes
+	solar_system? = {
+		OR = {
+			has_environmental_effects = yes
+			is_inside_nebula = yes
+			has_star_flag = storm_system
+		}
+	}
+}
