@@ -1,0 +1,81 @@
+namespace = stellar_meditation
+
+country_event = {
+	id = stellar_meditation.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_variable_set = spirit_cultivation_count
+	}
+
+	# Keep all generic rolls and the situation timer. Vanilla empire triggers
+	# accept both corporate and regular versions of the first three civics.
+	immediate = {
+		if = {
+			limit = {
+				is_death_cult_empire = no
+				OR = {
+					check_variable = { which = spirit_cultivation_death_cult_roll_count value > 0 }
+					has_modifier = meditation_death_cult
+					has_country_flag = spirit_cultivation_death_cult_rolled
+				}
+			}
+			remove_modifier = meditation_death_cult
+			set_variable = { which = spirit_cultivation_death_cult_roll_count value = 0 }
+			remove_country_flag = spirit_cultivation_death_cult_rolled
+		}
+		if = {
+			limit = {
+				is_ascensionist_empire = no
+				OR = {
+					check_variable = { which = spirit_cultivation_ascensionist_roll_count value > 0 }
+					has_modifier = meditation_ascensionist
+					has_country_flag = spirit_cultivation_ascensionist_rolled
+				}
+			}
+			remove_modifier = meditation_ascensionist
+			set_variable = { which = spirit_cultivation_ascensionist_roll_count value = 0 }
+			remove_country_flag = spirit_cultivation_ascensionist_rolled
+		}
+		if = {
+			limit = {
+				is_dimensional_worship_empire = no
+				OR = {
+					check_variable = { which = spirit_cultivation_dimensional_worship_roll_count value > 0 }
+					has_modifier = meditation_dimensional_worship
+					has_country_flag = spirit_cultivation_dimensional_worship_rolled
+				}
+			}
+			remove_modifier = meditation_dimensional_worship
+			set_variable = { which = spirit_cultivation_dimensional_worship_roll_count value = 0 }
+			remove_country_flag = spirit_cultivation_dimensional_worship_rolled
+		}
+		if = {
+			limit = {
+				NOT = { has_valid_civic = civic_exalted_priesthood }
+				OR = {
+					check_variable = { which = spirit_cultivation_exalted_priesthood_roll_count value > 0 }
+					has_modifier = meditation_exalted_priesthood
+					has_country_flag = spirit_cultivation_exalted_priesthood_rolled
+				}
+			}
+			remove_modifier = meditation_exalted_priesthood
+			set_variable = { which = spirit_cultivation_exalted_priesthood_roll_count value = 0 }
+			remove_country_flag = spirit_cultivation_exalted_priesthood_rolled
+		}
+		if = {
+			limit = {
+				NOT = { has_valid_civic = civic_gospel_of_the_masses }
+				OR = {
+					check_variable = { which = spirit_cultivation_gospel_masses_roll_count value > 0 }
+					has_modifier = meditation_gospel_masses
+					has_country_flag = spirit_cultivation_gospel_masses_rolled
+				}
+			}
+			remove_modifier = meditation_gospel_masses
+			set_variable = { which = spirit_cultivation_gospel_masses_roll_count value = 0 }
+			remove_country_flag = spirit_cultivation_gospel_masses_rolled
+		}
+	}
+}

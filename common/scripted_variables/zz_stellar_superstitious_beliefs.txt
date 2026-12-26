@@ -1,0 +1,1 @@
+@sb_councilors_priest_upkeep_mult = -0.02

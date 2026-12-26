@@ -1,0 +1,6 @@
+# One flat trade per 100 bureaucrat workforce per roll.
+# forceofwill.210 applies the accumulated roll count as the multiplier.
+meditation_gospel_masses = {
+	hide_from_country_list = yes
+	planet_bureaucrats_trade_produces_add = 1
+}

@@ -1,0 +1,3 @@
+﻿l_english:
+ meditation_gospel_masses_evt_tt: "$meditation_evt_tt_prefix$$mod_planet_bureaucrats_trade_produces_add$: §G+1§!"
+ meditation_gospel_masses_bonus: "$mod_planet_bureaucrats_trade_produces_add$: §G+[This.spirit_cultivation_gospel_masses_roll_count]§!\n"

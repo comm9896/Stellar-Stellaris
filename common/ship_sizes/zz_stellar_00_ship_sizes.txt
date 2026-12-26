@@ -6,7 +6,7 @@ corvette = {
 	collision_radius = @corvette_collision_radius
 	max_hitpoints = @corvette_hp
 	modifier = {
-		ship_evasion_add = 120 # Bio-Parity Refit: 2 x vanilla corvette evasion
+		ship_evasion_add = 80
 		ship_reactor_power_mult = 0.25
 		#ship_piracy_suppression_add = 10
 	}
