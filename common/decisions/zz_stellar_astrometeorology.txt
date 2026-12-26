@@ -2,6 +2,7 @@ decision_stellar_create_nebula = {
 	owned_planets_only = yes
 	sound = event_laboratory_sound
 	icon = decision_engineering_research
+	enactment_time = 360
 
 	resources = {
 		category = decisions

@@ -1,8 +1,8 @@
 ﻿l_english:
  decision_stellar_create_nebula: "Create Nebula"
- decision_stellar_create_nebula_effect: "Instantly creates a nebula with a radius of 1 centered on this planet's system."
+ decision_stellar_create_nebula_effect: "After one year, creates a nebula with a radius of 1 centered on this planet's system."
  decision_stellar_create_nebula_desc: "Dispersing gas through interplanetary space forms a nebula for our astrometeorologists to study."
- stellar_astro_nebula: "The §Y$decision_stellar_create_nebula$§! decision instantly creates a nebula in a system containing one of your colonies for £energy£ 2000 and £exotic_gases£ 100. Unavailable to nomads and in systems already inside a nebula."
+ stellar_astro_nebula: "The §Y$decision_stellar_create_nebula$§! decision takes one year to create a nebula in a system containing one of your colonies for £energy£ 2000 and £exotic_gases£ 100. Unavailable to nomads and in systems already inside a nebula."
  stellar_astro_bonus: "In a system with an §YEnvironmental Effect§!, a §YNebula§!, or a §YCosmic Storm§!, every 100 workforce produces §G+1§! £physics£ Physics Research per month."
  stellar_astro_cost: "Extra upkeep per 100 workforce — £consumer_goods£ §R+0.25§! per month (50% of the normal cost of 1 research point)."
  job_astrometeorologist_desc: "$job_stellar_astrometeorologist_desc$"
