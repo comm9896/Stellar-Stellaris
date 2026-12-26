@@ -1,0 +1,6 @@
+﻿l_russian:
+ sm_waystation_immigration_bureau: "Иммиграционное бюро"
+ sm_waystation_immigration_bureau_desc: "$sm_immigration_bureau_desc$"
+ sm_waystation_immigration_bureau_requirements: "§RТребуется связь с владельцем этой системы или с соседним государством.§!"
+ sm_waystation_immigration_bureau_tt: "Каждый месяц принимает переселенцев из известных соседних государств и государства, в котором находится станция. Переселенцы размещаются на кораблях-ковчегах. Закрытые границы снижают приток на $@immigration_bureau_closed_borders_mult_loc|0Y%$. Действующее бюро увеличивает силу идеологии."
+ civic_open_stars_sovereignty_nomads_effects: "На маршрутных станциях можно строить модуль «$sm_waystation_immigration_bureau$». Он привлекает переселенцев на корабли-ковчеги.\n$civic_open_stars_sovereignty_unity_effect$"
