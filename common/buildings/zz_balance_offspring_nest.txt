@@ -1,3 +1,5 @@
+@pop_assembly_ai_weight = 100
+
 building_offspring_nest = {
 	base_buildtime = @b1_time
 	planet_limit = 1
