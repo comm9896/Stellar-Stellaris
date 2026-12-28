@@ -1,0 +1,41 @@
+waystation_immigration_bureau = {
+	icon = "GFX_starbase_immigration_bureau"
+	section = "ANCHORAGE_STARBASE_SECTION"
+	construction_days = @b0_time
+	starbase_type = waystation
+	category = sm_utility_cat
+	starbase_limit = { base = 1 }
+
+	potential = {
+		is_waystation_starbase = yes
+		exists = owner
+		owner = {
+			is_nomadic = yes
+			is_open_stars_sovereignty_empire = yes
+		}
+	}
+	possible = {
+		custom_tooltip = {
+			fail_text = sm_waystation_immigration_bureau_requirements
+			stellar_bureau_has_contact = yes
+		}
+	}
+	resources = {
+		category = starbase_waystations_modules
+		cost = { alloys = 50 }
+		upkeep = { energy = 1 }
+	}
+	country_modifier = { empire_size_pops_mult = 0.1 }
+	custom_tooltip_with_modifiers = sm_waystation_immigration_bureau_tt
+	ai_weight = { weight = 100 }
+
+	destroy_trigger = {
+		owner = {
+			OR = {
+				is_nomadic = no
+				is_open_stars_sovereignty_empire = no
+			}
+		}
+	}
+	on_destroyed = { clear_variables = stellar_bureau_balance }
+}

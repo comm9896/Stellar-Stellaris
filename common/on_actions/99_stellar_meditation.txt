@@ -1,0 +1,9 @@
+# Check the final civic set after a reform, including authority swaps.
+on_post_government_changed = {
+	events = { stellar_meditation.1 }
+}
+
+# Repair existing saves and changes outside government reform.
+on_monthly_pulse_country = {
+	events = { stellar_meditation.1 }
+}

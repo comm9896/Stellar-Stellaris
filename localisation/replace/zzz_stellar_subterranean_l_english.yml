@@ -1,0 +1,3 @@
+﻿l_english:
+ concept_cave_dweller_desc: "- $MOD_HABITABILITY_FLOOR_ADD$: §G50%§!\n- $mod_pop_miner_bonus_workforce_mult$: §G+15%§!\n- $MOD_SPECIES_EMPIRE_SIZE_MULT$: §R+10%§!\n\n§L$trait_cave_dweller_desc$§!"
+ concept_robot_cave_dweller_desc: "- $MOD_HABITABILITY_FLOOR_ADD$: §G50%§!\n- $mod_pop_miner_bonus_workforce_mult$: §G+15%§!\n- $MOD_SPECIES_EMPIRE_SIZE_MULT$: §R+10%§!\n\n§L$trait_robot_cave_dweller_desc$§!"

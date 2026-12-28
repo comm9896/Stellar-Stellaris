@@ -1041,7 +1041,7 @@ coordinator = {
 	resources = {
 		category = planet_bureaucrats
 		produces = {
-			unity = 3
+			unity = 3.75
 		}
 		produces = {
 			trigger = {
