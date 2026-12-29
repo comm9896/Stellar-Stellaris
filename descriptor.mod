@@ -3,5 +3,6 @@ version="1-e9aeeb8"
 tags={
 	"Balance"
 }
-supported_version="4.6.2"
+name="Stellar | Stellaris"
+supported_version="v4.6.2"
 remote_file_id="3852964213"
