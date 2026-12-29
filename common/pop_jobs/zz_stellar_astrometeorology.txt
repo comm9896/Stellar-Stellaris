@@ -1,0 +1,503 @@
+physicist = {
+	category = specialist
+	swappable_data = {
+		default = {
+			condition_string = SPECIALIST_JOB_TRIGGER
+			building_icon = building_research_lab_1
+		}
+		# Astrometeorologists
+		swap_type = {
+			trigger = {
+				physicist_is_astrometeorologist_trigger = yes
+			}
+			name = astrometeorologist
+			desc = stellar_astrometeorologist
+			icon = astrometeorologist
+			building_icon = building_astrometeorology_observation_center
+			condition_string = SPECIALIST_JOB_TRIGGER
+			weight = 5
+		}
+		# Astral Researcher
+		swap_type = {
+			trigger = {
+				physicist_is_astral_researcher_trigger = yes
+			}
+			name = astral_researcher
+			desc = astral_researcher
+			icon = astral_researcher
+			building_icon = building_astral_siphon_1
+			weight = 5
+		}
+		# Space-Time Anomaly Researcher
+		swap_type = {
+			trigger = {
+				physicist_is_space_time_researcher_trigger = yes
+			}
+			name = space_time_anomaly_researcher
+			desc = space_time_anomaly_researcher
+			weight = 10
+		}
+		# Dimension Portal Researcher
+		swap_type = {
+			trigger = {
+				physicist_is_dimensional_portal_researcher_trigger = yes
+			}
+			name = dimensional_portal_researcher
+			desc = dimensional_portal_researcher
+			weight = 15
+		}
+		# Astral-Metrorologists
+		swap_type = {
+			trigger = {
+				physicist_is_astral_researcher_trigger = yes
+				physicist_is_astrometeorologist_trigger = yes
+			}
+			name = astral_meteorologist
+			desc = stellar_astral_meteorologist
+			icon = astrometeorologist
+			building_icon = building_astral_siphon_1
+			weight = 20
+		}
+	}
+
+	tags = { research }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_specialist_job
+	possible = {
+		complex_specialist_job_check_trigger = yes
+	}
+
+	inline_script = "jobs/academia_recruiter_naval_cap_add"
+
+	inline_script = "jobs/inf_navalcap_jobs"
+
+	resources = {
+		category = planet_physicists
+		produces = {
+			physics_research = 3
+		}
+		# Astrometeorologists
+		produces = {
+			trigger = {
+				colony? = {
+					stellar_astrometeorology_active = yes
+				}
+			}
+			physics_research = 1
+		}
+		upkeep = {
+			trigger = {
+				colony? = { stellar_astrometeorology_active = yes }
+			}
+			consumer_goods = 0.25
+		}
+		upkeep = {
+			consumer_goods = 1.5
+		}
+		# Space-Time Researcher
+		produces = {
+			trigger = {
+				physicist_is_space_time_researcher_trigger = yes
+			}
+			physics_research = 1
+			sr_dark_matter = 0.2
+		}
+		upkeep = {
+			trigger = {
+				physicist_is_space_time_researcher_trigger = yes
+			}
+			consumer_goods = 1.5
+		}
+		inline_script = "output/researcher_output"
+	}
+
+	overlord_resources = {
+		category = planet_requisitioned_research
+		produces = {
+			trigger = {
+				colony = {
+					has_carrier_flag = has_science_ministry
+				}
+			}
+			physics_research = 0.75
+		}
+		produces = {
+			trigger = {
+				colony = {
+					has_carrier_flag = has_science_ministry
+					stellar_astrometeorology_active = yes
+				}
+			}
+			physics_research = 0.25
+		}
+	}
+
+	inline_script = "jobs/research_tag_modifiers"
+
+	## Amenities
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { has_active_tradition = tr_discovery_faith_in_science }
+		}
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	# Caregiver Paragon Effect
+	triggered_planet_modifier = {
+		potential = {
+			leader? = {
+				has_trait = leader_trait_nomadic_caregiver
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 150
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	# Dimensional Portal Amenities
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_normal
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 600
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_high
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 1200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_low
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 300
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+	triggered_planet_modifier = {
+		potential = {
+			colony? = {
+				has_modifier = dportal_trade_crisis
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	weight = {
+		weight = @specialist_job_weight
+		modifier = {
+			factor = 0.2
+			has_citizenship_rights = no
+			NOT = { has_trait = trait_mechanical }
+		}
+		modifier = {
+			factor = 2
+			has_living_standard = { type = living_standard_academic_privilege }
+		}
+		modifier = {
+			factor = 0.1
+			can_take_servant_job = yes
+		}
+		modifier = {
+			factor = 0.8
+			is_enslaved = yes
+			has_slavery_type = { type = slavery_indentured }
+		}
+		modifier = {
+			factor = 5
+			has_trait = trait_cyborg_creed_of_research
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+	leader_background_class_weight = {
+		scientist = @leader_background_class_match
+	}
+
+	leader_background_ethic_weight = {
+		ethic_materialist = @leader_background_ethic_match
+	}
+}
+
+calculator_physicist = {
+	category = complex_drone
+
+	swappable_data = {
+		default = {
+			condition_string = DRONE_JOB_TRIGGER
+			building_icon = building_research_lab_1
+			icon = physicist
+		}
+		# Machine Astrometeorologists
+		swap_type = {
+			trigger = {
+				owner? = { is_machine_empire = yes }
+				physicist_is_astrometeorologist_trigger = yes
+			}
+			name = astrometeorologist_machine
+			desc = stellar_astrometeorologist_machine
+			icon = astrometeorologist_machine
+			building_icon = building_astrometeorology_observation_center
+			weight = 5
+		}
+		#Brain Drone Physicist - auth_hive
+		swap_type = {
+			trigger = {
+				owner? = {
+					is_hive_empire = yes
+					is_wilderness_empire = no
+				}
+			}
+			name = brain_drone_physicist
+			desc = brain_drone_physicist
+			icon = brain_drone_physicist
+			building_icon = building_research_lab_1
+			condition_string = DRONE_JOB_TRIGGER
+			weight = 50
+		}
+		# Hive Astrometeorologists
+		swap_type = {
+			trigger = {
+				owner? = { is_hive_empire = yes }
+				physicist_is_astrometeorologist_trigger = yes
+			}
+			name = astrometeorologist_hive
+			desc = stellar_astrometeorologist_hive
+			icon = astrometeorologist_hive
+			building_icon = building_astrometeorology_observation_center
+			weight = 55
+		}
+		# Dimension Portal Researcher
+		swap_type = {
+			trigger = {
+				physicist_is_dimensional_portal_researcher_trigger = yes
+			}
+			name = dimensional_portal_researcher_gestalt
+			desc = dimensional_portal_researcher_gestalt
+			weight = 60
+		}
+		swap_type = {
+			trigger = {
+				owner? = { is_wilderness_empire = yes }
+			}
+			name = evosymbiont_physicist
+			desc = evosymbiont
+			icon = brain_drone_physicist
+			building_icon = brain_node_3
+			condition_string = DRONE_JOB_TRIGGER
+			weight = 100
+		}
+		swap_type = {
+			trigger = {
+				physicist_is_extradimensional_research_unit_trigger = yes
+			}
+			name = extradimensional_research_unit
+			desc = job_extradimensional_research_unit_desc
+			icon = extradimensional_research_unit
+			building_icon = building_materiality_engine
+			condition_string = DRONE_JOB_TRIGGER
+			weight = 100
+		}
+	}
+
+	tags = { research }
+
+	possible_pre_triggers = {
+		has_owner = yes
+		is_enslaved = no
+		is_being_purged = no
+		is_being_assimilated = no
+		is_sapient = yes
+	}
+
+	possible_precalc = can_fill_drone_job
+
+	possible = { can_think = yes }
+
+	resources = {
+		category = planet_physicists
+		produces = {
+			trigger = {
+				colony? = {
+					physicist_is_extradimensional_research_unit_trigger = no
+				}
+			}
+			physics_research = 3
+		}
+		produces = {
+			trigger = {
+				colony? = {
+					stellar_astrometeorology_active = yes
+				}
+			}
+			physics_research = 1
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_hive_empire = no }
+				colony? = { stellar_astrometeorology_active = yes }
+			}
+			energy = 0.5
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_hive_empire = yes }
+				colony? = { stellar_astrometeorology_active = yes }
+			}
+			minerals = 0.667
+		}
+		produces = {
+			trigger = {
+				colony? = {
+					physicist_is_extradimensional_research_unit_trigger = yes
+				}
+			}
+			alloys = 2
+			minerals = 4
+			physics_research = 3
+			multiplier = colony.value:materiality_engine_produces_mult
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_hive_empire = no }
+				colony? = {
+					physicist_is_extradimensional_research_unit_trigger = no
+				}
+			}
+			energy = 3
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_hive_empire = no }
+				has_carrier_flag = has_science_ministry
+			}
+			energy = 1
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_hive_empire = yes }
+			}
+			minerals = 4
+		}
+		upkeep = {
+			trigger = {
+				owner? = { is_hive_empire = yes }
+				has_carrier_flag = has_science_ministry
+			}
+			minerals = 1.5
+		}
+		# Space-Time Researcher
+		produces = {
+			trigger = {
+				physicist_is_space_time_researcher_trigger = yes
+			}
+			physics_research = 1
+			sr_dark_matter = 0.2
+		}
+		upkeep = {
+			trigger = {
+				physicist_is_space_time_researcher_trigger = yes
+				owner? = { is_hive_empire = yes }
+			}
+			minerals = 4
+		}
+		upkeep = {
+			trigger = {
+				physicist_is_space_time_researcher_trigger = yes
+				owner? = { is_hive_empire = no }
+			}
+			energy = 3
+		}
+		# Extradimensional Research Unit
+		upkeep = {
+			trigger = {
+				colony? = {
+					physicist_is_extradimensional_research_unit_trigger = yes
+				}
+			}
+			sr_zro = 1
+		}
+	}
+
+	overlord_resources = {
+		category = planet_requisitioned_research
+		produces = {
+			trigger = {
+				colony = {
+					has_carrier_flag = has_science_ministry
+				}
+			}
+			physics_research = 1
+		}
+		produces = {
+			trigger = {
+				colony = {
+					has_carrier_flag = has_science_ministry
+					stellar_astrometeorology_active = yes
+				}
+			}
+			physics_research = 0.25
+		}
+	}
+
+	# Amenities
+	triggered_planet_modifier = {
+		potential = {
+			owner? = { has_active_tradition = tr_discovery_faith_in_science }
+		}
+		planet_amenities_add = 200
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	# Caregiver Paragon Effect
+	triggered_planet_modifier = {
+		potential = {
+			leader? = {
+				has_trait = leader_trait_nomadic_caregiver
+			}
+			owner? = { NOT = { has_valid_civic = civic_dystopian_society } }
+		}
+		planet_amenities_add = 150
+		mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
+	}
+
+	inline_script = "jobs/academia_recruiter_naval_cap_add"
+	inline_script = "jobs/inf_navalcap_jobs"
+	inline_script = "jobs/research_tag_modifiers"
+
+	weight = {
+		weight = @complex_drone_job_weight
+		mult = value:scripted_job_weight_shroud_forged_mult
+		modifier = {
+			factor = 0.9
+			years_passed < 1
+			owner? = { has_valid_civic = civic_machine_assimilator }
+			has_trait = trait_cybernetic
+		}
+	}
+
+	inline_script = "jobs/automodding_priority_research"
+
+}

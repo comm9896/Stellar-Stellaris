@@ -10,7 +10,7 @@ upkeep = {
 	trigger = {
 		owner? = { is_lithoid_empire = yes }
 	}
-	minerals = 5
+	minerals = 3.75
 	mult = value:balance_structure_assembly_upkeep|RESOURCE|minerals|SLOTS|$SLOTS$|
 }
 
@@ -53,7 +53,7 @@ upkeep = {
 		healthcare_is_genomic_researcher_trigger = yes
 		owner? = { is_lithoid_empire = yes }
 	}
-	minerals = 5
+	minerals = 3.75
 	mult = value:balance_structure_assembly_upkeep|RESOURCE|minerals|SLOTS|$SLOTS$|
 }
 

@@ -1,0 +1,6 @@
+﻿l_english:
+ sm_waystation_immigration_bureau: "Immigration Bureau"
+ sm_waystation_immigration_bureau_desc: "$sm_immigration_bureau_desc$"
+ sm_waystation_immigration_bureau_requirements: "§RRequires contact with the owner of this system or a neighboring empire.§!"
+ sm_waystation_immigration_bureau_tt: "Attracts immigrants each month from known neighboring empires and the host empire. Immigrants settle on our Arkships. Closed borders reduce immigration by $@immigration_bureau_closed_borders_mult_loc|0Y%$. An active bureau increases Ideology Strength."
+ civic_open_stars_sovereignty_nomads_effects: "Waystations can build the $sm_waystation_immigration_bureau$ module to attract immigrants to our Arkships.\n$civic_open_stars_sovereignty_unity_effect$"

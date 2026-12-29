@@ -1,0 +1,30 @@
+waystation_stellar_nebula_generator = {
+	icon = "GFX_spaceport_nebula_refinery"
+	category = sm_defense_cat
+	construction_days = 360
+	section = "SCIENCE_STARBASE_SECTION"
+	starbase_type = waystation
+	starbase_limit = { base = 1 }
+
+	potential = {
+		is_waystation_starbase = yes
+		owner? = {
+			OR = {
+				has_valid_civic = civic_astrometeorology
+				has_valid_civic = civic_astrometeorology_megacorp
+				has_valid_civic = civic_astrometeorology_hive
+				has_valid_civic = civic_astrometeorology_machine
+			}
+		}
+	}
+
+	resources = {
+		category = starbase_waystations_modules
+		cost = {
+			energy = 2000
+			exotic_gases = 100
+		}
+	}
+
+	inline_script = "starbases/stellar_nebula_generator"
+}
