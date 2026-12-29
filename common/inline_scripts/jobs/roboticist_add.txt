@@ -6,6 +6,7 @@ triggered_planet_modifier = {
 		}
 	}
 	balance_host_robot_assembly_workforce = $AMOUNT$
+	job_roboticist_add = $AMOUNT$
 }
 
 triggered_planet_modifier = {
@@ -16,4 +17,5 @@ triggered_planet_modifier = {
 		}
 	}
 	balance_host_robot_assembly_workforce = $AMOUNT$
+	job_replicator_add = $AMOUNT$
 }

@@ -1,4 +1,5 @@
-version="1"
+name="Stellar | Stellaris"
+version="1-e9aeeb8"
 tags={
 	"Balance"
 }

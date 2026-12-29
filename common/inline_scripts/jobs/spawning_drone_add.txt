@@ -7,5 +7,6 @@ triggered_planet_modifier = {
 	}
 	modifier = {
 		balance_host_spawner_workforce = $AMOUNT$
+		job_spawning_drone_add = $AMOUNT$
 	}
 }

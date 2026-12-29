@@ -1,0 +1,85 @@
+origin_subterranean = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origins_subterranean.dds"
+	picture = GFX_origin_subterranean
+	flags = { custom_start_screen }
+	playable = {
+		has_overlord_dlc = yes
+	}
+
+	description = "origin_tooltip_subterranean_effects"
+
+	advanced_start = yes
+
+	potential = {
+		species_archetype = { NOT = { value = MACHINE } }
+	}
+
+	possible = {
+		species_archetype = { NOT = { value = MACHINE } }
+		is_nomadic = no
+	}
+
+	traits = {
+		trait = trait_cave_dweller
+	}
+
+	modifier = {
+		mining_district_housing_add = 200
+		planet_miners_minerals_produces_add = 0.5
+		planet_orbital_bombardment_damage = -0.75
+		planet_structures_cost_mult = 0.10
+		planet_structures_upkeep_mult = 0.10
+		planet_building_build_speed_mult = -0.10
+		planet_storm_devastation_mult = -0.25
+		planet_non_artificial_max_districts_add = 2
+	}
+
+	blocks_random_machine_empire_generation	= yes
+
+	random_weight = {
+		base = 5
+	}
+}
+
+origin_subterranean_machines = {
+	is_origin = yes
+	icon = "gfx/interface/icons/origins/origins_subterranean.dds"
+	picture = GFX_origin_subterranean
+	flags = { custom_start_screen }
+	playable = {
+		has_overlord_dlc = yes
+	}
+
+	description = "origin_tooltip_robot_subterranean_effects"
+
+	advanced_start = yes
+
+	potential = {
+		species_archetype = { value = MACHINE }
+	}
+
+	possible = {
+		species_archetype = { value = MACHINE }
+		is_nomadic = no
+	}
+
+	traits = {
+		trait = trait_robot_cave_dweller
+	}
+
+	modifier = {
+		mining_district_housing_add = 200
+		planet_miners_minerals_produces_add = 0.5
+		planet_orbital_bombardment_damage = -0.75
+		planet_structures_cost_mult = 0.10
+		planet_structures_upkeep_mult = 0.10
+		planet_building_build_speed_mult = -0.10
+		planet_storm_devastation_mult = -0.25
+		planet_non_artificial_max_districts_add = 2
+	}
+
+	random_weight = {
+		base = 5
+	}
+}

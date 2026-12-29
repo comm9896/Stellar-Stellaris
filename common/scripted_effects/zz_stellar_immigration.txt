@@ -1,0 +1,52 @@
+# This = source country, root = nomad. Keep each fractional balance on
+# the station so two empires in the same system never share an accumulator.
+stellar_bureau_process_source = {
+	if = {
+		limit = {
+			NOT = { is_same_value = root }
+			is_immigration_bureau_neighbor_valid = { OWNER = root }
+			any_owned_pop_group = { can_pop_group_generate = yes }
+		}
+		event_target:stellar_bureau = {
+			if = {
+				limit = { NOT = { is_variable_set = stellar_bureau_balance@prev } }
+				set_variable = { which = stellar_bureau_balance@prev value = 0 }
+			}
+			change_variable = {
+				which = stellar_bureau_balance@prev
+				value = value:calc_immigration_bureau_pops_per_neighbor|OWNER|root|NEIGHBOR|prev|
+			}
+			if = {
+				limit = { check_variable = { which = stellar_bureau_balance@prev value >= 1 } }
+				set_variable = { which = local_stellar_arrivals value = stellar_bureau_balance@prev }
+				floor_variable = local_stellar_arrivals
+				prev = {
+					random_owned_pop_group = {
+						limit = { can_pop_group_generate = yes }
+						species = { save_event_target_as = stellar_migrant_species }
+					}
+				}
+				root = {
+					random_owned_colony = {
+						limit = { carrier_is_type = ship }
+						if = {
+							limit = { any_owned_pop_group = { is_same_species = event_target:stellar_migrant_species } }
+							random_owned_pop_group = {
+								limit = { is_same_species = event_target:stellar_migrant_species }
+								add_pop_amount = local_stellar_arrivals
+							}
+						}
+						else = {
+							create_pop_group = {
+								size = local_stellar_arrivals
+								species = event_target:stellar_migrant_species
+							}
+						}
+					}
+				}
+				subtract_variable = { which = stellar_bureau_balance@prev value = local_stellar_arrivals }
+				clear_variable = local_stellar_arrivals
+			}
+		}
+	}
+}

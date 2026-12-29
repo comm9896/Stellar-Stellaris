@@ -46,30 +46,29 @@ building_posthumous_employment_center = {
 		}
 	}
 
-	triggered_planet_pop_group_modifier_for_species = {
-		potential = {
-			has_trait = trait_zombie
-		}
-		bonus_pop_growth = 1
-	}
 	planet_modifier = {
-		fake_pop_growth_mod = 1
+		job_reassigner_add = 100
 	}
 
 	triggered_planet_pop_group_modifier_for_species = {
-		potential = {
-			has_trait = trait_zombie
-			owner = { has_edict = sacrifice_bounty_zombie }
-		}
+		potential = { has_trait = trait_zombie }
 		bonus_pop_growth = 1
+		mult = colony.value:balance_assigned_job_bulk|JOB|reassigner|SCOPE|colony|
 	}
 	triggered_planet_modifier = {
-		potential = {
-			owner = { has_edict = sacrifice_bounty_zombie }
-		}
 		fake_pop_growth_mod = 1
+		mult = value:balance_assigned_job_bulk|JOB|reassigner|SCOPE|this|
 	}
-
+	triggered_planet_pop_group_modifier_for_species = {
+		potential = { has_trait = trait_zombie owner = { has_edict = sacrifice_bounty_zombie } }
+		bonus_pop_growth = 1
+		mult = colony.value:balance_assigned_job_bulk|JOB|reassigner|SCOPE|colony|
+	}
+	triggered_planet_modifier = {
+		potential = { owner = { has_edict = sacrifice_bounty_zombie } }
+		fake_pop_growth_mod = 1
+		mult = value:balance_assigned_job_bulk|JOB|reassigner|SCOPE|this|
+	}
 	resources = {
 		category = planet_buildings
 		inline_script = {
@@ -81,10 +80,6 @@ building_posthumous_employment_center = {
 		}
 		upkeep = {
 			energy = @b1_upkeep
-		}
-		upkeep = {
-			consumer_goods = 2
-			mult = value:balance_reassigner_upkeep_mult
 		}
 	}
 }

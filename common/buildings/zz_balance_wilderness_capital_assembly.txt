@@ -74,12 +74,6 @@ building_colony_shelter_wilderness = {
 			energy = 1
 			food = 1
 		}
-		inline_script = "buildings/balance_spawner_resources"
-		inline_script = "buildings/balance_retreat_assembly_upkeep"
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = value:balance_host_robot_assembly_slots
-		}
 	}
 
 	upgrades = {
@@ -163,12 +157,6 @@ building_capital_wilderness = { # substitute for 'building_hive_capital'
 		}
 		upkeep = {
 			food = @b2_upkeep
-		}
-		inline_script = "buildings/balance_spawner_resources"
-		inline_script = "buildings/balance_retreat_assembly_upkeep"
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = value:balance_host_robot_assembly_slots
 		}
 	}
 
@@ -256,12 +244,6 @@ building_major_capital_wilderness = { # substitute for 'building_hive_major_capi
 		upkeep = {
 			food = @b3_upkeep
 		}
-		inline_script = "buildings/balance_spawner_resources"
-		inline_script = "buildings/balance_retreat_assembly_upkeep"
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = value:balance_host_robot_assembly_slots
-		}
 	}
 
 	upgrades = {
@@ -336,12 +318,6 @@ building_system_capital_wilderness = {
 		}
 		upkeep = {
 			food = @b4_upkeep
-		}
-		inline_script = "buildings/balance_spawner_resources"
-		inline_script = "buildings/balance_retreat_assembly_upkeep"
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = value:balance_host_robot_assembly_slots
 		}
 	}
 
@@ -426,12 +402,6 @@ building_imperial_capital_wilderness = { # substitute for 'building_imperial_hiv
 		}
 		upkeep = {
 			food = @b4_upkeep
-		}
-		inline_script = "buildings/balance_spawner_resources"
-		inline_script = "buildings/balance_retreat_assembly_upkeep"
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = value:balance_host_robot_assembly_slots
 		}
 	}
 

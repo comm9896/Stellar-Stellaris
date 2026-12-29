@@ -1,0 +1,31 @@
+# Preserve the original primary-starbase calculation, then count valid modules.
+open_stars_sovereignty_strength_bonus = {
+	base = @building_ideological_strength
+	complex_trigger_modifier = {
+		trigger = count_starbase_buildings
+		parameters = {
+			type = immigration_bureau
+			limit = { NOT = { has_starbase_flag = immigration_bureau_invalid } }
+		}
+		mode = mult
+	}
+	modifier = {
+		is_nomadic = yes
+		is_open_stars_sovereignty_empire = yes
+		add = value:stellar_waystation_bureau_strength
+	}
+}
+
+stellar_waystation_bureau_strength = {
+	base = @building_ideological_strength
+	complex_trigger_modifier = {
+		trigger = count_owned_nonprimary_starbase
+		parameters = {
+			limit = {
+				has_starbase_module = waystation_immigration_bureau
+				stellar_bureau_has_contact = yes
+			}
+		}
+		mode = mult
+	}
+}

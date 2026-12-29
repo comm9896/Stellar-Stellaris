@@ -23,10 +23,6 @@ zone_machine_replication = {
 	resources = {
 		category = planet_zones
 		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = value:balance_replication_zone_slots_per_instance
-		}
-		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = alloys
@@ -50,6 +46,7 @@ zone_machine_replication = {
 			}
 		}
 		balance_replication_zone_assembly_slots = 0.5
+		job_replicator_add = 50
 	}
 
 	triggered_district_planet_modifier = {
@@ -59,6 +56,7 @@ zone_machine_replication = {
 			}
 		}
 		balance_replication_zone_assembly_slots = 0.5
+		job_roboticist_add = 50
 	}
 
 	max_buildings = 1
@@ -73,9 +71,4 @@ zone_machine_replication = {
 
 	ai_priority = 12
 
-	inline_script = {
-		script = buildings/balance_robot_assembly_output
-		SLOTS = value:balance_replication_zone_slots_per_instance
-		SPECIES_SLOTS = colony.value:balance_replication_zone_slots_per_instance
-	}
 }

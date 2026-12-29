@@ -1,5 +1,0 @@
-inline_script = {
-	script = buildings/balance_spawner_output_per_source
-	SLOTS = value:balance_spawner_slots
-	SPECIES_SLOTS = colony.value:balance_spawner_slots
-}

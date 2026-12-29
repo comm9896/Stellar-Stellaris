@@ -75,10 +75,6 @@ building_fe_assembly_1 = {
 
 	resources = {
 		category = planet_buildings
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = 1.5
-		}
 		upkeep = {
 			trigger = {
 				owner = {
@@ -158,11 +154,6 @@ building_fe_assembly_1 = {
 		planet_stability_add = 1
 	}
 
-	inline_script = {
-		script = buildings/balance_robot_assembly_output
-		SLOTS = 1.5
-		SPECIES_SLOTS = 1.5
-	}
 
 	# Supports remaining job slots from other sources on this colony.
 	inline_script = {
@@ -235,6 +226,11 @@ building_fe_assembly_1 = {
 	}
 
 	show_in_tech = tech_fe_assembly_1
+
+	inline_script = {
+		script = jobs/roboticist_add
+		AMOUNT = 150
+	}
 }
 
 building_fe_assembly_2 = {
@@ -324,10 +320,6 @@ building_fe_assembly_2 = {
 
 	resources = {
 		category = planet_buildings
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = 3
-		}
 		upkeep = {
 			trigger = {
 				owner = {
@@ -372,11 +364,6 @@ building_fe_assembly_2 = {
 		planet_decision_enact_speed_mult = 0.03
 	}
 
-	inline_script = {
-		script = buildings/balance_robot_assembly_output
-		SLOTS = 3
-		SPECIES_SLOTS = 3
-	}
 
 	# Supports remaining job slots from other sources on this colony.
 	inline_script = {
@@ -480,4 +467,9 @@ building_fe_assembly_2 = {
 	}
 
 	show_in_tech = tech_fe_assembly_2
+
+	inline_script = {
+		script = jobs/roboticist_add
+		AMOUNT = 300
+	}
 }

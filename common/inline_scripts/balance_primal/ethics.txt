@@ -1,74 +1,88 @@
-# Restored 3.14 Primal Calling ethic effects; amenities use the 4.6 scale.
+# Culture worker ethic modifiers (4.6.2). Resource effects are in wrangler.resources.
+# Militarist Naval Capacity per tier
+triggered_country_modifier = {
+	potential = { owner = { has_origin = origin_primal_calling has_ethic = ethic_militarist } }
+	country_naval_cap_add = 1
+}
+triggered_country_modifier = {
+	potential = { owner = { has_origin = origin_primal_calling has_ethic = ethic_fanatic_militarist } }
+	country_naval_cap_add = 2
+}
+triggered_country_modifier = {
+	potential = { owner = { has_origin = origin_primal_calling has_ethic = ethic_absolute_militarist } }
+	country_naval_cap_add = 4
+}
 
+# Pacifist Amenities per tier
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = { has_origin = origin_primal_calling is_materialist = yes }
+		owner? = {
+			has_origin = origin_primal_calling has_ethic = ethic_pacifist
+			NOT = { has_valid_civic = civic_dystopian_society }
+		}
 	}
 	planet_amenities_add = 200
-	mult = value:scripted_modifier_ethics_weight_mult|MODIFIER|pop_job_amenities_mult|ETHIC|materialist|
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = { has_origin = origin_primal_calling is_spiritualist = yes }
+		owner? = {
+			has_origin = origin_primal_calling has_ethic = ethic_fanatic_pacifist
+			NOT = { has_valid_civic = civic_dystopian_society }
+		}
 	}
-	pop_amenities_usage_mult = -0.025
-	mult = value:scripted_ethics_weight_mult|ETHIC|spiritualist|
+	planet_amenities_add = 400
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
-
-triggered_country_modifier = {
-	potential = {
-		exists = owner
-		owner = { has_origin = origin_primal_calling is_militarist = yes }
-	}
-	country_naval_cap_add = 1
-	mult = value:scripted_ethics_weight_mult|ETHIC|militarist|
-}
-
 triggered_planet_modifier = {
 	potential = {
-		exists = owner
-		owner = { has_origin = origin_primal_calling is_egalitarian = yes }
+		owner? = {
+			has_origin = origin_primal_calling has_ethic = ethic_absolute_pacifist
+			NOT = { has_valid_civic = civic_dystopian_society }
+		}
 	}
-	pop_housing_usage_mult = -0.0125
-	mult = value:scripted_ethics_weight_mult|ETHIC|egalitarian|
+	planet_amenities_add = 800
+	mult = value:scripted_modifier_mult|MODIFIER|pop_job_amenities_mult|
 }
 
-triggered_country_modifier = {
-	potential = {
-		exists = owner
-		owner = { has_origin = origin_primal_calling is_authoritarian = yes }
-	}
-	country_edict_fund_add = 3
-	mult = value:scripted_ethics_weight_mult|ETHIC|authoritarian|
-}
-
+# Authoritarian Ruler Political Power per tier
 triggered_planet_modifier = {
-	potential = {
-		exists = owner
-		owner = { has_origin = origin_primal_calling is_xenophobe = yes }
-	}
-	pop_citizen_happiness = 0.0125
-	mult = value:scripted_ethics_weight_mult|ETHIC|xenophobe|
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_authoritarian } }
+	pop_cat_ruler_political_power = 0.05
+}
+triggered_planet_modifier = {
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_fanatic_authoritarian } }
+	pop_cat_ruler_political_power = 0.1
+}
+triggered_planet_modifier = {
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_absolute_authoritarian } }
+	pop_cat_ruler_political_power = 0.2
 }
 
+# Xenophobe Citizen Happiness per tier
 triggered_planet_modifier = {
-	potential = {
-		exists = owner
-		owner = { has_origin = origin_primal_calling is_xenophile = yes }
-	}
-	planet_pops_upkeep_mult = -0.0125
-	mult = value:scripted_ethics_weight_mult|ETHIC|xenophile|
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_xenophobe } }
+	pop_citizen_happiness = 0.01
+}
+triggered_planet_modifier = {
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_fanatic_xenophobe } }
+	pop_citizen_happiness = 0.02
+}
+triggered_planet_modifier = {
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_absolute_xenophobe } }
+	pop_citizen_happiness = 0.04
 }
 
-# 4.6 removed the active living-standard-only modifier; this covers all pop trade.
+# Xenophile Pop Upkeep per tier
 triggered_planet_modifier = {
-	potential = {
-		exists = owner
-		owner = { has_origin = origin_primal_calling is_pacifist = yes }
-	}
-	planet_pops_trade_produces_mult = 0.05
-	mult = value:scripted_ethics_weight_mult|ETHIC|pacifist|
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_xenophile } }
+	planet_pops_upkeep_mult = -0.01
+}
+triggered_planet_modifier = {
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_fanatic_xenophile } }
+	planet_pops_upkeep_mult = -0.02
+}
+triggered_planet_modifier = {
+	potential = { owner? = { has_origin = origin_primal_calling has_ethic = ethic_absolute_xenophile } }
+	planet_pops_upkeep_mult = -0.04
 }

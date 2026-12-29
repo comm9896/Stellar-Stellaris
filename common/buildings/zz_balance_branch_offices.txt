@@ -74,13 +74,24 @@ building_private_mining_consortium = {
 	}
 
 	triggered_planet_modifier = {
-		planet_miners_trade_produces_add = 1
+		planet_miners_trade_produces_add = 10
 		mult = value:bt_share_private_mining_consortium
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_private_mining_consortium_miners|BASE|10| value > 0 }
+		}
 		text = bt_income_private_mining_consortium_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_private_mining_consortium_miners|BASE|4| value > 0 }
+		}
+		text = bt_income_private_mining_consortium_minerals_tt
 	}
 
 	resources = {
@@ -207,13 +218,24 @@ building_food_conglomerate = {
 	}
 
 	triggered_planet_modifier = {
-		planet_farmers_trade_produces_add = 1
+		planet_farmers_trade_produces_add = 10
 		mult = value:bt_share_food_conglomerate
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_food_conglomerate_farmers|BASE|10| value > 0 }
+		}
 		text = bt_income_food_conglomerate_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_food_conglomerate_farmers|BASE|6| value > 0 }
+		}
+		text = bt_income_food_conglomerate_food_tt
 	}
 
 	resources = {
@@ -322,13 +344,24 @@ building_virtual_entertainment_studios = {
 	}
 
 	triggered_planet_modifier = {
-		planet_artisans_trade_produces_add = 1
+		planet_artisans_trade_produces_add = 10
 		mult = value:bt_share_virtual_entertainment_studios
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_virtual_entertainment_studios_artisans|BASE|10| value > 0 }
+		}
 		text = bt_income_virtual_entertainment_studios_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_virtual_entertainment_studios_artisans|BASE|6| value > 0 }
+		}
+		text = bt_income_virtual_entertainment_studios_consumer_goods_tt
 	}
 
 	resources = {
@@ -464,13 +497,24 @@ building_private_shipyards = {
 	}
 
 	triggered_planet_modifier = {
-		planet_metallurgists_trade_produces_add = 1
+		planet_metallurgists_trade_produces_add = 10
 		mult = value:bt_share_private_shipyards
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_private_shipyards_metallurgists|BASE|10| value > 0 }
+		}
 		text = bt_income_private_shipyards_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_private_shipyards_metallurgists|BASE|3| value > 0 }
+		}
+		text = bt_income_private_shipyards_alloys_tt
 	}
 
 	resources = {
@@ -601,18 +645,21 @@ building_military_contractors = {
 	}
 
 	triggered_planet_modifier = {
-		planet_soldiers_trade_produces_add = 1
+		planet_soldiers_trade_produces_add = 10
 		mult = value:bt_share_military_contractors
 	}
 
 	triggered_planet_modifier = {
 		potential = { OR = { has_active_building = building_order_keep has_active_building = building_order_castle } }
-		planet_knights_trade_produces_add = 1
+		planet_knights_trade_produces_add = 10
 		mult = value:bt_share_military_contractors
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_income_military_contractors_trade value > 0 }
+		}
 		text = bt_income_military_contractors_tt
 	}
 
@@ -716,18 +763,37 @@ building_industrial_subsidiary = {
 		job_capital_trader_add = @traders_from_civic
 	}
 	triggered_planet_modifier = {
-		planet_artisans_trade_produces_add = 1
+		planet_artisans_trade_produces_add = 10
 		mult = value:bt_share_industrial_subsidiary
 	}
 
 	triggered_planet_modifier = {
-		planet_metallurgists_trade_produces_add = 1
+		planet_metallurgists_trade_produces_add = 10
 		mult = value:bt_share_industrial_subsidiary
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_income_industrial_subsidiary_trade value > 0 }
+		}
 		text = bt_income_industrial_subsidiary_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_industrial_subsidiary_artisans|BASE|6| value > 0 }
+		}
+		text = bt_income_industrial_subsidiary_consumer_goods_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_industrial_subsidiary_metallurgists|BASE|3| value > 0 }
+		}
+		text = bt_income_industrial_subsidiary_alloys_tt
 	}
 
 	resources = {
@@ -832,13 +898,24 @@ building_public_relations_office = {
 	}
 
 	triggered_planet_modifier = {
-		planet_bureaucrats_trade_produces_add = 1
+		planet_bureaucrats_trade_produces_add = 10
 		mult = value:bt_share_public_relations_office
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_public_relations_office_bureaucrats|BASE|10| value > 0 }
+		}
 		text = bt_income_public_relations_office_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_public_relations_office_bureaucrats|BASE|3| value > 0 }
+		}
+		text = bt_income_public_relations_office_unity_tt
 	}
 
 	resources = {
@@ -947,23 +1024,50 @@ building_private_research_initiative = {
 	}
 
 	triggered_planet_modifier = {
-		planet_physicists_trade_produces_add = 1
+		planet_physicists_trade_produces_add = 10
 		mult = value:bt_share_private_research_initiative
 	}
 
 	triggered_planet_modifier = {
-		planet_biologists_trade_produces_add = 1
+		planet_biologists_trade_produces_add = 10
 		mult = value:bt_share_private_research_initiative
 	}
 
 	triggered_planet_modifier = {
-		planet_engineers_trade_produces_add = 1
+		planet_engineers_trade_produces_add = 10
 		mult = value:bt_share_private_research_initiative
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_income_private_research_initiative_trade value > 0 }
+		}
 		text = bt_income_private_research_initiative_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_physicists|BASE|3| value > 0 }
+		}
+		text = bt_income_private_research_initiative_physics_research_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_biologists|BASE|3| value > 0 }
+		}
+		text = bt_income_private_research_initiative_society_research_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_private_research_initiative_engineers|BASE|3| value > 0 }
+		}
+		text = bt_income_private_research_initiative_engineering_research_tt
 	}
 
 	resources = {
@@ -1089,13 +1193,24 @@ building_amusement_megaplex = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_amusement_megaplex
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_amusement_megaplex_entertainers|BASE|10| value > 0 }
+		}
 		text = bt_income_amusement_megaplex_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_amusement_megaplex_entertainers|BASE|0.5| value > 0 }
+		}
+		text = bt_income_amusement_megaplex_unity_tt
 	}
 
 	resources = {
@@ -1220,12 +1335,15 @@ building_commercial_forum = {
 	}
 
 	triggered_planet_modifier = {
-		planet_traders_trade_produces_add = 8
+		planet_traders_trade_produces_add = 5
 		mult = value:bt_share_commercial_forum
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_commercial_forum_traders|BASE|5| value > 0 }
+		}
 		text = bt_income_commercial_forum_tt
 	}
 
@@ -1371,13 +1489,24 @@ building_corporate_embassy = {
 	}
 
 	triggered_planet_modifier = {
-		planet_politicians_trade_produces_add = 2
+		planet_politicians_trade_produces_add = 20
 		mult = value:bt_share_corporate_embassy
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_corporate_embassy_politicians|BASE|20| value > 0 }
+		}
 		text = bt_income_corporate_embassy_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_corporate_embassy_politicians|BASE|5| value > 0 }
+		}
+		text = bt_income_corporate_embassy_unity_tt
 	}
 
 	resources = {
@@ -1533,18 +1662,21 @@ building_private_security = {
 	}
 
 	triggered_planet_modifier = {
-		planet_enforcers_trade_produces_add = 2
+		planet_enforcers_trade_produces_add = 20
 		mult = value:bt_share_private_security
 	}
 
 	triggered_planet_modifier = {
 		potential = { branch_office_owner = { is_illegal_criminal = yes } }
-		planet_criminals_trade_produces_add = 2
+		planet_criminals_trade_produces_add = 20
 		mult = value:bt_share_private_security
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_income_private_security_trade value > 0 }
+		}
 		text = bt_income_private_security_tt
 	}
 
@@ -1669,13 +1801,24 @@ building_wildcat_miners = {
 	}
 
 	triggered_planet_modifier = {
-		planet_miners_trade_produces_add = 1
+		planet_miners_trade_produces_add = 10
 		mult = value:bt_share_wildcat_miners
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_wildcat_miners_miners|BASE|10| value > 0 }
+		}
 		text = bt_income_wildcat_miners_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_wildcat_miners_miners|BASE|4| value > 0 }
+		}
+		text = bt_income_wildcat_miners_minerals_tt
 	}
 
 	resources = {
@@ -1816,13 +1959,24 @@ building_bio_reprocessing_facilities = {
 	}
 
 	triggered_planet_modifier = {
-		planet_farmers_trade_produces_add = 1
+		planet_farmers_trade_produces_add = 10
 		mult = value:bt_share_bio_reprocessing_facilities
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_bio_reprocessing_facilities_farmers|BASE|10| value > 0 }
+		}
 		text = bt_income_bio_reprocessing_facilities_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_bio_reprocessing_facilities_farmers|BASE|6| value > 0 }
+		}
+		text = bt_income_bio_reprocessing_facilities_food_tt
 	}
 
 	resources = {
@@ -1965,13 +2119,24 @@ building_underground_chemists = {
 	}
 
 	triggered_planet_modifier = {
-		planet_artisans_trade_produces_add = 1
+		planet_artisans_trade_produces_add = 10
 		mult = value:bt_share_underground_chemists
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_underground_chemists_artisans|BASE|10| value > 0 }
+		}
 		text = bt_income_underground_chemists_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_underground_chemists_artisans|BASE|6| value > 0 }
+		}
+		text = bt_income_underground_chemists_consumer_goods_tt
 	}
 
 	resources = {
@@ -2138,13 +2303,24 @@ building_wrecking_yards = {
 	}
 
 	triggered_planet_modifier = {
-		planet_metallurgists_trade_produces_add = 1
+		planet_metallurgists_trade_produces_add = 10
 		mult = value:bt_share_wrecking_yards
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_wrecking_yards_metallurgists|BASE|10| value > 0 }
+		}
 		text = bt_income_wrecking_yards_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_wrecking_yards_metallurgists|BASE|3| value > 0 }
+		}
+		text = bt_income_wrecking_yards_alloys_tt
 	}
 
 	resources = {
@@ -2313,18 +2489,21 @@ building_pirate_haven = {
 	}
 
 	triggered_planet_modifier = {
-		planet_soldiers_trade_produces_add = 1
+		planet_soldiers_trade_produces_add = 10
 		mult = value:bt_share_pirate_haven
 	}
 
 	triggered_planet_modifier = {
 		potential = { OR = { has_active_building = building_order_keep has_active_building = building_order_castle } }
-		planet_knights_trade_produces_add = 1
+		planet_knights_trade_produces_add = 10
 		mult = value:bt_share_pirate_haven
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_income_pirate_haven_trade value > 0 }
+		}
 		text = bt_income_pirate_haven_tt
 	}
 
@@ -2441,13 +2620,24 @@ building_underground_clubs = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_underground_clubs
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_underground_clubs_entertainers|BASE|10| value > 0 }
+		}
 		text = bt_income_underground_clubs_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_underground_clubs_entertainers|BASE|0.5| value > 0 }
+		}
+		text = bt_income_underground_clubs_unity_tt
 	}
 
 	resources = {
@@ -2586,13 +2776,24 @@ building_syndicate_outreach_office = {
 	}
 
 	triggered_planet_modifier = {
-		planet_bureaucrats_trade_produces_add = 1
+		planet_bureaucrats_trade_produces_add = 10
 		mult = value:bt_share_syndicate_outreach_office
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_syndicate_outreach_office_bureaucrats|BASE|10| value > 0 }
+		}
 		text = bt_income_syndicate_outreach_office_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_syndicate_outreach_office_bureaucrats|BASE|3| value > 0 }
+		}
+		text = bt_income_syndicate_outreach_office_unity_tt
 	}
 
 	resources = {
@@ -2714,23 +2915,50 @@ building_illicit_research_labs = {
 	}
 
 	triggered_planet_modifier = {
-		planet_physicists_trade_produces_add = 1
+		planet_physicists_trade_produces_add = 10
 		mult = value:bt_share_illicit_research_labs
 	}
 
 	triggered_planet_modifier = {
-		planet_biologists_trade_produces_add = 1
+		planet_biologists_trade_produces_add = 10
 		mult = value:bt_share_illicit_research_labs
 	}
 
 	triggered_planet_modifier = {
-		planet_engineers_trade_produces_add = 1
+		planet_engineers_trade_produces_add = 10
 		mult = value:bt_share_illicit_research_labs
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_income_illicit_research_labs_trade value > 0 }
+		}
 		text = bt_income_illicit_research_labs_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_physicists|BASE|3| value > 0 }
+		}
+		text = bt_income_illicit_research_labs_physics_research_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_biologists|BASE|3| value > 0 }
+		}
+		text = bt_income_illicit_research_labs_society_research_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_illicit_research_labs_engineers|BASE|3| value > 0 }
+		}
+		text = bt_income_illicit_research_labs_engineering_research_tt
 	}
 
 	resources = {
@@ -2877,12 +3105,15 @@ building_smuggling_rings = {
 	}
 
 	triggered_planet_modifier = {
-		planet_traders_trade_produces_add = 8
+		planet_traders_trade_produces_add = 5
 		mult = value:bt_share_smuggling_rings
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_smuggling_rings_traders|BASE|5| value > 0 }
+		}
 		text = bt_income_smuggling_rings_tt
 	}
 
@@ -3068,13 +3299,24 @@ building_disinformation_center = {
 	}
 
 	triggered_planet_modifier = {
-		planet_politicians_trade_produces_add = 2
+		planet_politicians_trade_produces_add = 20
 		mult = value:bt_share_disinformation_center
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_disinformation_center_politicians|BASE|20| value > 0 }
+		}
 		text = bt_income_disinformation_center_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_disinformation_center_politicians|BASE|5| value > 0 }
+		}
+		text = bt_income_disinformation_center_unity_tt
 	}
 
 	resources = {
@@ -3206,13 +3448,24 @@ building_executive_retreat = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_executive_retreat
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_executive_retreat_entertainers|BASE|10| value > 0 }
+		}
 		text = bt_income_executive_retreat_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_executive_retreat_entertainers|BASE|0.5| value > 0 }
+		}
+		text = bt_income_executive_retreat_unity_tt
 	}
 
 	resources = {
@@ -3317,13 +3570,24 @@ building_xeno_tourism_agency = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_xeno_tourism_agency
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_xeno_tourism_agency_entertainers|BASE|10| value > 0 }
+		}
 		text = bt_income_xeno_tourism_agency_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_xeno_tourism_agency_entertainers|BASE|0.5| value > 0 }
+		}
+		text = bt_income_xeno_tourism_agency_unity_tt
 	}
 
 	resources = {
@@ -3400,13 +3664,24 @@ building_imperial_concession_port = {
 	}
 
 	triggered_planet_modifier = {
-		planet_politicians_trade_produces_add = 1.5
+		planet_politicians_trade_produces_add = 15
 		mult = value:bt_share_imperial_concession_port
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_imperial_concession_port_politicians|BASE|15| value > 0 }
+		}
 		text = bt_income_imperial_concession_port_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_imperial_concession_port_politicians|BASE|5| value > 0 }
+		}
+		text = bt_income_imperial_concession_port_unity_tt
 	}
 
 	resources = {
@@ -3508,13 +3783,24 @@ building_knightly_theme_park = {
 	}
 
 	triggered_planet_modifier = {
-		planet_entertainers_trade_produces_add = 1
+		planet_entertainers_trade_produces_add = 10
 		mult = value:bt_share_knightly_theme_park
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_knightly_theme_park_entertainers|BASE|10| value > 0 }
+		}
 		text = bt_income_knightly_theme_park_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_knightly_theme_park_entertainers|BASE|0.5| value > 0 }
+		}
+		text = bt_income_knightly_theme_park_unity_tt
 	}
 
 	resources = {
@@ -3667,12 +3953,15 @@ building_corporate_clinics = {
 	}
 
 	triggered_planet_modifier = {
-		planet_doctors_trade_produces_add = 5
+		planet_doctors_trade_produces_add = 10
 		mult = value:bt_share_corporate_clinics
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_corporate_clinics_doctors|BASE|10| value > 0 }
+		}
 		text = bt_income_corporate_clinics_tt
 	}
 
@@ -3747,13 +4036,24 @@ building_carceral_test_facility = {
 	}
 
 	triggered_planet_modifier = {
-		planet_enforcers_trade_produces_add = 2
+		planet_enforcers_trade_produces_add = 20
 		mult = value:bt_share_carceral_test_facility
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_carceral_test_facility_enforcers|BASE|20| value > 0 }
+		}
 		text = bt_income_carceral_test_facility_tt
+	}
+
+	triggered_desc = {
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_carceral_test_facility_enforcers|BASE|1| value > 0 }
+		}
+		text = bt_income_carceral_test_facility_society_research_tt
 	}
 
 	resources = {
@@ -3848,12 +4148,15 @@ building_psionic_offices = {
 	custom_tooltip = building_psionic_offices_tt
 
 	triggered_planet_modifier = {
-		planet_traders_trade_produces_add = 6
+		planet_traders_trade_produces_add = 5
 		mult = value:bt_share_psionic_offices
 	}
 
 	triggered_desc = {
-		trigger = { has_branch_office = yes }
+		trigger = {
+			has_branch_office = yes
+			check_variable_arithmetic = { which = value:bt_office_tooltip_amount|SHARE|bt_share_psionic_offices_psi|BASE|5| value > 0 }
+		}
 		text = bt_income_psionic_offices_tt
 	}
 

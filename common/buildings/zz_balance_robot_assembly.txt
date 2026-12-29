@@ -3,7 +3,7 @@ building_robot_assembly_plant = {
 	planet_limit = 1
 
 	category = pop_assembly
-	additional_ai_weight = 100
+	additional_ai_weight = @pop_assembly_ai_weight
 
 	building_sets = {
 		government
@@ -72,9 +72,8 @@ building_robot_assembly_plant = {
 	}
 
 	inline_script = {
-		script = buildings/balance_robot_assembly_output
-		SLOTS = 1
-		SPECIES_SLOTS = 1
+		script = jobs/roboticist_add
+		AMOUNT = @building_static_jobs_low
 	}
 
 	triggered_planet_modifier = {
@@ -172,10 +171,6 @@ building_robot_assembly_plant = {
 
 	resources = {
 		category = planet_buildings
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = 1
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -248,9 +243,8 @@ building_robot_assembly_complex = {
 	}
 
 	inline_script = {
-		script = buildings/balance_robot_assembly_output
-		SLOTS = 2
-		SPECIES_SLOTS = 2
+		script = jobs/roboticist_add
+		AMOUNT = @building_static_jobs
 	}
 
 	triggered_planet_modifier = {
@@ -349,10 +343,6 @@ building_robot_assembly_complex = {
 	resources = {
 		category = planet_buildings
 		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = 2
-		}
-		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
 			NOMADIC_RESOURCE = rare_crystals
@@ -379,7 +369,7 @@ building_machine_assembly_plant = {
 	planet_limit = 1
 
 	category = pop_assembly
-	additional_ai_weight = 100
+	additional_ai_weight = @pop_assembly_ai_weight
 
 	building_sets = {
 		government
@@ -436,9 +426,8 @@ building_machine_assembly_plant = {
 	}
 
 	inline_script = {
-		script = buildings/balance_robot_assembly_output
-		SLOTS = 1
-		SPECIES_SLOTS = 1
+		script = jobs/roboticist_add
+		AMOUNT = @building_static_jobs_low
 	}
 
 	triggered_planet_modifier = {
@@ -461,10 +450,6 @@ building_machine_assembly_plant = {
 
 	resources = {
 		category = planet_buildings
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = 1
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals
@@ -534,9 +519,8 @@ building_machine_assembly_complex = {
 	}
 
 	inline_script = {
-		script = buildings/balance_robot_assembly_output
-		SLOTS = 2
-		SPECIES_SLOTS = 2
+		script = jobs/roboticist_add
+		AMOUNT = @building_static_jobs
 	}
 
 	triggered_planet_modifier = {
@@ -559,10 +543,6 @@ building_machine_assembly_complex = {
 
 	resources = {
 		category = planet_buildings
-		inline_script = {
-			script = buildings/balance_robot_assembly_upkeep
-			SLOTS = 2
-		}
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals

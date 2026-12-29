@@ -295,6 +295,7 @@ triggered_planet_modifier = {
 			has_active_tradition = tr_synthetics_prefabricated_components_machine
 		}
 	}
+	job_replicator_add = 100
 	balance_host_robot_assembly_workforce = 100
 }
 
@@ -586,6 +587,7 @@ triggered_planet_modifier = {
 		has_carrier_flag = used_decision_ideology_authority
 		owner? = { is_hive_empire = yes }
 	}
+	job_spawning_drone_add = @decision_ideology_authority_gestalt_jobs_count
 	balance_host_spawner_workforce = @decision_ideology_authority_gestalt_jobs_count
 }
 
@@ -594,6 +596,7 @@ triggered_planet_modifier = {
 		has_carrier_flag = used_decision_ideology_authority
 		owner? = { is_machine_empire = yes }
 	}
+	job_replicator_add = @decision_ideology_authority_gestalt_jobs_count
 	balance_host_robot_assembly_workforce = @decision_ideology_authority_gestalt_jobs_count
 }
 
@@ -605,6 +608,7 @@ triggered_planet_modifier = {
 			has_active_tenet = tenet_homogeneity
 		}
 	}
+	job_spawning_drone_add = 1
 	balance_host_spawner_workforce = 1
 	mult = owner.modifier:capital_buildings_assembler_add
 }
@@ -617,6 +621,7 @@ triggered_planet_modifier = {
 			has_active_tenet = tenet_homogeneity
 		}
 	}
+	job_replicator_add = 1
 	balance_host_robot_assembly_workforce = 1
 	mult = owner.modifier:capital_buildings_assembler_add
 }
@@ -625,9 +630,15 @@ triggered_planet_modifier = {
 inline_script = "balance_primal/untamed_wilds_jobs"
 inline_script = "balance_primal/hive_assembly"
 
-triggered_planet_modifier = {
-	planet_pop_assembly_add = 2
-	mult = value:balance_host_robot_assembly_slots
-}
 
-inline_script = "buildings/balance_augmentor_output"
+
+inline_script = "buildings/balance_occupied_assembly"
+
+# Medical assembly follows staffed Healthcare jobs, like Psi Corps follows Telepaths.
+triggered_planet_modifier = {
+	potential = {
+		num_assigned_jobs = { job = healthcare value > 0 }
+	}
+	bonus_pop_growth_mult = @building_medical_2_organic_pop_assembly_mult
+	mult = value:balance_assigned_job_bulk|JOB|healthcare|SCOPE|this|
+}

@@ -44,9 +44,10 @@ building_ancient_hive_capital = {
 		job_coordinator_add = 500
 	}
 
+	inline_script = "buildings/balance_occupied_assembly"
+
 	resources = {
 		category = planet_buildings
-		inline_script = "buildings/balance_spawner_resources"
 		inline_script = {
 			script = buildings/nomadic_cost_switcher
 			REGULAR_RESOURCE = minerals

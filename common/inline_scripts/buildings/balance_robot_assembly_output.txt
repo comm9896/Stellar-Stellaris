@@ -1,10 +1,4 @@
-triggered_planet_modifier = {
-	potential = {
-		owner = { is_gestalt = no }
-	}
-	planet_pop_assembly_add = 2
-	mult = $SLOTS$
-}
+
 
 triggered_planet_modifier = {
 	potential = {
@@ -57,14 +51,7 @@ triggered_planet_modifier = {
 	mult = value:balance_structure_assembly_amenities|SLOTS|$SLOTS$|
 }
 
-triggered_planet_modifier = {
-	potential = {
-		owner = { is_gestalt = no }
-		owner? = { has_tradition = tr_modularity_2 }
-	}
-	planet_pop_assembly_add = 1 #If this changes, update tr_modularity_2_modifier_desc
-	mult = $SLOTS$
-}
+
 
 triggered_planet_modifier = {
 	potential = {
@@ -123,45 +110,13 @@ triggered_planet_modifier = {
 	mult = $SLOTS$
 }
 
-triggered_planet_modifier = {
-	potential = {
-		owner = { is_gestalt = yes }
-	}
-	planet_pop_assembly_add = 1
-	mult = $SLOTS$
-}
 
-triggered_planet_modifier = {
-	potential = {
-		owner = { is_gestalt = yes }
-		owner? = { has_tradition = tr_modularity_2 }
-	}
-	planet_pop_assembly_add = 0.5 #If this changes, update tr_modularity_2_modifier_desc
-	mult = $SLOTS$
-}
 
-triggered_planet_pop_group_modifier_for_species = {
-	potential = {
-		can_use_bonus_pop_growth = { COLONY = colony }
-		owner = {
-			is_gestalt = no
-			has_active_tradition = tr_cybernetics_metabolic_reprocessing
-		}
-	}
-	bonus_pop_growth = 0.5
-	mult = $SPECIES_SLOTS$
-}
 
-triggered_planet_modifier = {
-	potential = {
-		owner = {
-			is_gestalt = no
-			has_active_tradition = tr_cybernetics_metabolic_reprocessing
-		}
-	}
-	fake_pop_growth_mod = 0.5
-	mult = $SLOTS$
-}
+
+
+
+
 
 triggered_planet_modifier = {
 	potential = {

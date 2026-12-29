@@ -30,14 +30,14 @@ value = {
 		}
 	}
 	modifier = {
-		add = value:num_job_workforce_with_tag|TAG|soldier|DIVIDE|6.67| # 15 per 100 pops
+		add = value:ideological_reach_from_job_tag|TAG|soldier|REACH|@soldier_ideological_reach|
 		desc = FROM_SOLDIERS
 
 		from = { is_militarist = yes }
 		total_workforce_with_job_tag = { tags = { soldier } value > 0 }
 	}
 	modifier = {
-		add = value:count_owned_job_workforce|JOB|entertainer|DIVIDE|10| # 10 per 100 pops
+		add = value:ideological_reach_from_job|JOB|entertainer|REACH|@entertainer_ideological_reach|
 		desc = FROM_ENTERTAINERS
 
 		owner? = { is_gestalt = no }
@@ -45,7 +45,7 @@ value = {
 		num_assigned_jobs = { job = entertainer value > 0 }
 	}
 	modifier = {
-		add = value:count_owned_job_workforce|JOB|trader|DIVIDE|10| # 10 per 100 pops
+		add = value:ideological_reach_from_job|JOB|trader|REACH|@trader_ideological_reach|
 		desc = FROM_TRADERS
 
 		owner? = { is_gestalt = no }
@@ -60,7 +60,7 @@ value = {
 		total_workforce_with_job_tag = { tags = { research } value > 0 }
 	}
 	modifier = {
-		add = value:count_assigned_priests|DIVIDE|12.5| # 8 per 100 pops
+		add = value:ideological_reach_from_job_count|JOBS|priests|REACH|@priest_ideological_reach|
 		desc = FROM_PRIESTS
 
 		owner? = { is_gestalt = no }
@@ -68,7 +68,7 @@ value = {
 		check_variable_arithmetic = { which = value:count_assigned_priests|DIVIDE|1| value > 0 }
 	}
 	modifier = {
-		add = value:count_owned_job_workforce|JOB|civilian|DIVIDE|12.5| # 8 per 100 pops
+		add = value:ideological_reach_from_job|JOB|civilian|REACH|@civilian_ideological_reach|
 		desc = FROM_CIVILIANS
 
 		owner? = { is_gestalt = no }
@@ -76,7 +76,7 @@ value = {
 		num_assigned_jobs = { job = civilian value > 0 }
 	}
 	modifier = {
-		add = value:num_job_workforce_with_tag|TAG|enforcer|DIVIDE|6.67| # 15 per 100 pops
+		add = value:ideological_reach_from_job_tag|TAG|enforcer|REACH|@enforcer_ideological_reach|
 		desc = FROM_ENFORCERS
 
 		from = { is_authoritarian = yes }
