@@ -1,0 +1,41 @@
+namespace = stellar_immigration
+
+# forceofwill.100 only iterates primary starbases with a bureau building.
+country_event = {
+	id = stellar_immigration.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_nomadic = yes
+		is_open_stars_sovereignty_empire = yes
+		any_owned_nonprimary_starbase = { has_starbase_module = waystation_immigration_bureau }
+		any_owned_colony = { carrier_is_type = ship }
+	}
+
+	immediate = {
+		every_owned_nonprimary_starbase = {
+			limit = {
+				is_waystation_starbase = yes
+				has_starbase_module = waystation_immigration_bureau
+			}
+			save_event_target_as = stellar_bureau
+			solar_system = {
+				if = {
+					limit = { exists = space_owner }
+					space_owner = { stellar_bureau_process_source = yes }
+				}
+				every_country_neighbor_to_system = {
+					# The host may also own neighboring systems. Count it once.
+					limit = {
+						NAND = {
+							exists = prev.space_owner
+							is_same_value = prev.space_owner
+						}
+					}
+					stellar_bureau_process_source = yes
+				}
+			}
+		}
+	}
+}

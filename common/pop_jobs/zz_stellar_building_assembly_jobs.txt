@@ -495,7 +495,7 @@ spawning_drone = {
 			trigger = {
 				owner? = { is_lithoid_empire = yes }
 			}
-			minerals = 5
+			minerals = 3.75
 		}
 		upkeep = {
 			trigger = {
@@ -537,7 +537,7 @@ spawning_drone = {
 				}
 				owner? = { is_lithoid_empire = yes }
 			}
-			minerals = 5
+			minerals = 3.75
 		}
 		upkeep = {
 			trigger = {
@@ -723,7 +723,7 @@ overlord_spawning_drone = {
 			trigger = {
 				owner? = { is_lithoid_empire = yes }
 			}
-			minerals = 5
+			minerals = 3.75
 		}
 		upkeep = {
 			trigger = {
@@ -807,7 +807,7 @@ overlord_spawning_drone_lithoid = {
 	resources = {
 		category = planet_jobs
 		upkeep = {
-			minerals = 5
+			minerals = 3.75
 		}
 	}
 
